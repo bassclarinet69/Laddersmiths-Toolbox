@@ -8,6 +8,39 @@ just a disclaimer: pretty much fully vibe coded with an extra layer of human ver
 - **Web app:** https://bassclarinet69.github.io/Laddersmiths-Toolbox/ds2/ (in Chrome on Android, use *Install app*)
 - **Android APK:** [latest release](https://github.com/bassclarinet69/Laddersmiths-Toolbox/releases/latest). [Obtainium](https://github.com/ImranR98/Obtainium) can install it and keep it updated from this repo.
 
+## What it does
+
+- **Build**: starting class, the nine stats (hold − / + to repeat, or tap to type), soul level and the soul memory it needs, gender, up to ten hotbar consumables and notes. Stat totals include bonuses from your gear.
+- **Gear**: four armor slots with upgrade levels, four rings, three right-hand and three left-hand weapons. Every armor piece shows its weight, poise and each defense at your upgrade level; the tab totals your defenses, poise and equip load (with the roll you get), and lists item effects.
+- **Optimize**: the original build maker's armor optimizer. Rank sets by any defense, poise or carry %, set a weight limit and minimums, lock pieces you want to keep and choose which armor is allowed. Every result can be applied to your build in one tap.
+- **Damage**: attack rating for any weapon from qui's damage calculator: every infusion, upgrade level, resin and spell buff (tumblebuff too), balms, Sacred Oath and broken weapons. It shows your weapon's scaling as a percentage of each attack bonus, a per-term breakdown, requirements, and the catalyst spell attack for staves, chimes and flames.
+- **Frame data**: smujay's frame data for every weapon (startup, active, recovery and every other field), one-handed, two-handed, powerstanced and the rest. Tap a move to open all of it.
+- **Saves**: save as many builds as you like, share or export them as small JSON files and import them back. Everything stays on your device and works offline.
+- **All stats**: the bar at the top always shows level, HP, stamina, load and poise; open it for soul memory, agility and i-frames, cast speed, spell slots and every attack bonus.
+
+## Screenshots
+
+<table>
+<tr>
+<td><img src="docs/screenshots/build.webp" width="200" alt="Build tab: class, gender and stats"></td>
+<td><img src="docs/screenshots/all-stats.webp" width="200" alt="All derived stats opened from the top bar"></td>
+<td><img src="docs/screenshots/gear.webp" width="200" alt="Gear tab: armor with per-defense values"></td>
+<td><img src="docs/screenshots/gear-weapons.webp" width="200" alt="Gear tab: weapons and total defenses"></td>
+</tr>
+<tr>
+<td align="center">Build</td><td align="center">All stats</td><td align="center">Gear: armor</td><td align="center">Gear: weapons and defenses</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/optimize.webp" width="200" alt="Armor optimizer results"></td>
+<td><img src="docs/screenshots/damage.webp" width="200" alt="Damage tab: attack rating and scaling"></td>
+<td><img src="docs/screenshots/frames.webp" width="200" alt="Frame data with a move opened"></td>
+<td><img src="docs/screenshots/saves.webp" width="200" alt="Saved builds"></td>
+</tr>
+<tr>
+<td align="center">Optimizer</td><td align="center">Damage and scaling</td><td align="center">Frame data</td><td align="center">Saves</td>
+</tr>
+</table>
+
 ## Credits
 
 - **qui**: the original DS2 Build Maker and its armor optimizer, and the Dark Souls 2 Damage
