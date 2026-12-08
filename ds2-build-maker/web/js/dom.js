@@ -121,7 +121,8 @@ let snackEl = null, snackTimer = 0;
 export function snack(text, opts = {}) {
   if (snackEl) { snackEl.remove(); clearTimeout(snackTimer); }
   const el = h('div.snack', { role: 'status' }, h('div.grow', text),
-    opts.undo ? h('button.link', { onclick: () => { opts.undo(); dismiss(); } }, 'Undo') : null);
+    opts.undo ? h('button.link', { onclick: () => { opts.undo(); dismiss(); } }, 'Undo') : null,
+    opts.action ? h('button.link', { onclick: () => { opts.action.onclick(); dismiss(); } }, opts.action.label) : null);
   function dismiss() { el.classList.remove('in'); setTimeout(() => el.remove(), 200); if (snackEl === el) snackEl = null; }
   // keep clear of sheet footers and the optimizer's run button
   if (stack.length) el.style.bottom = 'calc(var(--safe-b) + 84px)';

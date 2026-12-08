@@ -138,7 +138,27 @@ async function boot() {
   // skipped inside a sandboxed frame (a Claude artifact), where service workers are refused, and in the
   // Android app, which ships every file inside the APK
   const framed = (() => { try { return window.top !== window; } catch { return true; } })();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !framed && !window.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol !== 'file:' && !framed && !window.Capacitor) watchUpdates();
+}
+
+// Updates. The service worker serves the cached app at once, and fetches a new version in the background; the new
+// one takes over the page with a 'controllerchange'. If that comes in the first seconds, before any touch, reload
+// straight away; otherwise offer a reload, and never pull the page out from under someone using it. A phone keeps
+// an installed app suspended for days, so check again each time it comes back to the foreground.
+function watchUpdates() {
+  const sw = navigator.serviceWorker, t0 = Date.now();
+  let hadWorker = !!sw.controller, touched = false, reloading = false;
+  for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => { touched = true; }, { once: true, capture: true });
+  sw.addEventListener('controllerchange', () => {
+    if (!hadWorker) { hadWorker = true; return; }   // first install: this page already runs the current files
+    if (reloading) return;
+    const reload = () => { reloading = true; location.reload(); };
+    if (!touched && Date.now() - t0 < 10000) reload();
+    else snack('A new version is ready', { action: { label: 'Reload', onclick: reload }, ms: 60000 });
+  });
+  sw.register('sw.js').then((reg) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }).catch(() => {});
 }
 
 boot().catch((e) => {
