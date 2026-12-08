@@ -16,7 +16,7 @@ just a disclaimer: pretty much fully vibe coded with an extra layer of human ver
   [Dark Souls 2 Damage Calculator sheet](https://docs.google.com/spreadsheets/d/1IJ4O2hjBA_yQyNcbqnVRXVfCnBV7Ymwpa70kGq-T6wA)
 - **smujay**: the Dark Souls II frame data sheet (Framedata v2.0), the source of every frame data
   value in the app. [Dark Souls 2 Framedata v2.0 sheet](https://docs.google.com/spreadsheets/d/1nuGx42C_Jj23nevhXE9S2Ntvr7-KNoBDTpaWgbnnarA/edit?usp=sharing)
-- Item values were checked against [darksouls2.wiki.gg](https://darksouls2.wiki.gg); consumables come from it.
+- Item values were checked against [darksouls2.wiki.gg](https://darksouls2.wiki.gg); consumable and cut content stat icons were ripped from it.
 
 Both qui and smujay have since fucked off from the Dark Souls II community. This project exists to both keep their work accessible for the community and improve convenience for players. Qui deleted her published work when she left: the build
 maker this port is based on was recovered from a copy shared on Discord, and may be an older version
