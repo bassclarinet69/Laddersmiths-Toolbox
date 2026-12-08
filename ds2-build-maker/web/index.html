@@ -20,6 +20,10 @@
   <nav id="nav" class="nav" aria-label="Sections"></nav>
 </div>
 <div id="layer"></div>
+<!-- Opening screen of the Android app only (the web app opens straight away): shown until the app
+     has loaded, for at least a moment; a tap skips it. js/app.js removes it. -->
+<div id="launch" class="launch" hidden><img src="launch.webp" alt="The Laddersmith Manifesto, edited by Laddersmith Gilligan"></div>
+<script>if (window.Capacitor) document.getElementById('launch').hidden = false;</script>
 <noscript>This app needs JavaScript.</noscript>
 <script type="module" src="js/app.js"></script>
 </body>

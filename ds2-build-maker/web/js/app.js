@@ -20,6 +20,15 @@ import savesView from './views/saves.js';
 const TABS = [buildView, gearView, optimizeView, damageView, savesView];
 
 
+// The Android app's opening screen: stays at least MIN ms, until the app is ready; a tap skips it.
+const launchEl = document.getElementById('launch'), launchStart = performance.now();
+function endLaunch(now = false) {
+  if (!launchEl || launchEl.hidden || launchEl.classList.contains('out')) return;
+  const MIN = 1500, wait = now ? 0 : Math.max(0, MIN - (performance.now() - launchStart));
+  setTimeout(() => { launchEl.classList.add('out'); setTimeout(() => launchEl.remove(), 350); }, wait);
+}
+if (launchEl) launchEl.addEventListener('click', () => endLaunch(true));
+
 async function boot() {
   const viewEl = document.getElementById('view');
   viewEl.append(h('div.empty-state', h('div.spinner', { style: { margin: '40px auto 10px' } }), 'Loading game data…'));
@@ -120,6 +129,7 @@ async function boot() {
   });
   applyTheme(store.get().settings.theme);
   renderSummary(); renderNav(); render(true);
+  endLaunch();
   window.addEventListener('pagehide', () => store.flush());
   document.addEventListener('visibilitychange', () => { if (document.hidden) store.flush(); });
 
@@ -130,6 +140,7 @@ async function boot() {
 }
 
 boot().catch((e) => {
+  endLaunch(true);
   const v = document.getElementById('view');
   v.replaceChildren(h('div.empty-state', h('b', 'Could not start'), h('p.small', String(e && e.message || e))));
   console.error(e);

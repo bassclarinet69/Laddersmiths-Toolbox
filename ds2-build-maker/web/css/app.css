@@ -338,3 +338,11 @@ textarea.input.notes { min-height: 104px; padding: 10px 12px; line-height: 1.45;
 .flynn-head i { font-style: normal; font-weight: 500; color: var(--muted); font-size: 12px; }
 
 .about-link { display: inline-block; margin-top: 6px; color: var(--accent, #ff7a1a); font-size: 13px; text-decoration: none; }
+
+/* Android app opening screen (index.html) */
+.launch { position: fixed; inset: 0; z-index: 1000; background: #000; display: grid; place-items: center;
+  padding: calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 16px); transition: opacity .3s; }
+.launch[hidden] { display: none; }
+.launch img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.launch.out { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .launch { transition: none; } }

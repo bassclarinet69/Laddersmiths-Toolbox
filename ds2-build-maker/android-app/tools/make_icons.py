@@ -1,4 +1,5 @@
-"""App icon and splash from assets/ladder-miniature.png (the DS2 Ladder Miniature item icon).
+"""App icon from assets/ladder-miniature.png (the DS2 Ladder Miniature item icon). The opening
+screen picture is assets/launch-cover.png, shown by the app itself as web/launch.webp.
 
     python3 tools/make_icons.py              # writes assets/*.png, then run `npm run icons`
     python3 tools/make_icons.py --mipmaps    # after `npm run icons`: sharp launcher layers
@@ -41,5 +42,7 @@ else:
     fg, bg = visible(1024)
     fg.save(os.path.join(ASSETS, 'icon-foreground.png')); bg.save(os.path.join(ASSETS, 'icon-background.png'))
     full = bg.copy(); full.alpha_composite(fg); full.save(os.path.join(ASSETS, 'icon-only.png'))
+    # system launch screen: the icon on black, as Android 12+ shows it; then the app's own opening
+    # screen shows assets/launch-cover.png (web/launch.webp), so it isn't repeated in every density here
     S = 2732; sp = background(S, r=0.16, drop=0); sp.alpha_composite(foreground(S, 0.24))
     for n in ('splash.png', 'splash-dark.png'): sp.convert('RGB').save(os.path.join(ASSETS, n))
