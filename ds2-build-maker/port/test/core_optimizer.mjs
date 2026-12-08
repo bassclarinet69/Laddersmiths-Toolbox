@@ -19,7 +19,7 @@ for (let n = 0; n < N; n++) {
     class: cls, stats, armor: { helm: pick(D.names.helms), chest: pick(D.names.chests), arms: pick(D.names.arms), legs: pick(D.names.legs) },
     armorLevel: { helm: 10, chest: 10, arms: 10, legs: 10 },
     rings: [0, 1, 2, 3].map(() => (rnd() < 0.4 ? 'None' : pick(D.names.rings))),
-    weapons: [0, 1, 2, 3].map(() => (rnd() < 0.3 ? 'None' : pick(D.names.weapons))),
+    weapons: [0, 1, 2, 3, 4, 5].map(() => (rnd() < 0.3 ? 'None' : pick(D.names.weapons))),   // right 1-3, left 1-3
   };
   // keep a random pool of POOL items per slot (exclude the rest) so brute force stays quick
   const excluded = {};

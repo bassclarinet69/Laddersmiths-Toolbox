@@ -1,14 +1,16 @@
 // Gear tab: armor (with upgrade level), rings, weapons, defenses, weight.
 import { h, icon, stepper } from '../dom.js';
-import { itemIcon, metaLine, effectText, isNone, row, openDetail } from '../catalog.js';
+import { itemIcon, armorDefs, armorLineNode, effectText, isNone, row, openDetail } from '../catalog.js';
 import { openPicker } from '../picker.js';
 import { formatWeight, formatEquipLoad, formatLoadPercent } from '../../../port/core/format.js';
+import { sico } from '../sicons.js';
 import { SLOT_INFO, DEF_INFO, loadTier, loadTierLabel } from '../util.js';
 
-const WEAPON_SLOTS = ['Weapon 1', 'Weapon 2', 'Weapon 3', 'Weapon 4'];
+// build.weapons order: right hand 1-3, then left hand 1-3 (the game's six weapon slots)
+const WEAPON_SLOTS = ['Right 1', 'Right 2', 'Right 3', 'Left 1', 'Left 2', 'Left 3'];
 
 export default {
-  id: 'gear', label: 'Gear', icon: 'gear',
+  id: 'gear', label: 'Gear', icon: 'gear', art: 'gear',
   render(ctx, root) {
     const { D, store } = ctx;
     const ringId = (name) => { const r = row('rings', name); return r ? r[r.length - 1] : 0; };
@@ -21,7 +23,14 @@ export default {
 
     // ---- armor ----
     const armorBox = h('div.card.list');
-    const levelSteps = {};
+    const levelSteps = {}, defBoxes = {};
+    const defsFor = (kind, name, level) => [h('div', armorLineNode(kind, name, level)), armorDefs(kind, name, level)];
+    function armorMetas() {
+      const b = store.get().build, ch = ctx.character();
+      for (const [slot, kind] of SLOT_INFO) if (defBoxes[slot] && !isNone(b.armor[slot])) {
+        defBoxes[slot].replaceChildren(...defsFor(kind, b.armor[slot], ch.levels.actual[slot]));
+      }
+    }
     function armorRows() {
       const b = store.get().build, ch = ctx.character();
       armorBox.replaceChildren(...SLOT_INFO.map(([slot, kind, label]) => {
@@ -29,8 +38,10 @@ export default {
         const btn = h('button.slot', { type: 'button', 'aria-label': `${label}: ${isNone(name) ? 'empty' : name}. Change`,
           onclick: () => openPicker({ kind, current: name, title: label, onpick: (n) => ctx.change(`${label}: ${isNone(n) ? 'removed' : n}`, (s) => { s.build.armor[slot] = n; }, 'redraw') }) },
         itemIcon(kind, name, 46),
-        h('div.grow', h('div.slot-label', label), h('div.slot-name.ellipsis', isNone(name) ? 'Empty' : name),
-          h('div.slot-meta.row', { style: { gap: '6px' } }, reqBadge(ch.reqs[slot]), h('span.ellipsis', isNone(name) ? 'Tap to choose' : metaLine(kind, name)))));
+        h('div.grow', h('div.slot-label', label), h('div.slot-name.clamp2', isNone(name) ? 'Empty' : name),
+          reqBadge(ch.reqs[slot]), isNone(name) ? h('div.slot-meta', 'Tap to choose') : null));
+        // the defense strip gets the card's full width, under the name and the stepper
+        defBoxes[slot] = h('div.slot-defs', { hidden: isNone(name) }, isNone(name) ? null : defsFor(kind, name, ch.levels.actual[slot]));
         let step = null;
         if (cap > 0) {   // stored as typed 0-10 like the original; +5-cap items use half of it
           const actual = ch.levels.actual[slot];
@@ -38,7 +49,7 @@ export default {
             onchange: (v) => store.update((s) => { s.build.armorLevel[slot] = cap === 5 ? v * 2 : v; }, 'level') });
           levelSteps[slot] = step;
         } else delete levelSteps[slot];
-        return h('div.slot-wrap', btn, step ? h('div', { style: { display: 'grid', justifyItems: 'center', gap: '2px' } }, h('span.tiny.faint', 'Upgrade'), step) : null);
+        return h('div.slot-wrap.armor-wrap', btn, step ? h('div', { style: { display: 'grid', justifyItems: 'center', gap: '2px' } }, h('span.tiny.faint', 'Upgrade'), step) : h('div'), defBoxes[slot]);
       }));
     }
 
@@ -46,7 +57,7 @@ export default {
     function tile(kind, name, label, onpick, note, badge) {
       return h('button.tile', { type: 'button', 'aria-label': `${label}: ${isNone(name) ? 'empty' : name}. Change`,
         onclick: () => openPicker({ kind, current: name, title: label, onpick, note }) },
-      itemIcon(kind, name, 40), h('div', { style: { minWidth: 0 } }, h('div.slot-label', label), h('div.slot-name', isNone(name) ? 'Empty' : name), badge || null));
+      itemIcon(kind, name, innerWidth <= 340 ? 32 : 40), h('div', { style: { minWidth: 0 } }, h('div.slot-label', label), h('div.slot-name', isNone(name) ? 'Empty' : name), badge || null));
     }
     const ringsBox = h('div.grid2'), weaponsBox = h('div.grid2');
     function ringTiles() {
@@ -58,17 +69,20 @@ export default {
     }
     function weaponTiles() {
       const b = store.get().build, ch = ctx.character();
-      weaponsBox.replaceChildren(...b.weapons.map((name, i) => tile('weapons', name, WEAPON_SLOTS[i],
+      const t = (i) => tile('weapons', b.weapons[i], WEAPON_SLOTS[i],
         (n) => ctx.change(`${WEAPON_SLOTS[i]}: ${isNone(n) ? 'removed' : n}`, (s) => { s.build.weapons[i] = n; }, 'redraw'),
-        null, reqBadge(ch.reqs[`weapon${i + 1}`]))));
+        null, reqBadge(ch.reqs[`weapon${i + 1}`]));
+      // rows pair right k with left k; the right hand comes first
+      weaponsBox.replaceChildren(h('div.hand-label', 'Right hand'), h('div.hand-label', 'Left hand'),
+        ...[0, 1, 2].flatMap((k) => [t(k), t(k + 3)]));
     }
 
     // ---- defenses & weight ----
     const defBox = h('div'), weightBox = h('div.card.card-pad'), effectsBox = h('div');
     function numbers() {
       const ch = ctx.character();
-      defBox.replaceChildren(h('div.def-grid', DEF_INFO.map(([k, l, c]) => h('div.def-cell', h('span', h('i.dot', { style: { '--c': `var(--${c})` } }), l), h('b', ch.defense[k]))),
-        h('div.def-cell', h('span', h('i.dot', { style: { '--c': 'var(--poise)' } }), 'Poise'), h('b', Math.trunc(ch.poise)))));
+      defBox.replaceChildren(h('div.def-grid', DEF_INFO.map(([k, l]) => h('div.def-cell', h('span', sico(k, { size: 20 }), l), h('b', ch.defense[k]))),
+        h('div.def-cell', h('span', sico('poiseTotal', { size: 20 }), 'Poise'), h('b', Math.trunc(ch.poise)))));
       const tier = loadTier(ch.loadRatio), pct = Math.min(ch.loadRatio / 1.2, 1) * 100;
       weightBox.replaceChildren(
         h('div.row', h('div.grow', h('div.slot-label', 'Equip load'), h('div', h('b', { style: { fontSize: '20px' } }, formatWeight(ch.weight)), h('span.muted', ` / ${formatEquipLoad(ch.equipLoad)}`))),
@@ -89,7 +103,7 @@ export default {
       h('div.sec-title', 'Defense'), defBox, h('div.sec-title', 'Weight'), weightBox, effectsBox);
     return {
       update(why) {
-        if (why === 'level') { numbers(); return; }
+        if (why === 'level') { armorMetas(); numbers(); return; }
         armorRows(); ringTiles(); weaponTiles(); numbers();
       },
     };

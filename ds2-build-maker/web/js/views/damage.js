@@ -1,6 +1,7 @@
 // Damage tab: weapon attack rating from the current build, a port of the "Dark Souls 2 Damage
 // Calculator v2.44" sheet (port/core/damage.js; differences in port/DAMAGE.md). Pick a weapon, its
 // infusion, upgrade and buff; stats, rings, gauntlets and carry capacity come from the build.
+import { sico } from '../sicons.js';
 import { h, icon, stepper, toggle, seg, sheet } from '../dom.js';
 import { itemIcon, isNone, metaLine, openDetail } from '../catalog.js';
 import { openPicker } from '../picker.js';
@@ -40,7 +41,7 @@ const n2 = (v) => (Math.round(v * 100) / 100).toString();
 const pct = (v) => (v * 100).toFixed(2) + '%';   // the sheet shows status buildup as a percentage
 
 export default {
-  id: 'damage', label: 'Damage', icon: 'damage',
+  id: 'damage', label: 'Damage', icon: 'damage', art: 'damage',
   render(ctx, root) {
     const { store } = ctx;
     if (!DD) {
@@ -53,7 +54,7 @@ export default {
     const dm = { ...DAMAGE_DEFAULTS, ...(st.damage || {}) };
     const set = (patch, why = 'damage') => store.update((s) => { s.damage = { ...DAMAGE_DEFAULTS, ...(s.damage || {}), ...patch }; }, why);
     const W = DD.weapons.get(dm.weapon);
-    const equipped = b.weapons.filter((n) => !isNone(n));
+    const equipped = b.weapons.filter((n, i, a) => !isNone(n) && a.indexOf(n) === i);
 
     const pick = () => openPicker({ kind: 'weapons', current: dm.weapon, title: 'Weapon', detailTab: 'frames', onpick: (n) => choose(n) });
     const choose = (n) => {
@@ -103,14 +104,14 @@ export default {
       toggle({ checked: dm.broken, label: 'Broken weapon', sub: 'Base damage drops to 0', onchange: (v) => set({ broken: v }) })));
 
     // ---- result ----
-    const big = (k, label, cls) => h('div.ar-cell', { class: res.ar[k] ? '' : 'zero' }, h('span', { style: { color: `var(--${cls})` } }, label), h('b', String(res.ar[k])));
-    const statusLine = STATUS.filter(([k]) => res.ar[k]).map(([k, label, cls]) => h('div.ar-status', h('span', { style: { color: `var(--${cls})` } }, label), h('b', pct(res.ar[k]))));
+    const big = (k, label) => h('div.ar-cell', { class: res.ar[k] ? '' : 'zero' }, h('span', sico('atk.' + k, { size: 20 }), label), h('b', String(res.ar[k])));
+    const statusLine = STATUS.filter(([k]) => res.ar[k]).map(([k, label]) => h('div.ar-status', h('span', sico('atk.' + k, { size: 20 }), label), h('b', pct(res.ar[k]))));
     const rq = requirementStatus(DD, row, dctx.stats);
     const unmet = ['str', 'dex', 'int', 'fth'].filter((k) => rq.status[k] === 'unmet').map((k) => k.toUpperCase());
     const twoHand = rq.status.str === 'two-hand';
     const REQ_LABEL = { ok: '', 'two-hand': 'Two-hand only', unmet: 'Not met' };
     const reqs = h('div.reqs', ['str', 'dex', 'int', 'fth'].map((k) => h('div', { class: 'req ' + rq.status[k] },
-      h('span', k.toUpperCase()), h('b', String(rq.req[k])), h('i', `you ${dctx.stats[k]}`), rq.status[k] !== 'ok' ? h('em', REQ_LABEL[rq.status[k]]) : null)));
+      h('span', sico(k, { size: 16 }), k.toUpperCase()), h('b', String(rq.req[k])), h('i', `you ${dctx.stats[k]}`), rq.status[k] !== 'ok' ? h('em', REQ_LABEL[rq.status[k]]) : null)));
     const cat = isCatalyst(DD, dm.weapon);
     const setupLine = `${inf} +${J}${buff ? ' · ' + buffName : ''}${dm.broken ? ' · broken' : ''}`;
     root.append(h('div.sec-title', cat ? 'Spell attack' : 'Attack rating'),
@@ -118,7 +119,7 @@ export default {
         cat ? h('div.ar-total', h('div', h('span', 'Catalyst'), h('div.small.muted', setupLine),
           h('div.small.muted.cat-note', 'Each element is the spell attack for spells of that element, so they don\u2019t add up to one total.')))
           : h('div.ar-total', h('div', h('span', 'Total'), h('div.small.muted', setupLine)), h('b', String(res.ar.total))),
-        h('div.ar-grid', ELEMENTS.map(([k, l, c]) => big(k, l, c))),
+        h('div.ar-grid', ELEMENTS.map(([k, l]) => big(k, l))),
         statusLine.length ? h('div.ar-statuses', statusLine) : null,
         fc ? h('div.flynn-note', { class: fc.arrows ? 'ranged' : '' },
           h('div.flynn-head', h('span', fc.arrows ? 'Arrow and critical damage' : 'Critical damage'),
@@ -135,22 +136,26 @@ export default {
         .filter(([k]) => dctx.n[k]).map(([, v]) => v)].filter(Boolean);
     const B = dctx.bonus;
     root.append(h('div.sec-title', 'From your build'), h('div.card.card-pad',
-      h('div.kv3', [['STR', dctx.stats.str], ['DEX', dctx.stats.dex], ['INT', dctx.stats.int], ['FTH', dctx.stats.fth], ['ADP', dctx.stats.adp], ['Lowest stat', Math.min(...Object.values(dctx.stats))]]
-        .map(([l, v]) => h('div', h('span', l), h('b', String(v))))),
+      h('div.kv3', [['STR', dctx.stats.str, 'str'], ['DEX', dctx.stats.dex, 'dex'], ['INT', dctx.stats.int, 'int'], ['FTH', dctx.stats.fth, 'fth'], ['ADP', dctx.stats.adp, 'adp'], ['Lowest stat', Math.min(...Object.values(dctx.stats))]]
+        .map(ikv)),
       h('div.small.muted', { style: { margin: '12px 0 6px' } }, 'Attack bonuses'),
-      h('div.kv3', [['STR', B.str], ['DEX', B.dex], ['Magic', B.magic], ['Lightning', B.lightning], ['Fire', B.fire], ['Dark', B.dark], ['Poison', B.poison], ['Bleed', B.bleed], ['Mundane', B.mundane]]
-        .map(([l, v]) => h('div', h('span', l), h('b', String(v))))),
+      h('div.kv3', [['STR', B.str, 'bonus.str'], ['DEX', B.dex, 'bonus.dex'], ['Magic', B.magic, 'bonus.magic'], ['Lightning', B.lightning, 'bonus.lightning'], ['Fire', B.fire, 'bonus.fire'],
+        ['Dark', B.dark, 'bonus.dark'], ['Poison', B.poison, 'bonus.poison'], ['Bleed', B.bleed, 'bonus.bleed'], ['Mundane', B.mundane, 'mundane']]
+        .map(ikv)),
       h('div.small.muted', { style: { marginTop: '12px' } }, ringBits.length ? 'Active: ' + ringBits.join(' · ') : 'No rings or gauntlets that change AR')));
 
     // ---- weapon facts and frame data ----
     root.append(h('div.sec-title', 'Weapon stats'), h('div.card.card-pad', h('div.kv3',
-      [['Weight', n2(info.weight)], ['Durability', info.durability], ['Counter', `×${n2(info.counter)}`],
-        ['Poise dmg PvE', n2(info.poiseDamage.pve)], ['Poise dmg PvP', n2(info.poiseDamage.pvp)], ['Posture', n2(info.posture)]]
-        .map(([l, v]) => h('div', h('span', l), h('b', String(v)))))),
+      [['Weight', n2(info.weight), 'weight'], ['Durability', info.durability, 'durability'], ['Counter', `×${n2(info.counter)}`, 'counter'],
+        ['Poise dmg PvE', n2(info.poiseDamage.pve), 'poiseDamage'], ['Poise dmg PvP', n2(info.poiseDamage.pvp), 'poiseDamage'], ['Posture', n2(info.posture)]]
+        .map(ikv))),
     h('div', h('div.sec-title', 'Frame data', h('button.link', { onclick: () => openDetail('weapons', dm.weapon, { tab: 'frames' }) }, 'Open')),
       h('div.card.card-pad', frameTable(dm.weapon))));
   },
 };
+
+// a kv3 cell with an optional stat icon before its label
+const ikv = ([l, v, ic]) => h('div', h('span.ico-label', ic ? sico(ic, { size: 16 }) : null, l), h('b', String(v)));
 
 function breakdown(res) {
   let open = false;
@@ -159,7 +164,7 @@ function breakdown(res) {
     const rows = terms.filter(([t]) => res.terms[t]);
     if (!rows.length) return null;
     const status = k === 'poison' || k === 'bleed';
-    return h('div.ar-break-el', h('div.ar-break-head', h('span', { style: { color: `var(--${cls})` } }, label),
+    return h('div.ar-break-el', h('div.ar-break-head', h('span.ico-label', sico('atk.' + k, { size: 18 }), label),
       h('b', status ? `${n2(res.raw[k] / 0.002)} buildup` : n2(res.raw[k]))),
     rows.map(([t, l]) => h('div.ar-break-row', h('span', l), h('span', (res.terms[t] > 0 ? '+' : '') + n2(res.terms[t])))));
   }).filter(Boolean));

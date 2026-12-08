@@ -1,7 +1,7 @@
 // Item picker: a tall bottom sheet with search, sort chips, recent picks and an info button
 // per row that opens the item detail sheet (where tabs like frame data live).
 import { h, icon, sheet } from './dom.js';
-import { itemIcon, metaLine, listItems, openDetail, SORTS, ARMOR_KINDS, KINDS } from './catalog.js';
+import { itemIcon, metaNode, armorLegend, listItems, openDetail, SORTS, ARMOR_KINDS, KINDS } from './catalog.js';
 
 let recentsApi = { get: () => [], push: () => {} };
 export function initPicker(api) { recentsApi = api; }
@@ -16,7 +16,8 @@ export function openPicker({ kind, current, title, onpick, note, allowNone = tru
     autocomplete: 'off', autocapitalize: 'off', spellcheck: false, 'aria-label': 'Search' });
   const sorts = ARMOR_KINDS.includes(kind) ? SORTS.armor : SORTS.other;
   const sortBar = h('div.sort', { role: 'group', 'aria-label': 'Sort' });
-  const top = h('div', h('div.search', icon('search'), input), sortBar);
+  const top = h('div', h('div.search', icon('search'), input), sortBar,
+    ARMOR_KINDS.includes(kind) ? h('div.pick-legend', armorLegend(), h('span.tiny.faint', 'At max upgrade')) : null);
   const s = sheet({ title: title || `Choose ${KINDS[kind].label.toLowerCase()}`, tall: true, top });
   const list = h('div');
   s.body.append(list);
@@ -28,7 +29,7 @@ export function openPicker({ kind, current, title, onpick, note, allowNone = tru
       h('button.row.grow', { style: { border: 0, background: 'none', padding: 0, textAlign: 'left', minHeight: '52px' }, onclick: () => pick(name) },
         itemIcon(kind, name, 44),
         h('div.grow', h('div.slot-name.ellipsis', name === 'None' ? 'Empty' : name),
-          h('div.slot-meta.ellipsis', n ? h('span', { style: { color: 'var(--warn)' } }, n) : metaLine(kind, name)))),
+          h('div.slot-meta' + (ARMOR_KINDS.includes(kind) && name !== 'None' && !n ? '' : '.ellipsis'), n ? h('span', { style: { color: 'var(--warn)' } }, n) : metaNode(kind, name)))),
       name !== 'None' ? h('button.icon-btn', { 'aria-label': `Details for ${name}`, onclick: () => {
         const d = openDetail(kind, name, { tab: detailTab, actions: [h('button.btn.primary', { onclick: () => { d.close('pick'); pick(name); } }, 'Choose')] });
       } }, icon('info')) : null);

@@ -31,7 +31,8 @@ export function defaultBuild(D) {
     class: cls, stats: classMinimums(D, cls),
     armor: { helm: 'None', chest: 'None', arms: 'None', legs: 'None' },
     armorLevel: { helm: 10, chest: 10, arms: 10, legs: 10 },
-    rings: ['None', 'None', 'None', 'None'], weapons: ['None', 'None', 'None', 'None'],
+    rings: ['None', 'None', 'None', 'None'],
+    weapons: ['None', 'None', 'None', 'None', 'None', 'None'],   // right hand 1-3, left hand 1-3 (WEAPON_SLOTS)
     consumables: [],   // item names, at most MAX_CONSUMABLES; empty by default
     notes: '',         // free text, saved and shared with the build
   };
@@ -60,9 +61,12 @@ export function sanitizeBuild(D, b) {
     const n = b.armor && b.armor[s]; out.armor[s] = D.index[TABLE[s]].has(String(n)) ? String(n) : 'None';
     const l = Number(b.armorLevel && b.armorLevel[s]); out.armorLevel[s] = Number.isFinite(l) ? Math.max(0, Math.min(10, Math.round(l))) : 10;
   }
-  for (const [k, part] of [['rings', 'rings'], ['weapons', 'weapons']]) {
-    out[k] = [0, 1, 2, 3].map((i) => { const n = b[k] && b[k][i]; return D.index[part].has(String(n)) ? String(n) : 'None'; });
-  }
+  const item = (part, n) => (D.index[part].has(String(n)) ? String(n) : 'None');
+  out.rings = [0, 1, 2, 3].map((i) => item('rings', b.rings && b.rings[i]));
+  // builds saved before the hand slots had four weapons: read them as right 1-2 and left 1-2
+  let w = Array.isArray(b.weapons) ? b.weapons : [];
+  if (w.length === 4) w = [w[0], w[1], 'None', w[2], w[3], 'None'];
+  out.weapons = out.weapons.map((_, i) => item('weapons', w[i]));
   // unknown names are kept only if the list didn't load, so a missing file never wipes them
   out.consumables = (Array.isArray(b.consumables) ? b.consumables : []).map(String)
     .filter((n, i, a) => n && n !== 'None' && a.indexOf(n) === i && (!consumablesLoaded() || isConsumable(n))).slice(0, MAX_CONSUMABLES);

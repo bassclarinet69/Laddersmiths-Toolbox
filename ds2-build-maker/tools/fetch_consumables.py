@@ -1,5 +1,7 @@
 """Build data/ds2_consumables.json from darksouls2.wiki.gg.
 
+Only items that can go on the item hotbar are kept (NOT_HOTBAR lists the rest).
+
 Source: the wiki's "Consumables" page (its item tables, grouped by section) plus the
 "Soul Items" category (soul items are consumed for souls). Each entry: name, group, use.
 
@@ -44,6 +46,16 @@ def parse_tables(w):
             else: sub = name
     return out
 
+# Items that can't be put on the item hotbar and used from it: they're handed to an NPC, offered to a
+# covenant, burned at a bonfire or used through an interaction prompt. Soapstones and red eye orbs are left
+# out too (multiplayer-only, not part of a build's loadout).
+NOT_HOTBAR = {
+    'Estus Flask Shard', 'Sublime Bone Dust', 'Bonfire Ascetic', 'Fragrant Branch of Yore', "Pharros' Lockstone",
+    'Smelter Wedge', 'Petrified Something', 'Rubbish', 'Soul Vessel',
+    'Awestone', 'Dragon Scale', 'Petrified Egg', 'Rat Tail', 'Sunlight Medal',
+    'White Sign Soapstone', 'Red Sign Soapstone', 'Small White Sign Soapstone', 'Cracked Red Eye Orb', 'Crushed Eye Orb',
+}
+
 def main():
     w = api(action='parse', page='Consumables', prop='wikitext', redirects=1)['parse']['wikitext']['*']
     items = parse_tables(w)
@@ -56,7 +68,7 @@ def main():
                       'use': 'Consumed for souls' if generic.match(s) else 'Boss soul: consumed for souls, or traded to Straid or Ornifex'})
     seen, res = set(), []
     for o in items:
-        if o['name'] and o['name'] not in seen:
+        if o['name'] and o['name'] not in seen and o['name'] not in NOT_HOTBAR:
             seen.add(o['name']); res.append(o)
     with open(OUT, 'w', encoding='utf-8') as fh:
         json.dump({'source': 'https://darksouls2.wiki.gg/wiki/Consumables and Category:Soul Items', 'fetched': date.today().isoformat(), 'items': res},

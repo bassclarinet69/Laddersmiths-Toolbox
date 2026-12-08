@@ -1,6 +1,7 @@
 // Item catalog shared by every tab: icons, one-line summaries, search, sorting, and the
 // item detail sheet. Other modules (damage calculator, frame data) add tabs to the detail
 // sheet with registerDetailTab() instead of building their own item views.
+import { sico } from './sicons.js';
 import { h, icon, sheet } from './dom.js';
 
 export const KINDS = {
@@ -60,11 +61,36 @@ const cap = (kind, r) => r[c(kind, 'upgrade_type')] || 0;
 export function armorDef(kind, r, key, level) {
   return r[c(kind, `def_${key}`)] + level * r[c(kind, `def_${key}_per_level`)];
 }
-export function armorSummary(kind, name) {
-  const r = row(kind, name), L = cap(kind, r);
-  const phys = (armorDef(kind, r, 'strike', L) + armorDef(kind, r, 'slash', L) + armorDef(kind, r, 'thrust', L)) / 3;
-  const elem = ['magic', 'fire', 'lightning', 'dark'].reduce((t, k) => t + armorDef(kind, r, k, L), 0) / 4;
-  return { weight: r[c(kind, 'weight')], poise: r[c(kind, 'poise')], phys, elem, cap: L };
+const PHYS = [['strike', 'Strike'], ['slash', 'Slash'], ['thrust', 'Thrust']];
+const ELEMS = [['magic', 'Magic'], ['fire', 'Fire'], ['lightning', 'Lightning'], ['dark', 'Dark']];
+/** An armor piece's weight, poise and every defense at an upgrade level (default: its max). */
+export function armorStats(kind, name, level) {
+  const r = row(kind, name), max = cap(kind, r), L = level == null ? max : Math.max(0, Math.min(level, max));
+  const out = { weight: r[c(kind, 'weight')], poise: r[c(kind, 'poise')], level: L, cap: max };
+  for (const [k] of [...PHYS, ...ELEMS]) out[k] = armorDef(kind, r, k, L);
+  out.phys = Math.min(out.strike, out.slash, out.thrust);   // lowest physical, like the optimizer's "Phys DEF Lowest"
+  return out;
+}
+export const armorSummary = (kind, name) => armorStats(kind, name);
+
+/** The defense strip under an armor piece's name: strike / slash / thrust, then each element, with its colour. */
+/** The defense strip: strike / slash / thrust, then magic / fire / lightning / dark, each with its icon. */
+export function armorDefs(kind, name, level) {
+  const s = armorStats(kind, name, level), n = (v) => String(Math.round(v));
+  const ic = (k) => sico(k, { armor: true, size: 16 });
+  return h('div.armor-defs', { role: 'img', 'aria-label': [...PHYS, ...ELEMS].map(([k, l]) => `${l} ${n(s[k])}`).join(', ') },
+    // one 4-column grid so physical and elemental values line up; the physical row has an empty 4th cell
+    h('div.defs.defs-grid', PHYS.map(([k]) => h('span.def', ic(k), n(s[k]))), h('span'), ELEMS.map(([k]) => h('span.def', ic(k), n(s[k])))));
+}
+const armorLine = (kind, name, level) => { const s = armorStats(kind, name, level); return `${r1(s.weight)} wt · ${r1(s.poise)} poise`; };
+function armorMeta(kind, name, level) {
+  return h('div.armor-meta', h('div', armorLine(kind, name, level)), armorDefs(kind, name, level));
+}
+/** Weight and poise only, for rows that show armorDefs() on their own line. */
+export const armorLineNode = (kind, name, level) => document.createTextNode(armorLine(kind, name, level));
+/** Legend for the strip, shown once at the top of an armor list. */
+export function armorLegend() {
+  return h('div.defs.defs-legend', [...PHYS, ...ELEMS].map(([k, l]) => h('span.def', sico(k, { armor: true, size: 16 }), l)));
 }
 
 const BONUS = [['vgr', 'VGR'], ['end', 'END'], ['vit', 'VIT'], ['str', 'STR'], ['dex', 'DEX'], ['adp', 'ADP'], ['int', 'INT'], ['fth', 'FTH']];
@@ -72,18 +98,25 @@ function bonusText(kind, r) {
   return BONUS.map(([k, l]) => { const v = r[c(kind, `bonus_${k}`)] || 0; return v ? `${l} ${v > 0 ? '+' : ''}${v}` : null; }).filter(Boolean);
 }
 const reqText = (kind, r) => ['str', 'dex', 'int', 'fth'].map((k) => r[c(kind, `req_${k}`)] || 0);
+// requirements as attribute icons with numbers (the text form stays in the aria-label)
+const reqNode = (req) => h('span.req-icons', { 'aria-label': `STR ${req[0]}, DEX ${req[1]}, INT ${req[2]}, FTH ${req[3]}` },
+  ['str', 'dex', 'int', 'fth'].map((k, i) => h('span', { 'aria-hidden': 'true' }, sico(k, { size: 16 }), String(req[i]))));
 
 /** One line under the item name in lists. */
 export function metaLine(kind, name) {
   if (isNone(name)) return 'Remove the item from this slot';
   const r = row(kind, name);
   if (ARMOR_KINDS.includes(kind)) {
-    const s = armorSummary(kind, name);
-    return `${r1(s.weight)} wt · ${r1(s.poise)} poise · ${Math.round(s.phys)} phys · ${Math.round(s.elem)} elem`;
+    const s = armorStats(kind, name), n = (k) => Math.round(s[k]);
+    return `${r1(s.weight)} wt · ${r1(s.poise)} poise · ${n('strike')}/${n('slash')}/${n('thrust')} · magic ${n('magic')} · fire ${n('fire')} · lightning ${n('lightning')} · dark ${n('dark')}`;
   }
   if (kind === 'rings') { const e = String(r[c(kind, 'effect')] || ''); return e && e !== '-' ? e : `${r1(r[c(kind, 'weight')])} wt`; }
   const req = reqText(kind, r);
   return `${r1(r[c(kind, 'weight')])} wt · ${req.join(' / ')} req`;
+}
+/** metaLine as a node: armor gets the coloured defense strip, at `level` if given (else at max upgrade). */
+export function metaNode(kind, name, level) {
+  return ARMOR_KINDS.includes(kind) && !isNone(name) ? armorMeta(kind, name, level) : document.createTextNode(metaLine(kind, name));
 }
 export const effectText = (kind, name) => { if (isNone(name)) return ''; const e = String(row(kind, name)[c(kind, 'effect')] || ''); return e === '-' ? '' : e; };
 
@@ -106,7 +139,9 @@ export const SORTS = {
   armor: [
     { id: 'name', label: 'Name' }, { id: 'weight', label: 'Lightest', key: (s) => s.weight },
     { id: 'poise', label: 'Poise', key: (s) => -s.poise }, { id: 'phys', label: 'Physical', key: (s) => -s.phys },
-    { id: 'elem', label: 'Elemental', key: (s) => -s.elem }, { id: 'eff', label: 'Phys / wt', key: (s) => -(s.phys / Math.max(s.weight, 0.1)) },
+    { id: 'magic', label: 'Magic', key: (s) => -s.magic }, { id: 'fire', label: 'Fire', key: (s) => -s.fire },
+    { id: 'lightning', label: 'Lightning', key: (s) => -s.lightning }, { id: 'dark', label: 'Dark', key: (s) => -s.dark },
+    { id: 'eff', label: 'Phys / wt', key: (s) => -(s.phys / Math.max(s.weight, 0.1)) },
   ],
   other: [{ id: 'name', label: 'Name' }, { id: 'weight', label: 'Lightest' }],
 };
@@ -147,13 +182,13 @@ export function openDetail(kind, name, { tab, actions } = {}) {
     panel.replaceChildren(tabs.find((t) => t.id === current).render(ctx));
   }
   s.body.append(h('div.detail-hero', itemIcon(kind, name, 72), h('div.grow', h('div.slot-name', { style: { fontSize: '18px' } }, name),
-    h('div.small.muted', metaLine(kind, name)))), tabs.length > 1 ? tabBar : null, panel);
+    h('div.small.muted', metaNode(kind, name)))), ...(tabs.length > 1 ? [tabBar] : []), panel);
   show();
   return s;
 }
 
 // Built-in "Stats" tab for every kind.
-function kv(pairs) { return h('dl.kv', pairs.filter(Boolean).flatMap(([k, v]) => [h('dt', k), h('dd', v)])); }
+function kv(pairs, armor = false) { return h('dl.kv', pairs.filter(Boolean).flatMap(([k, v, ic]) => [h('dt', ic ? h('span.ico-label', sico(ic, { armor, size: 18 }), k) : k), h('dd', v)])); }
 const DEF_KEYS = [['strike', 'Strike', 'phys'], ['slash', 'Slash', 'phys'], ['thrust', 'Thrust', 'phys'], ['magic', 'Magic', 'magic'], ['fire', 'Fire', 'fire'],
   ['lightning', 'Lightning', 'lightning'], ['dark', 'Dark', 'dark'], ['poison', 'Poison', 'poison'], ['bleed', 'Bleed', 'bleed'], ['petrify', 'Petrify', 'petrify'], ['curse', 'Curse', 'curse']];
 function statsTab({ kind, name, row: r }) {
@@ -166,30 +201,30 @@ function statsTab({ kind, name, row: r }) {
     const L = cap(kind, r);
     wrap.append(h('table.delta-table', h('tbody',
       h('tr', h('td.muted.small', 'Defense'), h('td.muted.small', '+0'), h('td.muted.small', `+${L}`)),
-      DEF_KEYS.map(([k, l, col]) => h('tr', h('td', h('span.row', h('i.dot', { style: { '--c': `var(--${col})` } }), l)),
+      DEF_KEYS.map(([k, l]) => h('tr', h('td', h('span.ico-label', sico(k, { armor: true, size: 20 }), l)),
         h('td', Math.round(armorDef(kind, r, k, 0))), h('td', Math.round(armorDef(kind, r, k, L))))))));
     const req = reqText(kind, r);
     wrap.append(h('div', { style: { height: '14px' } }), kv([
-      ['Weight', r1(r[c(kind, 'weight')])], ['Poise', r1(r[c(kind, 'poise')])], ['Max upgrade', `+${L}`],
-      req.some(Boolean) && ['Requires', `STR ${req[0]} · DEX ${req[1]} · INT ${req[2]} · FTH ${req[3]}`],
+      ['Weight', r1(r[c(kind, 'weight')]), 'weight'], ['Poise', r1(r[c(kind, 'poise')]), 'poise'], ['Max upgrade', `+${L}`],
+      req.some(Boolean) && ['Requires', reqNode(req)],
       bonuses.length && ['Bonuses', bonuses.join(', ')],
-      r[c(kind, 'item_discovery')] && ['Item discovery', `+${r[c(kind, 'item_discovery')]}`],
-      r[c(kind, 'equip_load_mult')] !== 1 && ['Equip load', `×${r[c(kind, 'equip_load_mult')]}`],
-    ]));
+      r[c(kind, 'item_discovery')] && ['Item discovery', `+${r[c(kind, 'item_discovery')]}`, 'itemDiscovery'],
+      r[c(kind, 'equip_load_mult')] !== 1 && ['Equip load', `×${r[c(kind, 'equip_load_mult')]}`, 'equipLoad'],
+    ], true));
   } else if (kind === 'rings') {
-    const defs = [['def_physical_flat', 'Physical'], ['def_magic', 'Magic'], ['def_fire', 'Fire'], ['def_lightning', 'Lightning'], ['def_dark', 'Dark'],
-      ['def_poison', 'Poison'], ['def_bleed', 'Bleed'], ['def_petrify', 'Petrify'], ['def_curse', 'Curse']]
-      .map(([k, l]) => (r[c(kind, k)] ? [l, (r[c(kind, k)] > 0 ? '+' : '') + r[c(kind, k)]] : null));
-    const mult = [['hp_mult', 'HP'], ['equip_load_mult', 'Equip load'], ['stamina_mult', 'Stamina'], ['cast_speed_mult', 'Cast speed']]
-      .map(([k, l]) => (r[c(kind, k)] !== 1 ? [l, `×${r[c(kind, k)]}`] : null));
-    wrap.append(kv([['Weight', r1(r[c(kind, 'weight')])], bonuses.length && ['Bonuses', bonuses.join(', ')], ...defs, ...mult,
-      r[c(kind, 'poise')] && ['Poise', `+${r[c(kind, 'poise')]}`], r[c(kind, 'spell_slots')] && ['Spell slots', `+${r[c(kind, 'spell_slots')]}`]]));
+    const defs = [['def_physical_flat', 'Physical', 'phys'], ['def_magic', 'Magic', 'magic'], ['def_fire', 'Fire', 'fire'], ['def_lightning', 'Lightning', 'lightning'], ['def_dark', 'Dark', 'dark'],
+      ['def_poison', 'Poison', 'poison'], ['def_bleed', 'Bleed', 'bleed'], ['def_petrify', 'Petrify', 'petrify'], ['def_curse', 'Curse', 'curse']]
+      .map(([k, l, ic]) => (r[c(kind, k)] ? [l, (r[c(kind, k)] > 0 ? '+' : '') + r[c(kind, k)], ic] : null));
+    const mult = [['hp_mult', 'HP', 'hp'], ['equip_load_mult', 'Equip load', 'equipLoad'], ['stamina_mult', 'Stamina', 'stamina'], ['cast_speed_mult', 'Cast speed', 'castSpeed']]
+      .map(([k, l, ic]) => (r[c(kind, k)] !== 1 ? [l, `×${r[c(kind, k)]}`, ic] : null));
+    wrap.append(kv([['Weight', r1(r[c(kind, 'weight')]), 'weight'], bonuses.length && ['Bonuses', bonuses.join(', ')], ...defs, ...mult,
+      r[c(kind, 'poise')] && ['Poise', `+${r[c(kind, 'poise')]}`, 'poiseTotal'], r[c(kind, 'spell_slots')] && ['Spell slots', `+${r[c(kind, 'spell_slots')]}`, 'slots']]));
   } else {
     const req = reqText(kind, r);
-    const defs = [['def_magic', 'Magic'], ['def_fire', 'Fire'], ['def_lightning', 'Lightning'], ['def_dark', 'Dark'], ['def_poison', 'Poison'],
-      ['def_bleed_petrify_curse', 'Bleed / petrify / curse']].map(([k, l]) => (r[c(kind, k)] ? [l + ' def', (r[c(kind, k)] > 0 ? '+' : '') + r[c(kind, k)]] : null));
-    wrap.append(kv([['Weight', r1(r[c(kind, 'weight')])], ['Requires', `STR ${req[0]} · DEX ${req[1]} · INT ${req[2]} · FTH ${req[3]}`],
-      ['Two-handed STR', String(Math.trunc(req[0] * 0.5))], bonuses.length && ['Bonuses', bonuses.join(', ')], ...defs]));
+    const defs = [['def_magic', 'Magic', 'magic'], ['def_fire', 'Fire', 'fire'], ['def_lightning', 'Lightning', 'lightning'], ['def_dark', 'Dark', 'dark'], ['def_poison', 'Poison', 'poison'],
+      ['def_bleed_petrify_curse', 'Bleed / petrify / curse', 'bleed']].map(([k, l, ic]) => (r[c(kind, k)] ? [l + ' def', (r[c(kind, k)] > 0 ? '+' : '') + r[c(kind, k)], ic] : null));
+    wrap.append(kv([['Weight', r1(r[c(kind, 'weight')]), 'weight'], ['Requires', reqNode(req)],
+      ['Two-handed', String(Math.trunc(req[0] * 0.5)), 'str'], bonuses.length && ['Bonuses', bonuses.join(', ')], ...defs]));
   }
   return wrap;
 }

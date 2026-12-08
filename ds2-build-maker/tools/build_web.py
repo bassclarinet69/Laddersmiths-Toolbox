@@ -86,8 +86,18 @@ def main():
     with open(os.path.join(icons_out, 'atlas.json'), 'w', encoding='utf-8') as fh: json.dump(atlas, fh, separators=(',', ':'))
     stats_out = os.path.join(OUT, 'Assets', 'Icons', 'Stats')
     os.makedirs(stats_out)
-    for s in ('Vigor', 'Endurance', 'Vitality', 'Attunement', 'Strength', 'Dexterity', 'Adaptability', 'Intelligence', 'Faith'):
-        shutil.copy2(os.path.join(WEB, 'Assets', 'Icons', 'Stats', s + '.png'), stats_out)
+    # every stat icon (91 small PNGs, ~370 KB): the attributes on the Build tab and the ones js/sicons.js uses
+    for f in sorted(os.listdir(os.path.join(WEB, 'Assets', 'Icons', 'Stats'))):
+        if f.endswith('.png'): shutil.copy2(os.path.join(WEB, 'Assets', 'Icons', 'Stats', f), stats_out)
+    # the bottom-bar game icons (a tab's art)
+    shutil.copytree(os.path.join(WEB, 'Assets', 'Icons', 'Nav'), os.path.join(OUT, 'Assets', 'Icons', 'Nav'))
+    # sw.js precaches the stat icons sicons.js uses: the two lists must agree
+    with open(os.path.join(WEB, 'js', 'sicons.js'), encoding='utf-8') as fh: sj = fh.read()
+    files = re.findall(r":\s*'([A-Z][A-Za-z_]+)'", sj)
+    armor = re.findall(r"'(\w+)'", re.search(r"new Set\(\[(.*?)\]\)", sj).group(1))
+    want = set(files) | {re.search(rf"\b{k}: '(\w+)'", sj).group(1) + '_Armor' for k in armor}
+    with open(os.path.join(WEB, 'sw.js'), encoding='utf-8') as fh: have = set(re.findall(r"'(\w+)'", re.search(r"STAT_ICONS = \[(.*?)\]", fh.read()).group(1)))
+    if want != have: raise SystemExit(f'sw.js STAT_ICONS out of date: missing {sorted(want - have)}, extra {sorted(have - want)}')
     # report
     left = []
     for dirpath, _, files in os.walk(OUT):

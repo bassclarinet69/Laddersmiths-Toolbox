@@ -21,7 +21,7 @@ export function loadFrames() {
 export const framesFor = (name) => (data ? data.weapons[name] || null : null);
 
 const GROUPS = ['1H', '2H', 'Powerstance', 'Other'];
-const GROUP_LABEL = { '1H': '1H', '2H': '2H', Powerstance: 'Power', Other: 'Other' };
+const GROUP_LABEL = { '1H': '1H', '2H': '2H', Powerstance: 'PS', Other: 'Other' };
 
 // Left hand, not powerstanced. The sheet has no left-hand data (its raw animations are all right-hand);
 // its notes say "offhand attacks are generally identical to mainhand attacks, other than weapons that

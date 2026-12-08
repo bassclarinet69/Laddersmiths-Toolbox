@@ -9,7 +9,7 @@ from any static server and open `/web/`. For example:
 
     cd ds2-build-maker && python3 -m http.server 8000     # then open http://localhost:8000/web/
 
-On Android, open it in Chrome and use "Install app" (Saves → Settings) or the browser menu.
+On Android, open it in Chrome and use "Install app" (Settings tab) or the browser menu.
 Install and offline mode need HTTPS (GitHub Pages works; serve the repository and open
 `/ds2-build-maker/web/`).
 
@@ -22,11 +22,13 @@ fall back to the clipboard.
 ## Tabs
 | Tab | What it does |
 |---|---|
+| (all tabs) | Defenses, attack, stats and requirements use the game's own stat icons (`web/js/sicons.js`, `Assets/Icons/Stats`). |
 | Build | Class, the nine stats (tap the number to type, hold − / + to repeat), soul level, up to ten consumables (none by default), and notes that are saved and shared with the build. |
-| Gear | Armor with upgrade level, 4 rings, 4 weapons, defenses, weight and roll tier, item effects. |
-| Optimize | Rank by, max load, minimums, Flynn's Ring, Auto / Lock per slot, the armory exclusion list, results with a before/after preview. Runs in a Web Worker; Cancel stops it. |
+| Gear | Armor with upgrade level, 4 rings, 6 weapons (right hand 1-3, left hand 1-3), defenses, weight and roll tier, item effects. |
+| Optimize | Rank by, max load, minimums, Flynn's Ring, Auto / Lock per slot, Allowed armor (the original's blacklist: untick pieces the search may not use, per slot or for all four), results with a before/after preview. Runs in a Web Worker; Cancel stops it. |
 | Damage | Weapon attack rating from the build: infusion, upgrade, buff, balm, Sacred Oath, broken; per-element AR, poison / bleed, requirements and a term-by-term breakdown. Port of the v2.44 damage calculator sheet (`port/core/damage.js`, `port/DAMAGE.md`). Frame data per move (Framedata v2.0 sheet, `port/FRAMES.md`). |
-| Saves | Named builds (save, load, rename, duplicate, delete), import/export JSON, share, theme. |
+| Saves | Named builds (save, load, rename, duplicate, delete), import/export JSON, share. |
+| Settings | Theme, install, reset everything, and credits / about. |
 
 The summary bar at the top (level, HP, stamina, load %, poise) is always visible; tap it for every
 derived stat. Destructive actions show an Undo snackbar instead of a confirm dialog. Android's

@@ -1,6 +1,7 @@
 // App shell: loads data, owns the store, the pinned summary bar and the bottom tabs.
-// A tab is a module { id, label, icon, render(ctx, root), soon? }. Adding the damage
+// A tab is a module { id, label, icon, art?, render(ctx, root), soon? } (art: a game-icon name in Assets/Icons/Nav, shown in place of the glyph). Adding the damage
 // calculator or anything else = write a module and list it in TABS.
+import { sico } from './sicons.js';
 import { loadData, FIXES_ALL } from '../../port/core/data.js';
 import { computeCharacter } from '../../port/core/character.js';
 import { formatLoadPercent, formatWeight, formatEquipLoad, formatCastSpeed } from '../../port/core/format.js';
@@ -16,8 +17,9 @@ import gearView from './views/gear.js';
 import optimizeView from './views/optimize.js';
 import damageView from './views/damage.js';
 import savesView from './views/saves.js';
+import settingsView from './views/settings.js';
 
-const TABS = [buildView, gearView, optimizeView, damageView, savesView];
+const TABS = [buildView, gearView, optimizeView, damageView, savesView, settingsView];
 
 
 // The Android app's opening screen: stays at least MIN ms, until the app is ready; a tap skips it.
@@ -80,14 +82,14 @@ async function boot() {
       onclick: () => { sumOpen = !sumOpen; renderSummary(); } },
     cell('Level', ch.soulLevel), cell('HP', ch.hp), cell('Stamina', ch.stamina),
     cell('Load', formatLoadPercent(ch.loadRatio), 'tier-' + tier), cell('Poise', Math.trunc(ch.poise)));
-    const kv = (label, v) => h('div', h('span', label), h('b', v));
+    const kv = (label, v, ic) => h('div', h('span.ico-label', ic ? sico(ic, { size: 15 }) : null, label), h('b', v));
     const more = h('div.sum-more', h('div.kv3',
-      kv('Soul memory', ch.soulMemoryMin.toLocaleString()), kv('Weight', `${formatWeight(ch.weight)} / ${formatEquipLoad(ch.equipLoad)}`), kv('Roll', loadTierLabel(ch.loadRatio)),
-      kv('Agility', ch.agility), kv('Roll i-frames', ch.rollIframes), kv('Backstep', ch.backstepIframes),
-      kv('Cast speed', formatCastSpeed(ch.castSpeed)), kv('Spell slots', ch.spellSlots), kv('Item discovery', ch.itemDiscovery),
-      kv('STR bonus', ch.atkStr), kv('DEX bonus', ch.atkDex), kv('Phys def base', ch.physicalDefense),
-      kv('Magic bonus', ch.magicBonus), kv('Fire bonus', ch.fireBonus), kv('Lightning bonus', ch.lightningBonus),
-      kv('Dark bonus', ch.darkBonus), kv('Poison bonus', ch.poisonBonus), kv('Bleed bonus', ch.bleedBonus)));
+      kv('Soul memory', ch.soulMemoryMin.toLocaleString(), 'soulMemory'), kv('Weight', `${formatWeight(ch.weight)} / ${formatEquipLoad(ch.equipLoad)}`, 'weight'), kv('Roll', loadTierLabel(ch.loadRatio), 'equipLoad'),
+      kv('Agility', ch.agility, 'agility'), kv('Roll i-frames', ch.rollIframes, 'agility'), kv('Backstep', ch.backstepIframes, 'agility'),
+      kv('Cast speed', formatCastSpeed(ch.castSpeed), 'castSpeed'), kv('Spell slots', ch.spellSlots, 'slots'), kv('Item discovery', ch.itemDiscovery, 'itemDiscovery'),
+      kv('STR bonus', ch.atkStr, 'bonus.str'), kv('DEX bonus', ch.atkDex, 'bonus.dex'), kv('Phys def base', ch.physicalDefense, 'phys'),
+      kv('Magic bonus', ch.magicBonus, 'bonus.magic'), kv('Fire bonus', ch.fireBonus, 'bonus.fire'), kv('Lightning bonus', ch.lightningBonus, 'bonus.lightning'),
+      kv('Dark bonus', ch.darkBonus, 'bonus.dark'), kv('Poison bonus', ch.poisonBonus, 'bonus.poison'), kv('Bleed bonus', ch.bleedBonus, 'bonus.bleed')));
     sumEl.classList.toggle('open', sumOpen);
     const toggleBtn = h('button.sum-toggle', { type: 'button', 'aria-expanded': String(sumOpen), onclick: () => { sumOpen = !sumOpen; renderSummary(); } },
       sumOpen ? 'Hide stats' : 'All stats', icon('chevron'));
@@ -101,7 +103,7 @@ async function boot() {
     const cur = store.get().tab;
     navEl.replaceChildren(...TABS.map((t) => h('button', { type: 'button', 'aria-current': t.id === cur ? 'page' : null,
       onclick: () => { if (t.id === cur) viewEl.scrollTo({ top: 0, behavior: 'smooth' }); else ctx.go(t.id); } },
-    icon(t.icon), t.label, t.soon ? h('i.soon', { 'aria-label': 'coming soon' }) : null)));
+    t.art ? h('img.nav-art', { src: `Assets/Icons/Nav/${t.art}.webp`, alt: '', width: 30, height: 30, draggable: false }) : icon(t.icon), t.label, t.soon ? h('i.soon', { 'aria-label': 'coming soon' }) : null)));
   }
 
   // ---- view ----

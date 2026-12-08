@@ -1,6 +1,7 @@
-// Optimize tab: constraints, per-slot Auto/Lock, armory exclusions, background run, results.
+// Optimize tab: constraints, per-slot Auto/Lock, allowed armor (exclusions), background run, results.
+import { sico } from '../sicons.js';
 import { h, icon, sheet, seg, toggle, snack } from '../dom.js';
-import { itemIcon, isNone, listItems, metaLine } from '../catalog.js';
+import { itemIcon, isNone, listItems, metaNode } from '../catalog.js';
 import { formatLoadPercent } from '../../../port/core/format.js';
 import { SLOT_INFO, loadTier, fmt1, signed } from '../util.js';
 
@@ -12,8 +13,8 @@ const GROUPS = [
   ['Other', [['Carry %', 'Lightest load'], ['Poise', 'Poise']]],
 ];
 const LABEL = Object.fromEntries(GROUPS.flatMap(([, o]) => o));
-const MINS = [['phys', 'Physical', 'phys'], ['poise', 'Poise', 'poise'], ['magic', 'Magic', 'magic'], ['fire', 'Fire', 'fire'],
-  ['lightning', 'Lightning', 'lightning'], ['dark', 'Dark', 'dark'], ['poison', 'Poison', 'poison'], ['bleed', 'Bleed', 'bleed']];
+const MINS = [['phys', 'Physical'], ['poise', 'Poise'], ['magic', 'Magic'], ['fire', 'Fire'],
+  ['lightning', 'Lightning'], ['dark', 'Dark'], ['poison', 'Poison'], ['bleed', 'Bleed']];
 const LOAD_CHIPS = [300, 500, 699, 1000, 1200];
 
 // run state lives outside the store (not saved, not undone)
@@ -29,7 +30,7 @@ const inputsKey = (st) => {
 function scoreText(by, r) { return by === 'Carry %' ? formatLoadPercent(r.values.loadRatio) : fmt1(r.score); }
 
 export default {
-  id: 'optimize', label: 'Optimize', icon: 'optimize',
+  id: 'optimize', label: 'Optimize', icon: 'optimize', art: 'optimize',
   render(ctx, root) {
     const { D, store } = ctx;
     const st = store.get(), o = st.opt, b = st.build;
@@ -43,7 +44,7 @@ export default {
     const loadInput = h('input.input.num', { type: 'text', style: { paddingRight: '30px' }, inputmode: 'decimal', value: fmt1(o.maxLoadPermille / 10), 'aria-label': 'Maximum load percent',
       onchange: (e) => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v > 0) setOpt((x) => { x.maxLoadPermille = Math.round(v * 10); }, 'redraw'); else e.target.value = fmt1(o.maxLoadPermille / 10); } });
     const loadChips = h('div.chips', LOAD_CHIPS.map((p) => h('button.chip', { 'aria-pressed': String(o.maxLoadPermille === p), onclick: () => setOpt((x) => { x.maxLoadPermille = p; }, 'redraw') }, `${fmt1(p / 10)}%`)));
-    const mins = h('div.mins', MINS.map(([k, l, c]) => h('label.field', h('span', h('i.dot', { style: { '--c': `var(--${c})` } }), l, k === 'phys' ? h('span.faint', '(each)') : null),
+    const mins = h('div.mins', MINS.map(([k, l]) => h('label.field', h('span', sico(k === 'poise' ? 'poiseTotal' : k, { size: 18 }), l, k === 'phys' ? h('span.faint', '(each)') : null),
       h('input.input.num', { type: 'text', inputmode: 'decimal', value: o.minimums[k] ? String(o.minimums[k]) : '', placeholder: '0',
         onchange: (e) => { const v = parseFloat(e.target.value); setOpt((x) => { x.minimums[k] = Number.isFinite(v) && v > 0 ? v : 0; }); } }))));
     const flynn = toggle({ checked: o.flynn, label: "Consider Flynn's Ring", sub: "Skips Vengarl's Helm, Velstadt's Helm, Penal Mask and the Aurous (Invisible) pieces above their VIT limits, like the original.",
@@ -53,9 +54,11 @@ export default {
     const nEx = SLOT_INFO.reduce((t, [s]) => t + o.excluded[s].length, 0);
     const slots = h('div.card.list', SLOT_INFO.map(([slot, kind, label]) => {
       const name = b.armor[slot], locked = o.locks[slot];
+      const total = listItems(kind).length, allowed = total - o.excluded[slot].length;
       return h('div.slot-ctl', itemIcon(kind, name, 40),
         h('div', { style: { minWidth: 0 } }, h('div.slot-label', label), h('div.small.slot-name', who(locked), h('span.ellipsis', isNone(name) ? (locked ? 'Kept empty' : 'Empty') : name)),
-          !locked && o.excluded[slot].length ? h('div.tiny.faint', `${o.excluded[slot].length} excluded`) : null),
+          locked ? null : h('button.link.restrict-link', { type: 'button', class: o.excluded[slot].length ? 'on' : '', onclick: () => openArmory(ctx, slot) }, icon('filter'),
+            o.excluded[slot].length ? `${allowed}/${total} allowed` : 'All allowed')),
         seg([{ value: false, label: 'Auto' }, { value: true, label: 'Lock', cls: 'lock' }], locked, (v) => setOpt((x) => { x.locks[slot] = v; }, 'redraw')));
     }));
 
@@ -110,7 +113,10 @@ export default {
       h('div.card.card-pad', { style: { display: 'grid', gap: '14px' } },
         h('div.row', h('div.grow', h('div', 'Max load'), h('div.small.muted', '70% keeps a normal roll')), h('div', { style: { width: '112px', position: 'relative' } }, loadInput, h('span.muted', { style: { position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' } }, '%'))),
         loadChips, h('div', h('div.small.muted', { style: { marginBottom: '8px' } }, 'Minimum values (sets must beat these)'), mins), flynn),
-      h('div.sec-title', 'Slots', h('button.link', { onclick: () => openArmory(ctx) }, `Armory${nEx ? ` · ${nEx} excluded` : ''}`)), slots,
+      h('div.sec-title', 'Slots'), slots,
+      h('button.restrict-card', { type: 'button', onclick: () => openArmory(ctx) }, icon('filter'),
+        h('div.grow', h('div', 'Allowed armor'), h('div.slot-meta', nEx ? `${nEx} piece${nEx === 1 ? '' : 's'} excluded: ${SLOT_INFO.filter(([s]) => o.excluded[s].length).map(([s, , l]) => `${l} ${o.excluded[s].length}`).join(' · ')}` : 'Every piece can be suggested. Tap to exclude pieces you don\u2019t own or don\u2019t want.')),
+        icon('right')),
       h('div.legend', who(true), 'Your piece, kept', who(false), 'Optimizer may replace'),
       h('p.hint', 'Lock keeps the piece you have equipped (or keeps the slot empty). Rings and weapons are never changed; their bonuses count toward your minimums.'),
       resultsBox,
@@ -133,18 +139,20 @@ function resultCard(ctx, r, i, by, locks) {
     h('div.names', SLOT_INFO.map(([s, k]) => h('div', itemIcon(k, n[s], 20), h('span.ellipsis.grow', isNone(n[s]) ? 'Empty' : n[s]), locks[s] ? who(true) : null))),
     h('div.score', h('b', scoreText(by, r)), h('span', LABEL[by])),
     h('div.vals',
-      h('i', h('b.dot', { style: { '--c': 'var(--phys)' } }), Math.trunc(Math.min(v.strike, v.slash, v.thrust))),
-      ...['magic', 'fire', 'lightning', 'dark'].map((k) => h('i', h('b.dot', { style: { '--c': `var(--${k})` } }), Math.trunc(v[k]))),
-      h('i', 'Poise ', Math.trunc(v.poise)), h('i', { class: 'tier-' + tier }, formatLoadPercent(v.loadRatio))));
+      h('i', { title: 'Lowest physical' }, sico('phys', { size: 18 }), Math.trunc(Math.min(v.strike, v.slash, v.thrust))),
+      ...['magic', 'fire', 'lightning', 'dark'].map((k) => h('i', { title: k[0].toUpperCase() + k.slice(1) }, sico(k, { size: 18 }), Math.trunc(v[k]))),
+      h('i', { title: 'Poise' }, sico('poiseTotal', { size: 18 }), Math.trunc(v.poise)), h('i', { class: 'tier-' + tier }, formatLoadPercent(v.loadRatio))));
 }
 
 function preview(ctx, r, i) {
   const { store } = ctx, cur = store.get().build;
   const next = { ...cur, armor: { ...r.names } };
   const a = ctx.character(cur), b = ctx.character(next);
-  const rows = [['Strike', (c) => c.defense.strike], ['Slash', (c) => c.defense.slash], ['Thrust', (c) => c.defense.thrust], ['Magic', (c) => c.defense.magic],
-    ['Fire', (c) => c.defense.fire], ['Lightning', (c) => c.defense.lightning], ['Dark', (c) => c.defense.dark], ['Poison', (c) => c.defense.poison],
-    ['Bleed', (c) => c.defense.bleed], ['Poise', (c) => Math.trunc(c.poise)], ['HP', (c) => c.hp], ['Weight', (c) => c.weight, 1, true], ['Load %', (c) => c.loadRatio * 100, 1, true]];
+  const D = (k) => (c) => c.defense[k];
+  const rows = [['Strike', D('strike'), 0, false, 'strike'], ['Slash', D('slash'), 0, false, 'slash'], ['Thrust', D('thrust'), 0, false, 'thrust'], ['Magic', D('magic'), 0, false, 'magic'],
+    ['Fire', D('fire'), 0, false, 'fire'], ['Lightning', D('lightning'), 0, false, 'lightning'], ['Dark', D('dark'), 0, false, 'dark'], ['Poison', D('poison'), 0, false, 'poison'],
+    ['Bleed', D('bleed'), 0, false, 'bleed'], ['Poise', (c) => Math.trunc(c.poise), 0, false, 'poiseTotal'], ['HP', (c) => c.hp, 0, false, 'hp'],
+    ['Weight', (c) => c.weight, 1, true, 'weight'], ['Load %', (c) => c.loadRatio * 100, 1, true, 'equipLoad']];
   const s = sheet({ title: `Set #${i + 1}`, foot: [
     h('button.btn', { onclick: () => s.close() }, 'Close'),
     h('button.btn.primary', { onclick: () => { s.close(); ctx.change(`Applied set #${i + 1}`, (st) => { st.build.armor = { ...r.names }; }, 'redraw'); } }, 'Apply set')] });
@@ -154,26 +162,26 @@ function preview(ctx, r, i) {
         cur.armor[slot] !== r.names[slot] ? h('div.tiny.faint', `was ${isNone(cur.armor[slot]) ? 'empty' : cur.armor[slot]}`) : h('div.tiny.faint', 'unchanged'))))),
     h('table.delta-table', h('tbody',
       h('tr', h('td.small.muted', 'At your upgrade levels'), h('td.small.muted', 'Now'), h('td.small.muted', 'Set'), h('td.small.muted', 'Change')),
-      rows.map(([l, f, d = 0, lowerBetter]) => {
+      rows.map(([l, f, d = 0, lowerBetter, ic]) => {
         const x = f(a), y = f(b), dv = y - x, good = lowerBetter ? dv < 0 : dv > 0;
-        return h('tr', h('td', l), h('td.muted', d ? fmt1(x) : x), h('td', d ? fmt1(y) : y),
+        return h('tr', h('td', h('span.ico-label', sico(ic, { size: 20 }), l)), h('td.muted', d ? fmt1(x) : x), h('td', d ? fmt1(y) : y),
           h('td', { class: Math.abs(dv) < 1e-9 ? 'faint' : good ? 'pos' : 'neg' }, Math.abs(dv) < 1e-9 ? '—' : signed(dv, d)));
       }))));
 }
 
 // ---- armory: per-slot exclusion lists ----
-function openArmory(ctx) {
+function openArmory(ctx, start = 'helm') {
   const { store } = ctx;
-  let slot = 'helm', query = '';
+  let slot = start, query = '';
   const snap = store.snapshot();
   const tabs = h('div.tabs', { role: 'tablist', style: { margin: '0 0 8px', padding: '0 12px' } });
   const input = h('input.input', { type: 'search', placeholder: 'Search…', 'aria-label': 'Search armor', autocomplete: 'off' });
   const bulk = h('div.row', { style: { padding: '0 16px 8px', gap: '6px' } });
   const top = h('div', tabs, h('div.search', icon('search'), input), bulk);
-  const s = sheet({ title: 'Armory', tall: true, top, onClose: () => {
-    if (JSON.stringify(snap.opt.excluded) !== JSON.stringify(store.get().opt.excluded)) snack('Armory updated', { undo: () => store.restore(snap) });
+  const s = sheet({ title: 'Allowed armor', tall: true, top, onClose: () => {
+    if (JSON.stringify(snap.opt.excluded) !== JSON.stringify(store.get().opt.excluded)) snack('Allowed armor updated', { undo: () => store.restore(snap) });
   } });
-  const list = h('div'); s.body.append(h('p.small.muted', { style: { margin: '0 0 6px' } }, 'Unticked pieces are never suggested. Locked slots ignore this list.'), list);
+  const list = h('div'); s.body.append(h('p.small.muted', { style: { margin: '0 0 6px' } }, 'The optimizer only suggests ticked pieces (the original\u2019s blacklist). Untick what you don\u2019t own; \u201cExclude all\u201d then ticking a few limits a slot to those. Locked slots ignore this list.'), list);
   const kindOf = Object.fromEntries(SLOT_INFO.map(([sl, k, l]) => [sl, { k, l }]));
   const setEx = (fn) => store.update((st) => { const set = new Set(st.opt.excluded[slot]); fn(set); st.opt.excluded[slot] = [...set]; }, 'armory');
   function render() {
@@ -190,7 +198,7 @@ function openArmory(ctx) {
         const btn = e.currentTarget, now = btn.getAttribute('aria-checked') !== 'true';
         btn.setAttribute('aria-checked', String(now)); setEx((set) => (now ? set.delete(n) : set.add(n)));
         bulk.firstChild.textContent = `${names.filter((x) => !store.get().opt.excluded[slot].includes(x)).length} of ${names.length} allowed`;
-      } }, h('span.check', icon('check')), itemIcon(k, n, 36), h('div.grow', h('div.small.ellipsis', n), h('div.slot-meta.ellipsis', metaLine(k, n))));
+      } }, h('span.check', icon('check')), itemIcon(k, n, 36), h('div.grow', h('div.small.ellipsis', n), h('div.slot-meta', metaNode(k, n))));
     }));
   }
   let t = 0;

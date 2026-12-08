@@ -1,4 +1,5 @@
 // Build tab: class, the nine stats, soul level.
+import { sico } from '../sicons.js';
 import { h, icon, stepper } from '../dom.js';
 import { classMinimums } from '../../../port/core/data.js';
 import { STAT_ICON_DIR } from '../catalog.js';
@@ -15,7 +16,7 @@ function statIcon(file, abbr) {
 }
 
 export default {
-  id: 'build', label: 'Build', icon: 'build',
+  id: 'build', label: 'Build', icon: 'build', art: 'build',
   render(ctx, root) {
     const { D, store } = ctx;
     const st = store.get(), b = st.build, mins = classMinimums(D, b.class);
@@ -35,7 +36,7 @@ export default {
     // level card
     const slEl = h('div.big'), smEl = h('div.small.muted'), natEl = h('div.small.muted', { style: { textAlign: 'right' } });
     const level = h('div.card.card-pad.level-card',
-      h('div', h('div.slot-label', 'Soul level'), slEl, smEl),
+      h('div', h('div.slot-label.ico-label', sico('level', { size: 16 }), 'Soul level'), slEl, smEl),
       h('div', { style: { display: 'grid', justifyItems: 'end', gap: '6px' } }, natEl,
         h('button.btn.ghost', { style: { minHeight: '36px', padding: '0 8px' }, onclick: () => ctx.change('Stats reset to class minimums', (s) => { s.build.stats = classMinimums(D, s.build.class); }) }, 'Reset stats')));
 

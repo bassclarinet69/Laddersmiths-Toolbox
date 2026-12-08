@@ -273,49 +273,14 @@
    "use": "An infinitely useable version of a Homeward Bone which returns the player to the last bonfire they rested at at the cost of all held souls"
   },
   {
-   "name": "Bonfire Ascetic",
-   "group": "Miscellaneous Consumables",
-   "use": "Burned at bonfires to raise the area's Bonfire Intensity. This effect is permanent"
-  },
-  {
-   "name": "Crushed Eye Orb",
-   "group": "Miscellaneous Consumables",
-   "use": "Used to invade Licia of Lindeldt"
-  },
-  {
-   "name": "Estus Flask Shard",
-   "group": "Miscellaneous Consumables",
-   "use": "Give to Emerald Herald to increase uses of the Estus Flask"
-  },
-  {
-   "name": "Sublime Bone Dust",
-   "group": "Miscellaneous Consumables",
-   "use": "Burn at the The Far Fire in Majula to increase HP restored by the Estus Flask by 50 points to a maximum of +5"
-  },
-  {
    "name": "Flame Butterfly",
    "group": "Miscellaneous Consumables",
    "use": "Consume to light the Torch"
   },
   {
-   "name": "Fragrant Branch of Yore",
-   "group": "Miscellaneous Consumables",
-   "use": "Used to unpetrify NPCs in various locations"
-  },
-  {
-   "name": "Pharros' Lockstone",
-   "group": "Miscellaneous Consumables",
-   "use": "Used to activate Pharros' Contraptions"
-  },
-  {
    "name": "Prism Stone",
    "group": "Miscellaneous Consumables",
    "use": "Can be used to trade with Dyna and Tillo. Can be used to drop a glowing stone on the ground to mark paths"
-  },
-  {
-   "name": "Rubbish",
-   "group": "Miscellaneous Consumables",
-   "use": "Has no value"
   },
   {
    "name": "Rusted Coin",
@@ -348,21 +313,6 @@
    "use": "Used to trade with Dyna and Tillo. Restores a small amount of HP when consumed"
   },
   {
-   "name": "Petrified Something",
-   "group": "Miscellaneous Consumables",
-   "use": "Used to trade with Dyna and Tillo"
-  },
-  {
-   "name": "Smelter Wedge",
-   "group": "Miscellaneous Consumables",
-   "use": "Used to destroy Ashen Idols in Brume Tower"
-  },
-  {
-   "name": "Soul Vessel",
-   "group": "Miscellaneous Consumables",
-   "use": "Used to reallocate stat points in Things Betwixt when speaking with Strowen"
-  },
-  {
    "name": "Seed of a Tree of Giants",
    "group": "Miscellaneous Consumables",
    "use": "Causes area enemies to become hostile to invading phantoms"
@@ -388,31 +338,6 @@
    "use": "When used, shatters on the ground to say \"Very Good!\""
   },
   {
-   "name": "Awestone",
-   "group": "Multiplayer Items",
-   "use": "Offered to Company of Champions covenant to increase rank"
-  },
-  {
-   "name": "Dragon Scale",
-   "group": "Multiplayer Items",
-   "use": "Offered to Dragon Remnants covenant to increase rank"
-  },
-  {
-   "name": "Petrified Egg",
-   "group": "Multiplayer Items",
-   "use": "Give to Magerold of Lanafir to join the Dragon Remnants covenant"
-  },
-  {
-   "name": "Rat Tail",
-   "group": "Multiplayer Items",
-   "use": "Offered to Rat King Covenant to increase rank"
-  },
-  {
-   "name": "Sunlight Medal",
-   "group": "Multiplayer Items",
-   "use": "Offered to Heirs of the Sun covenant to increase rank"
-  },
-  {
    "name": "Token of Fidelity",
    "group": "Multiplayer Items",
    "use": "Required to join the Blue Sentinels covenant. Used to duel other members of the covenant in the Cathedral of Blue Arena. When consumed in friendly multiplayer this item will heal the host"
@@ -423,29 +348,9 @@
    "use": "Required to join the Brotherhood of Blood covenant. Used to duel other members of the covenant in the Brotherhood of Blood Arena. Temporarily increases the chances of being invaded when used"
   },
   {
-   "name": "White Sign Soapstone",
-   "group": "Online Play Items",
-   "use": "Allows players to be summoned by other players as a helpful summon"
-  },
-  {
-   "name": "Red Sign Soapstone",
-   "group": "Online Play Items",
-   "use": "Allows players to be summoned as a hostile phantom"
-  },
-  {
-   "name": "Small White Sign Soapstone",
-   "group": "Online Play Items",
-   "use": "Allows players to be summoned by other players as a helpful summon for reduced times, even in areas without bosses"
-  },
-  {
    "name": "Black Separation Crystal",
    "group": "Online Play Items",
    "use": "Used to banish friendly phantoms or to leave a host's world as a phantom"
-  },
-  {
-   "name": "Cracked Red Eye Orb",
-   "group": "Online Play Items",
-   "use": "Used to invade other worlds"
   },
   {
    "name": "Cracked Blue Eye Orb",

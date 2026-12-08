@@ -5,7 +5,7 @@
 //   stats: { vgr, end, vit, att, str, dex, adp, int, fth },     // levels put in (natural)
 //   armor: { helm, chest, arms, legs },                          // item names ('None' = empty)
 //   armorLevel: { helm, chest, arms, legs },                     // 0-10 as typed; +5-cap items use half
-//   rings: [4 names], weapons: [4 names],
+//   rings: [4 names], weapons: [names: right hand 1-3, then left hand 1-3; the original had 4],
 // }
 // The arithmetic keeps the original's operation order so floats round identically.
 import { SLOTS, TABLE, STATS } from './data.js';
@@ -59,6 +59,7 @@ export function computeCharacter(D, build) {
   const Rr = R.map(ringRow), Ww = W.map(weaponRow);
   const [h, c, a, l] = SLOTS.map((s) => A[s]);
   const sum4 = (rows, k) => rows[0][k] + rows[1][k] + rows[2][k] + rows[3][k];
+  const sumW = (k) => Ww.reduce((t, w) => t + w[k], 0);   // any number of weapon slots, in order
   const prod4 = (rows, k) => rows[0][k] * rows[1][k] * rows[2][k] * rows[3][k];
   const armor = [h, c, a, l];
 
@@ -73,7 +74,7 @@ export function computeCharacter(D, build) {
   // bonus stats (bonus_stats_calculation): armor cols 2-9, weapons 7-14, rings 5-12
   const bonusCols = { vgr: [2, 7, 5], end: [3, 8, 6], vit: [4, 9, 7], str: [5, 10, 8], dex: [6, 11, 9], adp: [7, 12, 10], int: [8, 13, 11], fth: [9, 14, 12] };
   const bonus = { att: 0 };
-  for (const [s, [ca, cw, cr]] of Object.entries(bonusCols)) bonus[s] = sum4(armor, ca) + sum4(Ww, cw) + sum4(Rr, cr);
+  for (const [s, [ca, cw, cr]] of Object.entries(bonusCols)) bonus[s] = sum4(armor, ca) + sumW(cw) + sum4(Rr, cr);
   const itemDiscovery = sum4(armor, 11);
 
   // totals (total_stat_calculate); attunement has no bonuses
@@ -92,7 +93,7 @@ export function computeCharacter(D, build) {
   const castMult = h[14] * c[14] * a[14] * l[14] * Rr[0][29] * Rr[1][29] * Rr[2][29] * Rr[3][29];
   const poiseBonus = h[44] + c[44] + a[44] + l[44] + Rr[0][28] + Rr[1][28] + Rr[2][28] + Rr[3][28];
   const wLightning = F.has(3) ? 17 : 18;
-  const alt = (wc, rc) => sum4(Ww, wc) + sum4(Rr, rc);
+  const alt = (wc, rc) => sumW(wc) + sum4(Rr, rc);
   const magicA = alt(16, 20), fireA = alt(18, 21), lightningA = alt(wLightning, 22), darkA = alt(19, 23);
   const poisonA = alt(20, 24), bleedA = alt(21, 25), petrifyA = alt(21, 26), curseA = alt(21, 27);
   const physFlat = sum4(Rr, 17);
@@ -105,7 +106,7 @@ export function computeCharacter(D, build) {
   const phys = (b, p) => Math.max(0, trunc(scaling + h[b] + c[b] + a[b] + l[b] + L[0] * h[p] + L[1] * c[p] + L[2] * a[p] + L[3] * l[p]));
   const equipLoad = C.equipment_load_levels[T.vit] * equipMult;
 
-  // weight (gear_change): helm..legs, rings 1-4, weapons 1-4, in that order
+  // weight (gear_change): helm..legs, rings 1-4, then the weapons, in that order
   const weights = [h[45], c[45], a[45], l[45], ...Rr.map((r) => r[16]), ...Ww.map((w) => w[15])];
   const weight = weights.reduce((t, w) => t + w, 0);
   const loadRatio = weight / (C.equipment_load_levels[T.vit] * (Rr[0][14] * Rr[1][14] * Rr[2][14] * Rr[3][14] * h[13] * c[13] * a[13] * l[13]));
