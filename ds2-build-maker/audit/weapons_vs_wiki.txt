@@ -1,0 +1,25 @@
+checked 328 weapons; 4 weight/requirement differences
+Claws: Weight: data 1 wiki None; Strength Requirements: data 9 wiki None; Dexterity Requirements: data 10 wiki None
+Fists: Weight: data 0 wiki None
+Santier's Spear (Unbroken): Weight: data 16 wiki 12 (Broken)
+Vanquisher's Seal: Weight: data 0 wiki 0.2
+
+9 weapons with stat/defense/multiplier columns set:
+Azal's Staff: {'col_22': 0.25, 'col_23': 1.025, 'col_26': 1.025}
+    wiki: Boosts the power of offensive [[Sorceries]] and [[Hexes]] by 2.5%. | Significantly reduces the number of spell uses by around 50-70%, cannot be infused, and has extremely low durability.
+Blue Dagger: {'def_magic': -200, 'col_17': -200, 'def_fire_and_lightning__code_says': -200, 'def_dark': -200, 'col_23': 1.05, 'col_24': 1.05, 'col_25': 1.05, 'col_26': 1.05, 'col_27': 1.05}
+    wiki: Increases the damage done by all offensive spells by ~5% when held in the off-hand. | Decreases [[Fire]], [[Magic]], [[Dark]] and [[Lightning]] defense by 200 points when held. | Similar to the Kris Blade from Demon's Souls as they both increase spell damage when wielded.
+Chime of Screams: {'bonus_fth': 2}
+    wiki: Increases [[Faith]], scaling with your current level of Faith. The lower the natural level of Faith is, the more the stat is boosted. See the chart below.
+Disc Chime: {'col_24': 1.03}
+    wiki: 
+Dragon Tooth: {'def_magic': 50, 'def_fire_and_lightning__code_says': 50}
+    wiki: Increases [[Fire]] and [[Magic]] defense by 50 each while equipped.
+Handmaid's Ladle: {'bonus_end': 1, 'bonus_vit': 1, 'bonus_dex': -1, 'bonus_adp': 2}
+    wiki: Increases [[Endurance]] and [[Vitality]] by one point each, [[Adaptability]] by two points, but decreases [[Dexterity]] by one point while wielded in either hand. | This stat boost occurs even while another weapon is two handed, which makes Handmaid's Ladle a popular choice for certain loadouts for a Soul Level 1 run.
+Vessel Shield: {'bonus_vgr': 1, 'bonus_end': 1, 'bonus_str': 4, 'bonus_dex': 4, 'bonus_adp': 1, 'bonus_int': 1, 'bonus_fth': 1}
+    wiki: Increases the [[Vigor]], [[Endurance]], [[Adaptability]], [[Intelligence]] and [[Faith]] stats by one point. | Increases the [[Strength]] and [[Dexterity]] stats by four points. | This stat boost occurs even while another weapon is two handed, which makes Vessel Shield a popular choice for certain loadouts for a Soul Level 1 run.
+Work Hook: {'bonus_dex': 5, 'bonus_adp': -3}
+    wiki: Increases [[Dexterity]] by 5 points and decreases [[Adaptability]] by 3 points while wielded in either hand. | This stat boost occurs even while another weapon is two handed, which makes Work Hook a popular choice for certain loadouts for a Soul Level 1 run.
+Yorgh's Spear: {'def_magic': -70, 'col_17': -70, 'def_fire_and_lightning__code_says': -70, 'def_dark': -70, 'def_poison': 200, 'def_bleed_petrify_curse__code_says': 70}
+    wiki: Having the spear in an active weapon slot reduces your elemental defenses by 70 points each. | Having the spear in an active weapon slot increases your [[Bleed]], [[Petrification]], and [[Curse]] Resistance by 70 points, and [[Poison]] Resistance by 200 points.

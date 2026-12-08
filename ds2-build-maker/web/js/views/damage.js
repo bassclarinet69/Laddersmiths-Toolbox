@@ -1,0 +1,181 @@
+// Damage tab: weapon attack rating from the current build, a port of the "Dark Souls 2 Damage
+// Calculator v2.44" sheet (port/core/damage.js; differences in port/DAMAGE.md). Pick a weapon, its
+// infusion, upgrade and buff; stats, rings, gauntlets and carry capacity come from the build.
+import { h, icon, stepper, toggle, seg, sheet } from '../dom.js';
+import { itemIcon, isNone, metaLine, openDetail } from '../catalog.js';
+import { openPicker } from '../picker.js';
+import { frameTable } from '../frames.js';
+import { loadDamage, damageContext, levelUsed, requirementStatus, arFor, weaponInfo, canBuff, BALMS, flynnCorrection } from '../../../port/core/damage.js';
+
+let DD = null, loading = null, loadError = false;
+function loadDD() {
+  loading ||= fetch(new URL('../../../data/ds2_damage.json', import.meta.url))
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((j) => { DD = loadDamage(j); })
+    .catch(() => { loadError = true; loading = null; });
+  return loading;
+}
+
+export const DAMAGE_DEFAULTS = { weapon: 'None', inf: 'Base', level: 10, buff: 'None', balm: 'None', oath: false, broken: false, tumble: false };
+const BALM_OPTS = [{ value: 'None', label: 'None' }, ...Object.entries(BALMS).map(([n, s]) => ({ value: n, label: s.toUpperCase() }))];
+
+const ELEMENTS = [
+  ['physical', 'Physical', 'phys', [['V', 'Base'], ['W', 'STR scaling'], ['X', 'DEX scaling'], ['Y', 'INT scaling (Enchanted)'], ['Z', 'Mundane scaling'],
+    ['AA', 'Fixed bonus'], ['AB', 'Ring of Blades'], ['AC', 'Sacred Oath'], ['AD', "Flynn's Ring"]]],
+  ['magic', 'Magic', 'magic', [['AE', 'Base'], ['AF', 'Scaling'], ['AG', 'Buff'], ['AH', 'Sorcery Clutch Ring']]],
+  ['lightning', 'Lightning', 'lightning', [['AI', 'Base'], ['AJ', 'Scaling'], ['AK', 'Buff'], ['AL', 'Lightning Clutch Ring']]],
+  ['fire', 'Fire', 'fire', [['AM', 'Base'], ['AN', 'Scaling'], ['AO', 'Buff'], ['AP', "King's Ring"], ['AQ', 'Fire Clutch Ring']]],
+  ['dark', 'Dark', 'dark', [['AR', 'Base'], ['AS', 'Scaling'], ['AT', 'Buff'], ['AU', 'Dark Clutch Ring']]],
+];
+const STATUS = [
+  ['poison', 'Poison', 'poison', [['AV', 'Base'], ['AW', 'Scaling'], ['AX', 'Buff'], ['AY', 'Crest of the Rat'], ['AZ', 'Sanctum Soldier Gauntlet']]],
+  ['bleed', 'Bleed', 'bleed', [['BA', 'Base'], ['BB', 'Scaling'], ['BC', 'Buff'], ['BD', 'Crest of Blood'], ['BE', 'Shadow Gauntlets']]],
+];
+// Buff names as the sheet spells them (saved builds keep those); shown tidied.
+const buffLabel = (n) => n.replace(/\s+%/, '%').replace(/ resin$/, ' Resin');
+// Staves, chimes and pyromancy flames: the sheet's CatalystAR page "allows you to set up catalysts for the
+// SpellDamage page", so each element is the spell attack for spells of that element. They do not add up.
+const isCatalyst = (DD, name) => { const w = DD.weapons.get(name); return !!w && (w.cat === 'Staff' || w.cat === 'Chime' || /Pyromancy Flame$/.test(name)); };
+const n2 = (v) => (Math.round(v * 100) / 100).toString();
+const pct = (v) => (v * 100).toFixed(2) + '%';   // the sheet shows status buildup as a percentage
+
+export default {
+  id: 'damage', label: 'Damage', icon: 'damage',
+  render(ctx, root) {
+    const { store } = ctx;
+    if (!DD) {
+      root.append(h('div.empty-state', loadError ? 'Could not load the damage data. Check your connection and try again.'
+        : h('div', h('div.spinner', { style: { margin: '40px auto 10px' } }), 'Loading damage data…')));
+      if (!loadError) loadDD().then(() => ctx.rerender());
+      return;
+    }
+    const st = store.get(), b = st.build;
+    const dm = { ...DAMAGE_DEFAULTS, ...(st.damage || {}) };
+    const set = (patch, why = 'damage') => store.update((s) => { s.damage = { ...DAMAGE_DEFAULTS, ...(s.damage || {}), ...patch }; }, why);
+    const W = DD.weapons.get(dm.weapon);
+    const equipped = b.weapons.filter((n) => !isNone(n));
+
+    const pick = () => openPicker({ kind: 'weapons', current: dm.weapon, title: 'Weapon', detailTab: 'frames', onpick: (n) => choose(n) });
+    const choose = (n) => {
+      const w = DD.weapons.get(n);
+      set({ weapon: n, inf: w && w.infusions.includes(dm.inf) ? dm.inf : (w ? w.infusions[0] : 'Base') }, 'redraw');
+    };
+
+    root.append(h('div.sec-title', 'Weapon'),
+      h('div.card', h('button.slot', { onclick: pick }, itemIcon('weapons', dm.weapon, 46),
+        h('div.grow', h('div.slot-label', 'Selected'), h('div.slot-name', isNone(dm.weapon) ? 'Choose a weapon' : dm.weapon),
+          h('div.slot-meta', isNone(dm.weapon) ? 'Any weapon, equipped or not' : metaLine('weapons', dm.weapon))),
+        icon('right'))));
+    if (equipped.length) root.append(h('div.chips', { style: { marginTop: '10px' } }, h('span.small.muted', { style: { alignSelf: 'center' } }, 'Equipped:'),
+      equipped.map((n) => h('button.chip', { 'aria-pressed': String(n === dm.weapon), onclick: () => choose(n) }, n))));
+
+    if (isNone(dm.weapon)) return;
+    if (!W) { root.append(h('div.card.card-pad.small.muted', { style: { marginTop: '12px' } }, 'This item has no attack rating in the calculator data.')); return; }
+
+    const inf = W.infusions.includes(dm.inf) ? dm.inf : W.infusions[0];
+    const row = W.rows.get(inf), info = weaponInfo(DD, row);
+    const J = levelUsed(DD, row, dm.level);
+    const buffIdx = Math.max(0, DD.buffs.findIndex((x) => x.name === dm.buff));
+    const buffOk = (i) => dm.tumble || canBuff(DD, row, i);   // tumblebuff: any buff on any weapon
+    const buff = buffOk(buffIdx) ? buffIdx : 0;
+    const tumbled = buff > 0 && !canBuff(DD, row, buff);
+    const dctx = damageContext(DD, ctx.character(), b, { balm: dm.balm, oath: dm.oath, broken: dm.broken });
+    const res = arFor(DD, row, dctx, J, buff);
+    const fc = flynnCorrection(DD, dm.weapon, row, dctx, J, buff);
+
+    // ---- setup ----
+    const infChips = h('div.chips', { role: 'radiogroup', 'aria-label': 'Infusion' }, W.infusions.map((x) => h('button.chip', {
+      role: 'radio', 'aria-checked': String(x === inf), 'aria-pressed': String(x === inf), onclick: () => set({ inf: x }) }, x)));
+    const lvl = stepper({ value: Math.min(dm.level, info.maxLevel), min: 0, max: info.maxLevel, label: 'Upgrade level', small: true, onchange: (v) => set({ level: v }) });
+    const buffName = buff ? buffLabel(DD.buffs[buff].name) : 'None';
+    const buffBtn = h('button.slot', { onclick: () => openBuffs(row, buff, dm.tumble, (i) => set({ buff: DD.buffs[i].name })) },
+      h('div.grow', h('div.slot-label', 'Buff'), h('div.slot-name', buffName),
+        dm.buff !== 'None' && !buff ? h('div.slot-meta', `${buffLabel(dm.buff)} can't go on this weapon. Turn on Tumblebuff to apply it anyway.`)
+          : tumbled ? h('div.slot-meta', 'Applied with the tumblebuff glitch') : null), icon('right'));
+    root.append(h('div.sec-title', 'Setup'), h('div.card.card-pad.dmg-setup',
+      h('div.small.muted', 'Infusion'), infChips,
+      h('div.dmg-line', h('div.grow', h('div', 'Upgrade'), h('div.small.muted', `+${J} of +${info.maxLevel}`)), lvl),
+      buffBtn,
+      toggle({ checked: dm.tumble, label: 'Tumblebuff', sub: 'Glitch: any buff on any weapon', onchange: (v) => set({ tumble: v }) }),
+      h('div.dmg-stack', h('div', h('span', 'Balm'), h('span.small.muted', '  +5 to one stat, one at a time')),
+        seg(BALM_OPTS, BALMS[dm.balm] ? dm.balm : 'None', (v) => set({ balm: v }), 'seg-sm')),
+      toggle({ checked: dm.oath, label: 'Sacred Oath', sub: 'Physical AR bonus from the miracle', onchange: (v) => set({ oath: v }) }),
+      toggle({ checked: dm.broken, label: 'Broken weapon', sub: 'Base damage drops to 0', onchange: (v) => set({ broken: v }) })));
+
+    // ---- result ----
+    const big = (k, label, cls) => h('div.ar-cell', { class: res.ar[k] ? '' : 'zero' }, h('span', { style: { color: `var(--${cls})` } }, label), h('b', String(res.ar[k])));
+    const statusLine = STATUS.filter(([k]) => res.ar[k]).map(([k, label, cls]) => h('div.ar-status', h('span', { style: { color: `var(--${cls})` } }, label), h('b', pct(res.ar[k]))));
+    const rq = requirementStatus(DD, row, dctx.stats);
+    const unmet = ['str', 'dex', 'int', 'fth'].filter((k) => rq.status[k] === 'unmet').map((k) => k.toUpperCase());
+    const twoHand = rq.status.str === 'two-hand';
+    const REQ_LABEL = { ok: '', 'two-hand': 'Two-hand only', unmet: 'Not met' };
+    const reqs = h('div.reqs', ['str', 'dex', 'int', 'fth'].map((k) => h('div', { class: 'req ' + rq.status[k] },
+      h('span', k.toUpperCase()), h('b', String(rq.req[k])), h('i', `you ${dctx.stats[k]}`), rq.status[k] !== 'ok' ? h('em', REQ_LABEL[rq.status[k]]) : null)));
+    const cat = isCatalyst(DD, dm.weapon);
+    const setupLine = `${inf} +${J}${buff ? ' · ' + buffName : ''}${dm.broken ? ' · broken' : ''}`;
+    root.append(h('div.sec-title', cat ? 'Spell attack' : 'Attack rating'),
+      h('div.card.card-pad.ar-card',
+        cat ? h('div.ar-total', h('div', h('span', 'Catalyst'), h('div.small.muted', setupLine),
+          h('div.small.muted.cat-note', 'Each element is the spell attack for spells of that element, so they don\u2019t add up to one total.')))
+          : h('div.ar-total', h('div', h('span', 'Total'), h('div.small.muted', setupLine)), h('b', String(res.ar.total))),
+        h('div.ar-grid', ELEMENTS.map(([k, l, c]) => big(k, l, c))),
+        statusLine.length ? h('div.ar-statuses', statusLine) : null,
+        fc ? h('div.flynn-note', { class: fc.arrows ? 'ranged' : '' },
+          h('div.flynn-head', h('span', fc.arrows ? 'Arrow and critical damage' : 'Critical damage'),
+            h('b', `${fc.ar.total}`, fc.ar.total !== fc.ar.physical ? h('i', ` (physical ${fc.ar.physical})`) : null)),
+          h('div.small.muted', `Flynn's Ring shows +${n2(fc.bonus)} on the AR above, but does not increase ${fc.arrows ? 'the actual damage of arrows or ' : ''}any form of critical damage. This is the AR without it.`)) : null,
+        h('div.small.muted', { style: { marginTop: '10px' } }, 'Requirements'), reqs,
+        unmet.length ? h('div.req-warn', icon('info'), h('span', cat ? `${unmet.join(' and ')} not met. In game this significantly reduces the damage of spells cast with it; the sheet has no formula for that, so the values above are full.` : `${unmet.join(' and ')} not met. In game the weapon attacks slower and does significantly less damage; the sheet has no formula for that penalty, so the AR above is the full value.`))
+          : twoHand ? h('div.req-warn.mild', icon('info'), h('span', 'STR is met only when two-handing (the requirement halves). One-handed, the game\u2019s unmet-requirement penalty applies.')) : null,
+        breakdown(res)));
+
+    // ---- what the build contributes ----
+    const ringBits = [dctx.rob ? 'Ring of Blades' : '', dctx.flynn ? `Flynn's Ring +${n2(dctx.flynn)} (capacity ${n2(dctx.capacity)})` : '',
+      ...Object.entries({ sorc: 'Sorcery Clutch', lit: 'Lightning Clutch', king: "King's Ring", fire: 'Fire Clutch', dark: 'Dark Clutch', rat: 'Crest of the Rat', blood: 'Crest of Blood', sanct: 'Sanctum Soldier Gauntlet', shadow: 'Shadow Gauntlets' })
+        .filter(([k]) => dctx.n[k]).map(([, v]) => v)].filter(Boolean);
+    const B = dctx.bonus;
+    root.append(h('div.sec-title', 'From your build'), h('div.card.card-pad',
+      h('div.kv3', [['STR', dctx.stats.str], ['DEX', dctx.stats.dex], ['INT', dctx.stats.int], ['FTH', dctx.stats.fth], ['ADP', dctx.stats.adp], ['Lowest stat', Math.min(...Object.values(dctx.stats))]]
+        .map(([l, v]) => h('div', h('span', l), h('b', String(v))))),
+      h('div.small.muted', { style: { margin: '12px 0 6px' } }, 'Attack bonuses'),
+      h('div.kv3', [['STR', B.str], ['DEX', B.dex], ['Magic', B.magic], ['Lightning', B.lightning], ['Fire', B.fire], ['Dark', B.dark], ['Poison', B.poison], ['Bleed', B.bleed], ['Mundane', B.mundane]]
+        .map(([l, v]) => h('div', h('span', l), h('b', String(v))))),
+      h('div.small.muted', { style: { marginTop: '12px' } }, ringBits.length ? 'Active: ' + ringBits.join(' · ') : 'No rings or gauntlets that change AR')));
+
+    // ---- weapon facts and frame data ----
+    root.append(h('div.sec-title', 'Weapon stats'), h('div.card.card-pad', h('div.kv3',
+      [['Weight', n2(info.weight)], ['Durability', info.durability], ['Counter', `×${n2(info.counter)}`],
+        ['Poise dmg PvE', n2(info.poiseDamage.pve)], ['Poise dmg PvP', n2(info.poiseDamage.pvp)], ['Posture', n2(info.posture)]]
+        .map(([l, v]) => h('div', h('span', l), h('b', String(v)))))),
+    h('div', h('div.sec-title', 'Frame data', h('button.link', { onclick: () => openDetail('weapons', dm.weapon, { tab: 'frames' }) }, 'Open')),
+      h('div.card.card-pad', frameTable(dm.weapon))));
+  },
+};
+
+function breakdown(res) {
+  let open = false;
+  const body = h('div.ar-break', { hidden: true });
+  const fill = () => body.replaceChildren(...[...ELEMENTS, ...STATUS].map(([k, label, cls, terms]) => {
+    const rows = terms.filter(([t]) => res.terms[t]);
+    if (!rows.length) return null;
+    const status = k === 'poison' || k === 'bleed';
+    return h('div.ar-break-el', h('div.ar-break-head', h('span', { style: { color: `var(--${cls})` } }, label),
+      h('b', status ? `${n2(res.raw[k] / 0.002)} buildup` : n2(res.raw[k]))),
+    rows.map(([t, l]) => h('div.ar-break-row', h('span', l), h('span', (res.terms[t] > 0 ? '+' : '') + n2(res.terms[t])))));
+  }).filter(Boolean));
+  const btn = h('button.sum-toggle', { type: 'button', 'aria-expanded': 'false', onclick: () => {
+    open = !open; body.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    btn.firstChild.textContent = open ? 'Hide breakdown' : 'Breakdown'; if (open) fill();
+  } }, 'Breakdown', icon('chevron'));
+  return h('div', { style: { marginTop: '12px' } }, btn, body);
+}
+
+function openBuffs(row, current, tumble, onpick) {
+  const s = sheet({ title: 'Buff' });
+  const items = DD.buffs.map((x, i) => ({ i, name: buffLabel(x.name), ok: tumble || canBuff(DD, row, i), native: canBuff(DD, row, i) }));
+  s.body.append(h('div.list', items.map((x) => h('button.slot', { disabled: !x.ok, 'aria-pressed': String(x.i === current),
+    onclick: () => { s.close(); onpick(x.i); } },
+  h('div.grow', h('div.slot-name', x.name), !x.ok ? h('div.slot-meta', "This weapon can't take it") : !x.native ? h('div.slot-meta', 'Tumblebuff only') : null),
+  x.i === current ? icon('check') : null))));
+  return s;
+}

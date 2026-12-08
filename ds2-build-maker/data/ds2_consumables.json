@@ -1,0 +1,756 @@
+{
+ "source": "https://darksouls2.wiki.gg/wiki/Consumables and Category:Soul Items",
+ "fetched": "2026-12-08",
+ "items": [
+  {
+   "name": "Estus Flask",
+   "group": "Healing Consumables",
+   "use": "Restores HP"
+  },
+  {
+   "name": "Divine Blessing",
+   "group": "Healing Consumables",
+   "use": "Heals the entire HP bar and cures Poison, Bleed, Toxic, Curse and Petrify buildup"
+  },
+  {
+   "name": "Lifegem",
+   "group": "Healing Consumables",
+   "use": "Heals 500 HP over 11.1 seconds. This effect stacks when consuming multiple healing items. Effect does not persist after HP bar is filled"
+  },
+  {
+   "name": "Radiant Lifegem",
+   "group": "Healing Consumables",
+   "use": "Heals 850 HP over 18.8 seconds. This effect stacks when consuming multiple healing items. Effect does not persist after HP bar is filled"
+  },
+  {
+   "name": "Old Radiant Lifegem",
+   "group": "Healing Consumables",
+   "use": "Heals 1300 HP over 28.8 seconds. This effect stacks when consuming multiple healing items. Effect does not persist after HP bar is filled"
+  },
+  {
+   "name": "Elizabeth Mushroom",
+   "group": "Healing Consumables",
+   "use": "Heals 2000 HP over 44.4 seconds. This restoration effect does not stop when HP is full"
+  },
+  {
+   "name": "Dried Root",
+   "group": "Healing Consumables",
+   "use": "Heals 1000 HP over 500 seconds. This restoration effect does not stop when HP is full"
+  },
+  {
+   "name": "Amber Herb",
+   "group": "Spell Restoration Consumables",
+   "use": "Restores 35% of spell uses"
+  },
+  {
+   "name": "Twilight Herb",
+   "group": "Spell Restoration Consumables",
+   "use": "Restores 50% of spell uses"
+  },
+  {
+   "name": "Wilted Dusk Herb",
+   "group": "Spell Restoration Consumables",
+   "use": "Restores 70% of spell uses"
+  },
+  {
+   "name": "Rouge Water",
+   "group": "Spell Restoration Consumables",
+   "use": "Restores 50% of spell uses and heals 850 HP over 18.8 seconds"
+  },
+  {
+   "name": "Crimson Water",
+   "group": "Spell Restoration Consumables",
+   "use": "Restores 70% of spell uses and heals 1500 HP over 33.3 seconds"
+  },
+  {
+   "name": "Blackweed Balm",
+   "group": "Stat Boosting Consumables",
+   "use": "Increases the player's Intelligence stat by 5 points for 45 seconds. Does not stack with the effects of other balms"
+  },
+  {
+   "name": "Goldenfruit Balm",
+   "group": "Stat Boosting Consumables",
+   "use": "Increases the player's Faith stat by 5 points for 45 seconds. Does not stack with the effects of other balms"
+  },
+  {
+   "name": "Old Growth Balm",
+   "group": "Stat Boosting Consumables",
+   "use": "Increases the player's Strength stat by 5 points for 45 seconds. Does not stack with the effects of other balms"
+  },
+  {
+   "name": "Vine Balm",
+   "group": "Stat Boosting Consumables",
+   "use": "Increases the player's Dexterity stat by 5 points for 45 seconds. Does not stack with the effects of other balms"
+  },
+  {
+   "name": "Human Effigy",
+   "group": "Support & Defensive Consumables",
+   "use": "Consumed to reverse hollowing effect"
+  },
+  {
+   "name": "Brightbug",
+   "group": "Support & Defensive Consumables",
+   "use": "Causes the player to deal 20% more damage while taking 20% less damage for a 2 minute duration. Players are unable to use this item if a Phantom or Shade is present in their world"
+  },
+  {
+   "name": "Repair Powder",
+   "group": "Support & Defensive Consumables",
+   "use": "Restores the durability of equipped items, does not repair items that are fully broken. Weapons: 30 points. Armor: 50 points. Rings: 20 points"
+  },
+  {
+   "name": "Green Blossom",
+   "group": "Support & Defensive Consumables",
+   "use": "Increases stamina regeneration by 15% for 60 seconds"
+  },
+  {
+   "name": "Dragon Charm",
+   "group": "Support & Defensive Consumables",
+   "use": "Cures the poison status effect while restoring 1500 HP over 7.5 seconds"
+  },
+  {
+   "name": "Monastery Charm",
+   "group": "Support & Defensive Consumables",
+   "use": "Cures the poison status effect while restoring 850 HP over 4.2 seconds"
+  },
+  {
+   "name": "Poison Moss",
+   "group": "Support & Defensive Consumables",
+   "use": "Cures and reduces the build up of the Poison and Toxic status effects for 3 seconds"
+  },
+  {
+   "name": "Common Fruit",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 200 Poison resistance and multiplies the rate at which Poison and Toxic buildup is \"cured\" by 1.2 for 90 seconds"
+  },
+  {
+   "name": "Red Leech Troches",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 200 Bleed resistance and multiplies the rate at which Bleed buildup is \"cured\" by 1.2 for 90 seconds"
+  },
+  {
+   "name": "Dark Troches",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 150 Dark defense for 90 seconds"
+  },
+  {
+   "name": "Triclops Snake Troches",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 200 Petrification resistance and multiplies the rate at which Petrify Buildup is \"cured\" by 1.2 for 90 seconds"
+  },
+  {
+   "name": "Small Blue Burr",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 150 Magic Defense for 90 seconds"
+  },
+  {
+   "name": "Small Orange Burr",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 150 Fire defense and multiplies the rate at which Oil is \"cured\" by 1.2 for 90 seconds"
+  },
+  {
+   "name": "Small Yellow Burr",
+   "group": "Support & Defensive Consumables",
+   "use": "Grants 150 Lightning defense for 90 seconds"
+  },
+  {
+   "name": "Aromatic Ooze",
+   "group": "Consumable Weapon Buffs",
+   "use": "Applies Magic damage to the weapon equipped in the right hand for a duration of 90 seconds"
+  },
+  {
+   "name": "Bleeding Serum",
+   "group": "Consumable Weapon Buffs",
+   "use": "Applies Bleed to the weapon equipped in the right hand for a duration of 90 seconds"
+  },
+  {
+   "name": "Charcoal Pine Resin",
+   "group": "Consumable Weapon Buffs",
+   "use": "Applies Fire damage to the weapon equipped in the right hand for a duration of 90 seconds"
+  },
+  {
+   "name": "Dark Pine Resin",
+   "group": "Consumable Weapon Buffs",
+   "use": "Applies Dark damage to the weapon equipped in the right hand for a duration of 90 seconds"
+  },
+  {
+   "name": "Gold Pine Resin",
+   "group": "Consumable Weapon Buffs",
+   "use": "Applies Lightning damage to the weapon equipped in the right hand for a duration of 90 seconds"
+  },
+  {
+   "name": "Rotten Pine Resin",
+   "group": "Consumable Weapon Buffs",
+   "use": "Applies Poison damage to the weapon equipped in the right hand for a duration of 90 seconds"
+  },
+  {
+   "name": "Firebomb",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Explodes on contact dealing Fire damage"
+  },
+  {
+   "name": "Black Firebomb",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Explodes on contact dealing Fire damage, a direct upgrade to Firebombs"
+  },
+  {
+   "name": "Corrosive Urn",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Thrown at enemies to cause durability damage to their equipment"
+  },
+  {
+   "name": "Hexing Urn",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Explodes on contact dealing Dark damage"
+  },
+  {
+   "name": "Holy Water Urn",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Explodes on contact dealing damage to Hollow and Undead type enemies"
+  },
+  {
+   "name": "Lightning Urn",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Explodes on contact dealing Lightning damage"
+  },
+  {
+   "name": "Witching Urn",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Explodes on contact dealing Magic damage"
+  },
+  {
+   "name": "Throwing Knife",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Inflicts a small amount of physical damage to the targeted enemy"
+  },
+  {
+   "name": "Lacerating Knife",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Inflicts Bleed build up and a small amount of physical damage to the targeted enemy"
+  },
+  {
+   "name": "Poison Throwing Knife",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Inflicts Poison build up and a small amount of physical damage to the targeted enemy"
+  },
+  {
+   "name": "Alluring Skull",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Attracts the aggression of certain enemies for a duration of 5 seconds"
+  },
+  {
+   "name": "Dung Pie",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Thrown to build up 60 Toxic on hit enemies but deals 27.5% Poison buildup on the user"
+  },
+  {
+   "name": "Lloyd's Talisman",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Prevents the target from using the Estus Flask for 30 seconds. Puts Mimics to sleep allowing the player to loot items safely"
+  },
+  {
+   "name": "Dragon Head Stone",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Equips Black Dragon Helm on first use and creates flames on subsequent uses"
+  },
+  {
+   "name": "Dragon Torso Stone",
+   "group": "Miscellaneous Offensive Items",
+   "use": "Equips Black Dragon Armor, Gauntlets and Leggings on first use and causes an effect similar to Force that increases damage dealt by 15% for 5.5 seconds on subsequent uses"
+  },
+  {
+   "name": "Homeward Bone",
+   "group": "Miscellaneous Consumables",
+   "use": "Returns the player to the the last bonfire they rested at. Similar to Darksign, the Homeward Miracle, and the Aged Feather"
+  },
+  {
+   "name": "Aged Feather",
+   "group": "Miscellaneous Consumables",
+   "use": "An infinitely useable version of a Homeward Bone which returns the player to the last bonfire they rested at"
+  },
+  {
+   "name": "Darksign",
+   "group": "Miscellaneous Consumables",
+   "use": "An infinitely useable version of a Homeward Bone which returns the player to the last bonfire they rested at at the cost of all held souls"
+  },
+  {
+   "name": "Bonfire Ascetic",
+   "group": "Miscellaneous Consumables",
+   "use": "Burned at bonfires to raise the area's Bonfire Intensity. This effect is permanent"
+  },
+  {
+   "name": "Crushed Eye Orb",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to invade Licia of Lindeldt"
+  },
+  {
+   "name": "Estus Flask Shard",
+   "group": "Miscellaneous Consumables",
+   "use": "Give to Emerald Herald to increase uses of the Estus Flask"
+  },
+  {
+   "name": "Sublime Bone Dust",
+   "group": "Miscellaneous Consumables",
+   "use": "Burn at the The Far Fire in Majula to increase HP restored by the Estus Flask by 50 points to a maximum of +5"
+  },
+  {
+   "name": "Flame Butterfly",
+   "group": "Miscellaneous Consumables",
+   "use": "Consume to light the Torch"
+  },
+  {
+   "name": "Fragrant Branch of Yore",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to unpetrify NPCs in various locations"
+  },
+  {
+   "name": "Pharros' Lockstone",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to activate Pharros' Contraptions"
+  },
+  {
+   "name": "Prism Stone",
+   "group": "Miscellaneous Consumables",
+   "use": "Can be used to trade with Dyna and Tillo. Can be used to drop a glowing stone on the ground to mark paths"
+  },
+  {
+   "name": "Rubbish",
+   "group": "Miscellaneous Consumables",
+   "use": "Has no value"
+  },
+  {
+   "name": "Rusted Coin",
+   "group": "Miscellaneous Consumables",
+   "use": "Temporarily boosts Item Discovery by 100 for 5 minutes"
+  },
+  {
+   "name": "Silver Talisman",
+   "group": "Miscellaneous Consumables",
+   "use": "Transforms the user to blend into the surrounding environment"
+  },
+  {
+   "name": "Simpleton's Spice",
+   "group": "Miscellaneous Consumables",
+   "use": "Lowers the Intelligence requirement for spells by 1 point"
+  },
+  {
+   "name": "Skeptic's Spice",
+   "group": "Miscellaneous Consumables",
+   "use": "Lowers the Faith requirement for spells by 1 point"
+  },
+  {
+   "name": "Small Smooth & Silky Stone",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to trade with Dyna and Tillo. Restores a small amount of HP when consumed"
+  },
+  {
+   "name": "Smooth & Silky Stone",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to trade with Dyna and Tillo. Restores a small amount of HP when consumed"
+  },
+  {
+   "name": "Petrified Something",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to trade with Dyna and Tillo"
+  },
+  {
+   "name": "Smelter Wedge",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to destroy Ashen Idols in Brume Tower"
+  },
+  {
+   "name": "Soul Vessel",
+   "group": "Miscellaneous Consumables",
+   "use": "Used to reallocate stat points in Things Betwixt when speaking with Strowen"
+  },
+  {
+   "name": "Seed of a Tree of Giants",
+   "group": "Miscellaneous Consumables",
+   "use": "Causes area enemies to become hostile to invading phantoms"
+  },
+  {
+   "name": "Hello Carving",
+   "group": "Carvings",
+   "use": "When used, shatters on the ground to say \"Hello\""
+  },
+  {
+   "name": "Thank You Carving",
+   "group": "Carvings",
+   "use": "When used, shatters on the ground to say \"Thank you\""
+  },
+  {
+   "name": "I'm Sorry Carving",
+   "group": "Carvings",
+   "use": "When used, shatters on the ground to say \"I'm Sorry\""
+  },
+  {
+   "name": "Very Good! Carving",
+   "group": "Carvings",
+   "use": "When used, shatters on the ground to say \"Very Good!\""
+  },
+  {
+   "name": "Awestone",
+   "group": "Multiplayer Items",
+   "use": "Offered to Company of Champions covenant to increase rank"
+  },
+  {
+   "name": "Dragon Scale",
+   "group": "Multiplayer Items",
+   "use": "Offered to Dragon Remnants covenant to increase rank"
+  },
+  {
+   "name": "Petrified Egg",
+   "group": "Multiplayer Items",
+   "use": "Give to Magerold of Lanafir to join the Dragon Remnants covenant"
+  },
+  {
+   "name": "Rat Tail",
+   "group": "Multiplayer Items",
+   "use": "Offered to Rat King Covenant to increase rank"
+  },
+  {
+   "name": "Sunlight Medal",
+   "group": "Multiplayer Items",
+   "use": "Offered to Heirs of the Sun covenant to increase rank"
+  },
+  {
+   "name": "Token of Fidelity",
+   "group": "Multiplayer Items",
+   "use": "Required to join the Blue Sentinels covenant. Used to duel other members of the covenant in the Cathedral of Blue Arena. When consumed in friendly multiplayer this item will heal the host"
+  },
+  {
+   "name": "Token of Spite",
+   "group": "Multiplayer Items",
+   "use": "Required to join the Brotherhood of Blood covenant. Used to duel other members of the covenant in the Brotherhood of Blood Arena. Temporarily increases the chances of being invaded when used"
+  },
+  {
+   "name": "White Sign Soapstone",
+   "group": "Online Play Items",
+   "use": "Allows players to be summoned by other players as a helpful summon"
+  },
+  {
+   "name": "Red Sign Soapstone",
+   "group": "Online Play Items",
+   "use": "Allows players to be summoned as a hostile phantom"
+  },
+  {
+   "name": "Small White Sign Soapstone",
+   "group": "Online Play Items",
+   "use": "Allows players to be summoned by other players as a helpful summon for reduced times, even in areas without bosses"
+  },
+  {
+   "name": "Black Separation Crystal",
+   "group": "Online Play Items",
+   "use": "Used to banish friendly phantoms or to leave a host's world as a phantom"
+  },
+  {
+   "name": "Cracked Red Eye Orb",
+   "group": "Online Play Items",
+   "use": "Used to invade other worlds"
+  },
+  {
+   "name": "Cracked Blue Eye Orb",
+   "group": "Online Play Items",
+   "use": "Used to invade worlds of the guilty"
+  },
+  {
+   "name": "Dried Fingers",
+   "group": "Online Play Items",
+   "use": "Used to rest the invasion cooldown timer allowing the user to be invaded more frequently"
+  },
+  {
+   "name": "Dragon Eye",
+   "group": "Online Play Items",
+   "use": "Allows members to place a Dragon Sign and be summoned as a hostile Dragon Spirit phantom in another player's world"
+  },
+  {
+   "name": "Bone of Order",
+   "group": "Online Play Items",
+   "use": "Restores the link to other worlds. When this item is consumed another will spawn at the altar in Things Betwixt after a set duration"
+  },
+  {
+   "name": "Champion's Tablet",
+   "group": "Online Play Items",
+   "use": "Used to view the 100 highest ranked members of Company of Champions and how many Awestones they have offered"
+  },
+  {
+   "name": "Ancient Dragon Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Belfry Gargoyle Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Covetous Demon Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Darklurker Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Demon of Song Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Dragonrider Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Executioner's Chariot Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Fading Soul",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Flexile Sentry Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Giant Lord Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Guardian Dragon Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Large Soul of a Brave Warrior",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Large Soul of a Lost Undead",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Large Soul of a Nameless Soldier",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Large Soul of a Proud Knight",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Looking Glass Knight Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Loyce Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Mytha, the Baneful Queen Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Old Dead One Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Old Dragonslayer Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Old Iron King Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Old King Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Old Paledrake Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Old Witch Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Royal Rat Authority Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Royal Rat Vanguard Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Ruin Sentinel Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Scorpioness Najka Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Skeleton Lord's Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Smelter Demon Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Aava, the King's Pet",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Alsanna, Silent Oracle",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Elana, Squalid Queen",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Lud, the King's Pet",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Nadalia, Bride of Ash",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Nashandra",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Sinh, the Slumbering Dragon",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Sir Alonne",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Velstadt",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of Zallen, the King's Pet",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of a Brave Warrior",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Soul of a Great Hero",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Soul of a Hero",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Soul of a Lost Undead",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Soul of a Nameless Soldier",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Soul of a Proud Knight",
+   "group": "Soul Items",
+   "use": "Consumed for souls"
+  },
+  {
+   "name": "Soul of the Duke's Dear Freja",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the Fume Knight",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the Ivory King",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the King",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the Last Giant",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the Lost Sinner",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the Pursuer",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Soul of the Rotten",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Throne Defender Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  },
+  {
+   "name": "Throne Watcher Soul",
+   "group": "Soul Items",
+   "use": "Boss soul: consumed for souls, or traded to Straid or Ornifex"
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+helms 5 Archdrake Helm | gear {'int': 1} | opt {'int': 1} | effect: Increases INT by 1
+    wiki: Raises [[Intelligence]] by 1 point.
+helms 9 Black Hollow Mage Hood | gear {'int': 1} | opt {'int': 1} | effect: Increases INT by 1
+    wiki: Increases [[Intelligence]] by one point.
+helms 10 Black Hood | gear {'int': 2, 'fth': 2, 'cast_mult': 0.9} | opt {'int': 2, 'fth': 2} | effect: Increases INT and FTH by 2 and multiplies Startup Cast Time by 0.9
+    wiki: Increases [[Intelligence]] and [[Faith]] by two points. | Increases spell casting speed by 12%.
+helms 11 Black Witch Domino Mask | gear {} | opt {} | effect: Increases Spell Damage by 3% and reduces max HP by 10%
+    wiki: Lowers HP by 15%. | Increases damage of [[spells]] by 3%.
+helms 12 Black Witch Hat | gear {} | opt {} | effect: Grants an additional Spell Slot
+    wiki: 
+helms 16 Cale's Helm | gear {'end': 1, 'dex': 2} | opt {'end': 1, 'dex': 2} | effect: Increases DEX by 2 and END by 1
+    wiki: Increases [[Endurance]] by one point and [[Dexterity]] by two points making it a popular choice for Soul Level 1 runs.
+helms 18 Chaos Hood | gear {'int': 3, 'cast_mult': 0.95} | opt {'int': 3} | effect: Increases INT by 3 and multiplies cast startup time by 0.95
+    wiki: Increases [[Intelligence]] by three points. | Increases spell casting speed by 5%.
+helms 19 Charred Loyce Helm | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+helms 21 Crown of the Ivory King | gear {} | opt {} | effect: Restores 2 HP every 3s, Vendrick's Blessing
+    wiki: 
+helms 22 Crown of the Old Iron King | gear {} | opt {} | effect: Restores 20% of casts every couple minutes, Vendrick's Blessing
+    wiki: Restores 20% of maximum spell uses every two minutes. Restoration amount is rounded up.
+helms 23 Crown of the Sunken King | gear {'vgr': -1, 'end': 1, 'vit': -1, 'str': 1, 'dex': 1, 'int': 1, 'fth': 1} | opt {'end': 1, 'vit': -1, 'str': 1, 'dex': 1, 'int': 1, 'fth': 1} | effect: Alters VGR/VIT/END/STR/DEX/INT/FTH by -1/-1/+1/+1/+1/+1/+1, Vendrick's Blessing
+    wiki: Increases [[Endurance]], [[Strength]], [[Dexterity]], [[Intelligence]] and [[Faith]] by one point. | Lowers [[Vigor]] and [[Vitality]] by one point.
+helms 24 Dark Mask | gear {'int': 1, 'fth': 1} | opt {'int': 1, 'fth': 1} | effect: Increases INT and FTH by 1
+    wiki: Increases [[Intelligence]] and [[Faith]] by one point.
+helms 25 Desert Sorceress Hood | gear {'int': 1} | opt {'int': 1} | effect: Increases INT by 3
+    wiki: Increases [[Intelligence]] by three points.
+helms 28 Dragon Sage Hood | gear {'int': 1, 'fth': 1} | opt {'int': 1, 'fth': 1} | effect: Increases INT and FTH by 1
+    wiki: Increases [[Intelligence]] and [[Faith]] by one point.
+helms 33 Durgo's Hat | gear {} | opt {} | effect: Increases the range of Arrows/Bolts/Greatarrows by 5%
+    wiki: Increases the range of [[Bows]], [[Crossbows]], and [[Greatbows]] by 5%.
+helms 46 Helm of Aurous (Invisible) | gear {'equip_mult': 1.01} | opt {'equip_mult': 1.01} | effect: Increases Max Equip Load by 1%
+    wiki: 
+helms 48 Hexer's Hood | gear {'int': 1, 'fth': 1} | opt {'int': 1, 'fth': 1} | effect: Increases INT and FTH by 1 and increases Cast Uses by 5%
+    wiki: Increases [[Intelligence]] and [[Faith]] by one point. | Grants 5% additional casts for all spells rounded up. | Gifted from [[Felkin the Outcast]] after speaking to him with at least 20 natural Intelligence and Faith. Stat boosting gear will not work to meet this requirement.
+helms 50 Hollow Skin | gear {} | opt {} | effect: Curse immunity and Displays developer messages as if using Guidance
+    wiki: 
+helms 56 Insolent Helm | gear {'fth': 1} | opt {'fth': 1} | effect: Increases FTH by 1
+    wiki: Increases [[Faith]] by two points.
+helms 57 Ironclad Helm | gear {} | opt {} | effect: Prevents Headshot Stagger
+    wiki: 
+helms 58 Ivory King Helm | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+helms 59 Jester's Cap | gear {'item_disc': 50} | opt {} | effect: Increases Item Discovery by 50
+    wiki: Increases [[Item Discovery]] by +50.
+helms 60 King's Crown | gear {'int': 3, 'fth': 3} | opt {'int': 3, 'fth': 3} | effect: Increases INT and FTH by 3, Vendrick's Blessing
+    wiki: Increases [[Intelligence]] and [[Faith]] by three points.
+helms 62 Leydia Black Hood | gear {'int': 1, 'fth': 1} | opt {'int': 1, 'fth': 1} | effect: Increases INT and FTH by 1
+    wiki: Increases [[Intelligence]] and [[Faith]] by one point.
+helms 64 Lion Warrior Helm | gear {} | opt {} | effect: Reduces the effective height of a fall by 1m (weight changes effective height first)
+    wiki: Reduces [[Falling Damage]] by 1 in game meter.
+helms 65 Looking Glass Mask | gear {'fth': 1} | opt {'fth': 1} | effect: Increases FTH by 1
+    wiki: Increases [[Faith]] by one point.
+helms 66 Loyce Helm | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+helms 68 Mad Warrior Mask | gear {'adp': 2} | opt {'adp': 2} | effect: Increases ADP by 2
+    wiki: Increases [[Adaptability]] by two points and as such is a popular choice for Soul Level 1 runs.
+helms 75 Moon Butterfly Hat | gear {'int': 1} | opt {'int': 1} | effect: Enables Moon Butterfly Aura and grants 1 INT
+    wiki: Increases [[Intelligence]] by one point. | Poison aura does 5% buildup before defenses.
+helms 76 Moon Hat | gear {'int': 2} | opt {'int': 2} | effect: Increases INT by 2
+    wiki: Increases [[Intelligence]] by 2 points.
+helms 77 Nahr Alma Hood | gear {} | opt {} | effect: Increases Soul Gain by 2.5%
+    wiki: Increases [[Souls]] gained by 2.5%.
+helms 78 Northwarder Hood | gear {} | opt {} | effect: Increases Spell Duration by 5%
+    wiki: Increases duration of most spells with a lasting effect such as [[Weapon Buffs]] by 5%.
+helms 79 Old Bell Helm | gear {} | opt {} | effect: Prevents Headshots and Increases Miracle and Chime Hex Damage by 1.5%
+    wiki: Increases [[Miracles|Miracle]] and [[Chimes|Chime]] based [[Hexes|Hex]] damage by 1.5%.
+helms 80 Old Ironclad Helm | gear {} | opt {} | effect: Prevents Headshot Stagger
+    wiki: 
+helms 83 Peasant Hat | gear {'int': -1, 'fth': 2} | opt {'int': -1, 'fth': 2} | effect: Increases FTH by 2 and Reduces INT by 1
+    wiki: Increases [[Faith]] by two points but decreases [[Intelligence]] by one point.
+helms 84 Penal Mask | gear {'equip_mult': 1.03} | opt {'equip_mult': 1.03} | effect: Increases Max Equip Load by 3%
+    wiki: Increases [[Equipment Load|equipment load]] by 3%.
+helms 85 Pharros Mask | gear {} | opt {} | effect: Continuosly applies a Wet Status that changes Fire/Lightning DEF by +100/-100
+    wiki: The mask continuously leaks water and as a result soaks the player increasing fire defense by 100 points but lowers lightning defense by 100 points.
+helms 86 Priestess Headpiece | gear {'fth': 1} | opt {'fth': 1} | effect: Increases FTH by 1
+    wiki: Increases [[Faith]] by 1 point.
+helms 87 Prisoner's Hood | gear {'item_disc': 10} | opt {} | effect: Increases Item Discovery by 10
+    wiki: Increases [[Item Discovery]] by 10 points.
+helms 95 Saint's Hood | gear {'fth': 1} | opt {'fth': 1} | effect: Increases FTH by 1 and increases Cast Amounts by 5%
+    wiki: Increases [[Faith]] by one point. | Grants 5% additional casts for all spells rounded up. | Gifted from [[Licia of Lindeldt]] if she is spoken to with at least 30 natural Faith, [[Special Effect Items|stat boosting equipment]] will not work to meet this requirement.
+helms 97 Sanctum Priestess Tiara | gear {} | opt {} | effect: Prevents the Silence effect from Profound Still
+    wiki: 
+helms 104 Symbol of Avarice | gear {'item_disc': 100} | opt {} | effect: Increases Soul Gain by 2.5% grants 100 Item Discovery and Deals 5 damage per 5 second interval
+    wiki: Increases [[Souls|Soul]] gain by 2.5%. | Increases [[Item Discovery]] by 100.
+helms 110 Traveling Merchant Hat | gear {'item_disc': 15} | opt {} | effect: Increases Item Discovery by 15
+    wiki: Increases [[Item Discovery]] by 25 points.
+helms 111 Tseldora Cap | gear {} | opt {} | effect: Increases Soul Gain by 2.5%
+    wiki: Increases [[souls]] gained from killing enemies by 2.5%.
+helms 113 Velstadt's Helm | gear {'end': 1, 'vit': 1} | opt {'end': 1, 'vit': 1} | effect: Increases END and VIT by 1
+    wiki: Increases [[Vitality]] and [[Endurance]] by one point.
+helms 114 Vengarl's Helm | gear {'vit': 2} | opt {'vit': 2} | effect: Increases VIT by 2
+    wiki: Raises [[Vitality]] by two points.
+helms 116 Warlock Mask | gear {'int': 2} | opt {'int': 2} | effect: Increases Soul Gain by 2.5% and INT by 2
+    wiki: Increases number of [[souls]] gained from enemies by 2.5%. | Increases [[Intelligence]] by two points.
+helms 117 White Hollow Mage Hood | gear {'int': 1} | opt {'int': 1} | effect: Increases INT by 1
+    wiki: Increases [[Intelligence]] by one point.
+helms 118 White Priest Headpiece | gear {'fth': 1} | opt {'fth': 1} | effect: Increases Faith by 1
+    wiki: Increases [[Faith]] by one point.
+chests 7 Armor of Aurous (Invisible) | gear {'equip_mult': 1.015} | opt {'equip_mult': 1.015} | effect: Increases Max Equip Load by 1.5%
+    wiki: 
+chests 24 Charred Loyce Armor | gear {} | opt {} | effect: Grants 20 HP from kills when female
+    wiki: 
+chests 51 Ironclad Armor | gear {} | opt {} | effect: Prevents Backstabs
+    wiki: 
+chests 52 Ivory King Armor | gear {} | opt {} | effect: Grants 20 HP from kills when female
+    wiki: 
+chests 53 Jester's Robes | gear {} | opt {} | effect: Prevents Backstabs
+    wiki: 
+chests 59 Lion Mage Robe | gear {'cast_mult': 0.95} | opt {} | effect: Multiplies Casting Startup duration by 0.95
+    wiki: Increases spell casting speed by 5%.
+chests 60 Lion Warrior Cape | gear {} | opt {} | effect: Reduces the effective height of a fall by 1m (weight changes effective height first)
+    wiki: Reduces [[Falling Damage]] by 1 in game meter.
+chests 63 Loyce Armor | gear {} | opt {} | effect: Grants 20 HP from kills when female
+    wiki: 
+chests 69 Moon Butterfly Wings | gear {} | opt {} | effect: Enables Moon Butterfly aura, reduces effective fall height by 2m and allows Moon Butterfly jumps
+    wiki: Poison aura does 5% buildup before defenses. | Reduces [[Falling Damage]] by 2 in game meters.
+chests 70 Nahr Alma Robes | gear {} | opt {} | effect: Increases Soul Gain by 10%
+    wiki: Increases [[Souls]] gained by 10%.
+chests 71 Northwarder Robe | gear {} | opt {} | effect: Increases Spell Duration by 2.5%
+    wiki: Increases duration of most spells with a lasting effect such as [[Weapon Buffs]] by 2.5%.
+chests 72 Old Ironclad Armor | gear {} | opt {} | effect: Prevents Backstabs
+    wiki: 
+chests 75 Peasant Attire | gear {'adp': 2, 'int': -1} | opt {'adp': 2, 'int': -1} | effect: Increases ADP by 2 and Reduces INT by 1
+    wiki: Increases [[Adaptability]] by two points but decreases [[Intelligence]] by one point making this piece a popular choice for Soul Level 1 runs of the game.
+chests 78 Prisoner's Tatters | gear {'item_disc': 15} | opt {} | effect: Increases Item Discovery by 15
+    wiki: Increases [[Item Discovery]] by 15 points.
+chests 81 Red Lion Warrior Cape | gear {} | opt {} | effect: Reduces the effective height of a fall by 2m (weight changes effective height first)
+    wiki: Reduces [[Falling Damage]] by 2 in game meters.
+chests 101 Tseldora Robe | gear {} | opt {} | effect: Increases Soul Gain by 5%
+    wiki: Increases [[souls]] gained from killing enemies by 5%.
+arms 1 Agdayne's Cuffs | gear {'fth': 1} | opt {'fth': 1} | effect: Increases FTH by 1
+    wiki: Increases [[Faith]] by one point.
+arms 18 Charred Loyce Gauntlets | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+arms 29 Engraved Gauntlets | gear {} | opt {} | effect: 10% chance to increase a hit's damage by 50%
+    wiki: 
+arms 34 Gauntlets of Aurous (Invisible) | gear {'equip_mult': 1.01} | opt {'equip_mult': 1.01} | effect: Increases Max Equip Load by 1%
+    wiki: 
+arms 50 Ivory King Gauntlets | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+arms 51 Jester's Gloves | gear {} | opt {} | effect: Increases the amount of Souls Gained by 10%
+    wiki: Increases [[souls]] gained from killing enemies by 10%.
+arms 56 Lion Mage Cuffs | gear {'cast_mult': 0.95} | opt {} | effect: Multiplies Casting Startup duration by 0.95
+    wiki: Increases spell casting speed by 5%.
+arms 57 Lion Warrior Cuffs | gear {} | opt {} | effect: Reduces the effective height of a fall by 1m (weight changes effective height first)
+    wiki: Reduces [[Falling Damage]] by 1 in game meter.
+arms 60 Loyce Gauntlets | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+arms 67 Moon Butterfly Cuffs | gear {} | opt {} | effect: Enables Moon Butterfly aura (poison aura that does 5% buildup before defenses)
+    wiki: Poison aura does 5% buildup before defenses.
+arms 68 Northwarder Manchettes | gear {} | opt {} | effect: Increases Spell Duration by 10%
+    wiki: Increases duration of most spells with a lasting effect such as [[Weapon Buffs]] by 12.5%.
+arms 72 Peasant Long Gloves | gear {'adp': 2, 'int': -1} | opt {'adp': 2, 'int': -1} | effect: Increases ADP by 2 and Reduces INT by 1
+    wiki: Increases [[Adaptability]] by two points but decreases [[Intelligence]] by one point making this piece a popular choice for Soul Level 1 runs of the game.
+arms 73 Penal Handcuffs | gear {} | opt {} | effect: Increases Pyromancy Damage by 7.5%
+    wiki: Increases the damage of offensive [[Pyromancies]] by 7.5%.
+arms 85 Sanctum Soldier Gauntlet | gear {} | opt {} | effect: Increases Poison AR by 50 before Infusion Modifications
+    wiki: Increases [[Poison]] damage of weapons, this poison damage bonus stacks with the [[Crest of the Rat]]. | Weapons with innate poison damage get 50 points of extra poison buildup while uninfused. | Both Crest of the Rat and Sanctum Soldier Gauntlet give the same increase and both may be equipped at the same time, doubling the bonus.
+arms 86 Shadow Gauntlets | gear {} | opt {} | effect: Grants 50 Bleed AR before Infusion Modifications and partial Base Bleed AR & Bleed Scaling dependant on the infusion
+    wiki: Increases [[Bleed]] damage of weapons, this increase stacks with [[Crest of Blood]]. | Weapons with innate Bleed get 50 points of extra damage. | Weapons [[Infusion|infused]] with Bleed get 25 points of extra damage.
+arms 95 Tseldora Manchettes | gear {} | opt {} | effect: Increases Soul Gain by 10%
+    wiki: Increases [[souls]] gained from killing enemies by 10%.
+legs 20 Charred Loyce Leggings | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+legs 33 Flower Skirt | gear {'vgr': 2, 'end': 1} | opt {'end': 1} | effect: Increases VGR by 2 and END by 1
+    wiki: 
+legs 34 Flying Feline Boots | gear {} | opt {} | effect: Reduces the effective height of a fall by 3m (weight changes effective height first)
+    wiki: 
+legs 50 Ivory King Leggings | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+legs 51 Jester's Tights | gear {} | opt {} | effect: Reduces the effective height of a fall by 2m (weight changes effective height first)
+    wiki: Reduces [[Falling Damage]] taken by the player character by 2 in game meters.
+legs 55 Leggings of Aurous (Invisible) | gear {'equip_mult': 1.015} | opt {'equip_mult': 1.015} | effect: Increases Max Equip Load by 1.5%
+    wiki: 
+legs 58 Lion Mage Skirt | gear {'cast_mult': 0.95} | opt {} | effect: Multiplies Casting Startup duration by 0.95
+    wiki: Increases spell casting speed by 5%.
+legs 59 Lion Warrior Skirt | gear {} | opt {} | effect: Reduces the effective height of a fall by 2m (weight changes effective height first)
+    wiki: Reduces [[Falling Damage]] by 2 in game meters.
+legs 62 Loyce Leggings | gear {} | opt {} | effect: Grants 5 HP from kills when female
+    wiki: 
+legs 68 Moon Butterfly Skirt | gear {} | opt {} | effect: Enables Moon Butterfly aura, reduces effective fall height by 1m and allows Moon Butterfly jumps
+    wiki: Poison aura does 5% buildup before defenses. | Reduces [[Falling Damage]] by 1 in game meter.
+legs 69 Northwarder Trousers | gear {} | opt {} | effect: Increases Spell Duration by 2.5%
+    wiki: Increases duration of most spells with a lasting effect such as [[Weapon Buffs]] by 2.5%.
+legs 73 Peasant Trousers | gear {'adp': 2, 'int': -1} | opt {'adp': 2, 'int': -1} | effect: Increases ADP by 2 and Reduces INT by 1
+    wiki: Increases [[Adaptability]] by two points but decreases [[Intelligence]] by one point making this piece a popular choice for Soul Level 1 runs of the game.
+legs 85 Sanctum Knight Leggings | gear {} | opt {} | effect: Reduces Effective Fall Height by 2m, prevents Steps from making noise
+    wiki: Reduces [[Falling Damage]] by 2 in game meters.
+legs 95 Tseldora Trousers | gear {} | opt {} | effect: Increases Soul Gain by 5%
+    wiki: Increases [[Souls|souls]] gained from killing enemies by 5%.

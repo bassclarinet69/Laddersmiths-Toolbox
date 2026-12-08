@@ -1,0 +1,922 @@
+checked 429 armor pieces against the wiki; 186 with differences
+
+helms 8 Black Dragon Helm:
+    +0 Petrify: data 2.9 wiki 29.0
+    +0 Curse: data 2.9 wiki 29.0
+helms 9 Black Hollow Mage Hood:
+    +0 Petrify: data 1.2 wiki 12.0
+    +0 Curse: data 1.2 wiki 12.0
+    +10 Petrify: data 26.2 wiki 25
+    +10 Curse: data 26.2 wiki 25
+helms 10 Black Hood:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.2 wiki 12.0
+    +5 Petrify: data 11.3 wiki 20
+    +5 Curse: data 10.2 wiki 18
+helms 11 Black Witch Domino Mask:
+    +0 Petrify: data 1.7 wiki 17.0
+    +0 Curse: data 1.7 wiki 17.0
+    +5 Petrify: data 14.7 wiki 26
+    +5 Curse: data 14.7 wiki 26
+helms 12 Black Witch Hat:
+    +0 Petrify: data 1.2 wiki 12.0
+    +0 Curse: data 1.2 wiki 12.0
+    +5 Petrify: data 10.2 wiki 18
+    +5 Curse: data 10.2 wiki 18
+helms 13 Black Witch Veil:
+    +0 Petrify: data 0.5 wiki 5.0
+    +0 Curse: data 100 wiki 1000.0
+    +5 Petrify: data 4 wiki 7
+    +5 Curse: data 600 wiki 1000
+    Intelligence Requirements: data 0 wiki 20
+helms 14 Bone Crown:
+    +0 Petrify: data 1.2 wiki 12.0
+    +0 Curse: data 2 wiki 20.0
+    +5 Petrify: data 10.7 wiki 19
+    +5 Curse: data 17 wiki 30
+helms 18 Chaos Hood:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.2 wiki 12.0
+    +5 Petrify: data 11.3 wiki 20
+    +5 Curse: data 10.2 wiki 18
+helms 21 Crown of the Ivory King:
+    +0 Petrify: data 1.2 wiki 12.0
+    +5 Petrify: data 10.2 wiki 18
+helms 22 Crown of the Old Iron King:
+    +0 Petrify: data 1.2 wiki 12.0
+    +0 Curse: data 1.4 wiki 14.0
+    +5 Petrify: data 9.7 wiki 17
+    +5 Curse: data 11.4 wiki 20
+helms 23 Crown of the Sunken King:
+    +0 Petrify: data 1 wiki 10.0
+    +5 Petrify: data 11 wiki 20
+helms 25 Desert Sorceress Hood:
+    +0 Petrify: data 0.6 wiki 6.0
+    +0 Curse: data 0.3 wiki 3.0
+    +10 Petrify: data 13.6 wiki 13
+helms 26 Dingy Hood:
+    +0 Petrify: data 1.2 wiki 12.0
+    +0 Curse: data 1.2 wiki 12.0
+    +10 Petrify: data 26.2 wiki 25
+    +10 Curse: data 26.2 wiki 25
+helms 27 Dragon Acolyte Mask:
+    +0 Curse: data 1.1 wiki 11.0
+    +10 Curse: data 22.1 wiki 21
+helms 28 Dragon Sage Hood:
+    +0 Curse: data 2.1 wiki 21.0
+    +10 Curse: data 44.1 wiki 42
+helms 31 Drakekeeper Helm:
+    +0 Curse: data 1.2 wiki 12.0
+    +10 Curse: data 25.2 wiki 24
+helms 35 Executioner Helm:
+    +0 Curse: data 2.9 wiki 29.0
+    +5 Curse: data 24.9 wiki 44
+helms 40 Gyrm Helm:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.3 wiki 13.0
+    +10 Petrify: data 27.3 wiki 26
+    +10 Curse: data 27.3 wiki 26
+helms 43 Havel's Helm:
+    +0 Petrify: data 1.1 wiki 11.0
+    +0 Curse: data 1.1 wiki 11.0
+    +5 Petrify: data 8.6 wiki 15
+    +5 Curse: data 8.6 wiki 15
+helms 44 Heide Knight Greathelm:
+    +0 Curse: data 1.6 wiki 16.0
+    +10 Curse: data 32.6 wiki 31
+helms 45 Heide Knight Iron Mask:
+    +0 Curse: data 1.6 wiki 16.0
+    +10 Curse: data 33.6 wiki 32
+helms 46 Helm of Aurous (Invisible) (wiki page Helm of Aurous):
+    +0 Strike: data 31 wiki 44.0
+    +0 Slash: data 27 wiki 48.0
+    +0 Thrust: data 28 wiki 46.0
+    +0 Magic: data 11 wiki 16.0
+    +0 Fire: data 9 wiki 16.0
+    +0 Lightning: data 12 wiki 11.0
+    +0 Dark: data 10 wiki 17.0
+    +0 Poison: data 8 wiki 13.0
+    +0 Bleed: data 9 wiki 16.0
+    +5 Strike: data 46 wiki 67
+    +5 Slash: data 41 wiki 72
+    +5 Thrust: data 42 wiki 69
+    +5 Magic: data 17 wiki 24
+    +5 Fire: data 14 wiki 24
+    +5 Lightning: data 18 wiki 17
+    +5 Dark: data 15 wiki 26
+    +5 Poison: data 12 wiki 19
+    +5 Bleed: data 13 wiki 25
+    optimizer +5 Strike: 46 wiki 67
+    optimizer +5 Slash: 41 wiki 72
+    optimizer +5 Thrust: 42 wiki 69
+    optimizer +5 Magic: 17 wiki 24
+    optimizer +5 Fire: 14 wiki 24
+    optimizer +5 Lightning: 18 wiki 17
+    optimizer +5 Dark: 15 wiki 26
+    optimizer +5 Poison: 12 wiki 19
+    optimizer +5 Bleed: 13 wiki 25
+    Poise: data 0 wiki 6
+    Weight: data 1.2 wiki 3.8
+    Scaling: data 0.18 wiki C (26%)
+helms 48 Hexer's Hood:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.2 wiki 12.0
+    +5 Petrify: data 11.3 wiki 20
+    +5 Curse: data 10.2 wiki 18
+helms 50 Hollow Skin:
+    +0 Petrify: data 0.1 wiki 1.0
+    +0 Curse: data 100 wiki 1000.0
+    +10 Curse: data 1100 wiki 1000
+helms 53 Imperious Helm:
+    +0 Petrify: data 0.8 wiki 8.0
+    +0 Curse: data 0.8 wiki 8.0
+    +10 Petrify: data 16.8 wiki 16
+    +10 Curse: data 16.8 wiki 16
+helms 56 Insolent Helm:
+    +0 Petrify: data 1 wiki 10.0
+    +0 Curse: data 1 wiki 10.0
+    +10 Petrify: data 22 wiki 21
+    +10 Curse: data 22 wiki 21
+helms 59 Jester's Cap:
+    +0 Petrify: data 2 wiki 20.0
+    +0 Curse: data 1.4 wiki 14.0
+    +10 Petrify: data 43 wiki 41
+    +10 Curse: data 28.4 wiki 27
+helms 60 King's Crown:
+    +0 Petrify: data 1.7 wiki 17.0
+    +5 Petrify: data 14.2 wiki 25
+    Intelligence Requirements: wiki blank (data 0)
+    Faith Requirements: wiki blank (data 0)
+helms 62 Leydia Black Hood:
+    +0 Petrify: data 0.8 wiki 8.0
+    +0 Curse: data 1.2 wiki 12.0
+    +5 Petrify: data 6.8 wiki 12
+    +5 Curse: data 10.2 wiki 18
+helms 63 Leydia White Hood:
+    +0 Petrify: data 0.5 wiki 5.0
+    +0 Curse: data 0.8 wiki 8.0
+    +10 Curse: data 16.8 wiki 16
+helms 64 Lion Warrior Helm:
+    +0 Petrify: data 0.8 wiki 8.0
+    +0 Curse: data 1.6 wiki 16.0
+    +10 Petrify: data 16.8 wiki 16
+    +10 Curse: data 33.6 wiki 32
+helms 67 Lucatiel's Mask:
+    +0 Petrify: data 0.5 wiki 5.0
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Curse: data 18.9 wiki 18
+helms 68 Mad Warrior Mask:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.3 wiki 13.0
+    +5 Petrify: data 11.3 wiki 20
+    +5 Curse: data 11.3 wiki 20
+helms 69 Manikin Mask:
+    +0 Petrify: data 0.9 wiki 9.0
+    +10 Petrify: data 19.9 wiki 19
+helms 70 Mask of Judgment:
+    +0 Curse: data 2.7 wiki 27.0
+    +5 Curse: data 23.2 wiki 41
+helms 73 Mirrah Hat:
+    +0 Petrify: data 0.4 wiki 4.0
+    +0 Curse: data 0.8 wiki 8.0
+    +10 Curse: data 16.8 wiki 16
+helms 74 Monastery Headcloth:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 2.2 wiki 22.0
+    +5 Petrify: data 15.9 wiki 28
+    +5 Curse: data 18.7 wiki 33
+helms 75 Moon Butterfly Hat:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.6 wiki 16.0
+    +5 Petrify: data 12.5 wiki 22
+    +5 Curse: data 13.6 wiki 24
+helms 77 Nahr Alma Hood:
+    +0 Petrify: data 1.2 wiki 12.0
+    +0 Curse: data 1.2 wiki 12.0
+    +10 Petrify: data 26.2 wiki 25
+    +10 Curse: data 26.2 wiki 25
+helms 78 Northwarder Hood:
+    +0 Curse: data 0.6 wiki 6.0
+    +10 Curse: data 9.6 wiki 9
+helms 84 Penal Mask:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 4.1 wiki 41.0
+    +5 Petrify: data 18.1 wiki 32
+    +5 Curse: data 35.1 wiki 62
+helms 85 Pharros Mask:
+    +0 Fire: data 110 wiki 10.0
+    +0 Lightning: data -91 wiki 9.0
+    +10 Fire: data 114 wiki 14
+    +10 Lightning: data -87 wiki 13
+helms 86 Priestess Headpiece:
+    +0 Petrify: data 1.1 wiki 11.0
+    +0 Curse: data 1.1 wiki 11.0
+    +10 Petrify: data 23.1 wiki 22
+    +10 Curse: data 23.1 wiki 22
+helms 89 Rampart Golem Helm:
+    +0 Curse: data 1.6 wiki 16.0
+    +5 Curse: data 13.1 wiki 23
+helms 93 Ruin Helm:
+    +0 Petrify: data 2.2 wiki 22.0
+    +5 Petrify: data 18.7 wiki 33
+helms 95 Saint's Hood:
+    +0 Petrify: data 2 wiki 20.0
+    +0 Curse: data 1.8 wiki 18.0
+    +5 Petrify: data 17 wiki 30
+    +5 Curse: data 15.3 wiki 27
+helms 97 Sanctum Priestess Tiara:
+    +0 Curse: data 0.7 wiki 7.0
+    +10 Curse: data 10.7 wiki 10
+helms 98 Shadow Mask:
+    +0 Petrify: data 1.7 wiki 17.0
+    +10 Petrify: data 35.7 wiki 34
+helms 99 Smelter Demon Helm:
+    +0 Petrify: data 1.7 wiki 17.0
+    +0 Curse: data 1.7 wiki 17.0
+    +5 Petrify: data 13.2 wiki 23
+    +5 Curse: data 13.2 wiki 23
+helms 104 Symbol of Avarice:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 2 wiki 20.0
+    +10 Petrify: data 33.1 wiki 31
+    +10 Curse: data 32 wiki 30
+helms 106 Tattered Cloth Hood:
+    +0 Curse: data 0.4 wiki 4.0
+helms 113 Velstadt's Helm:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 2.1 wiki 21.0
+    +5 Petrify: data 12 wiki 21
+    +5 Curse: data 16.6 wiki 29
+helms 116 Warlock Mask:
+    +0 Petrify: data 2.4 wiki 24.0
+    +0 Curse: data 6 wiki 60.0
+    +10 Petrify: data 49.4 wiki 47
+    +10 Curse: data 126 wiki 120
+helms 117 White Hollow Mage Hood:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 1.9 wiki 19.0
+    +10 Petrify: data 39.9 wiki 38
+    +10 Curse: data 39.9 wiki 38
+helms 118 White Priest Headpiece:
+    +0 Petrify: data 0.9 wiki 9.0
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Petrify: data 18.9 wiki 18
+    +10 Curse: data 18.9 wiki 18
+helms 119 Xanthous Crown:
+    +0 Curse: data 8.3 wiki 83.0
+    +5 Curse: data 70.8 wiki 125
+chests 1 Agdayne's Black Robe:
+    +0 Petrify: data 4.8 wiki 48.0
+    +0 Curse: data 6.5 wiki 65.0
+    +5 Petrify: data 40.8 wiki 72
+    +5 Curse: data 55.5 wiki 98
+chests 7 Armor of Aurous (Invisible) (wiki page Armor of Aurous):
+    +0 Strike: data 82 wiki 118.0
+    +0 Slash: data 72 wiki 128.0
+    +0 Thrust: data 74 wiki 123.0
+    +0 Magic: data 30 wiki 43.0
+    +0 Fire: data 25 wiki 42.0
+    +0 Lightning: data 32 wiki 30.0
+    +0 Dark: data 28 wiki 46.0
+    +0 Poison: data 20 wiki 34.0
+    +0 Bleed: data 24 wiki 44.0
+    +5 Strike: data 123 wiki 177
+    +5 Slash: data 109 wiki 192
+    +5 Thrust: data 111 wiki 184
+    +5 Magic: data 45 wiki 65
+    +5 Fire: data 37 wiki 63
+    +5 Lightning: data 48 wiki 45
+    +5 Dark: data 41 wiki 69
+    +5 Poison: data 31 wiki 51
+    +5 Bleed: data 36 wiki 65
+    optimizer +5 Strike: 123 wiki 177
+    optimizer +5 Slash: 109 wiki 192
+    optimizer +5 Thrust: 111 wiki 184
+    optimizer +5 Magic: 45 wiki 65
+    optimizer +5 Fire: 37 wiki 63
+    optimizer +5 Lightning: 48 wiki 45
+    optimizer +5 Dark: 41 wiki 69
+    optimizer +5 Poison: 31 wiki 51
+    optimizer +5 Bleed: 36 wiki 65
+    Poise: data 0 wiki 18
+    Weight: data 3.2 wiki 10.1
+    Scaling: data 0.36 wiki A (53%)
+chests 14 Black Dragon Armor:
+    +0 Petrify: data 6.5 wiki 65.0
+    +0 Curse: data 6.5 wiki 65.0
+chests 15 Black Hollow Mage Robe:
+    +0 Petrify: data 2.2 wiki 22.0
+    +0 Curse: data 2.2 wiki 22.0
+    +10 Petrify: data 45.2 wiki 43
+    +10 Curse: data 45.2 wiki 43
+chests 17 Black Robes:
+    +0 Petrify: data 3.9 wiki 39.0
+    +0 Curse: data 3.5 wiki 35.0
+    +5 Petrify: data 32.9 wiki 58
+    +5 Curse: data 30 wiki 53
+chests 18 Black Witch Robe:
+    +0 Petrify: data 4.7 wiki 47.0
+    +0 Curse: data 4.7 wiki 47.0
+    +5 Petrify: data 37.2 wiki 65
+    +5 Curse: data 37.2 wiki 65
+chests 19 Bone King Robe:
+    +0 Petrify: data 2.8 wiki 28.0
+    +0 Curse: data 4.5 wiki 45.0
+    +5 Petrify: data 23.8 wiki 42
+    +5 Curse: data 38 wiki 67
+chests 23 Chaos Robe:
+    +0 Petrify: data 3.9 wiki 39.0
+    +0 Curse: data 3.5 wiki 35.0
+    +5 Petrify: data 32.9 wiki 58
+    +5 Curse: data 30 wiki 53
+chests 27 Desert Sorceress Top:
+    +0 Petrify: data 2.9 wiki 29.0
+    +0 Curse: data 1.4 wiki 14.0
+    +10 Petrify: data 60.9 wiki 58
+    +10 Curse: data 28.4 wiki 27
+chests 28 Dingy Robe:
+    +0 Petrify: data 4.6 wiki 46.0
+    +0 Curse: data 4.6 wiki 46.0
+    +10 Petrify: data 96.6 wiki 92
+    +10 Curse: data 96.6 wiki 92
+chests 29 Dragon Acolyte Robe:
+    +0 Curse: data 2.7 wiki 27.0
+    +10 Curse: data 56.7 wiki 54
+chests 32 Drakekeeper Armor:
+    +0 Curse: data 3.1 wiki 31.0
+    +10 Curse: data 65.1 wiki 62
+chests 35 Executioner Armor:
+    +0 Curse: data 4.5 wiki 45.0
+    +5 Curse: data 38 wiki 67
+chests 40 Gyrm Armor:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 1.9 wiki 19.0
+    +10 Petrify: data 40.9 wiki 39
+    +10 Curse: data 40.9 wiki 39
+chests 43 Havel's Armor:
+    +0 Petrify: data 2.8 wiki 28.0
+    +0 Curse: data 2.8 wiki 28.0
+    +5 Petrify: data 22.3 wiki 39
+    +5 Curse: data 22.3 wiki 39
+chests 44 Heide Knight Chainmail:
+    +0 Curse: data 2.8 wiki 28.0
+    +10 Curse: data 59.8 wiki 57
+chests 45 Hexer's Robes:
+    +0 Petrify: data 3.9 wiki 39.0
+    +0 Curse: data 3.5 wiki 35.0
+    +5 Petrify: data 32.9 wiki 58
+    +5 Curse: data 30 wiki 53
+chests 47 Imperious Armor:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 2.1 wiki 21.0
+    +10 Petrify: data 44.1 wiki 42
+    +10 Curse: data 44.1 wiki 42
+chests 50 Insolent Armor:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 2.1 wiki 21.0
+    +10 Petrify: data 44.1 wiki 42
+    +10 Curse: data 44.1 wiki 42
+chests 53 Jester's Robes:
+    +0 Petrify: data 3.9 wiki 39.0
+    +0 Curse: data 2.6 wiki 26.0
+    +10 Petrify: data 80.9 wiki 77
+    +10 Curse: data 54.6 wiki 52
+chests 54 King's Armor:
+    +0 Petrify: data 5.3 wiki 53.0
+    +5 Petrify: data 45.3 wiki 80
+    Intelligence Requirements: wiki blank (data 0)
+    Faith Requirements: wiki blank (data 0)
+chests 57 Leydia Black Robe:
+    +0 Petrify: data 2.7 wiki 27.0
+    +0 Curse: data 4.3 wiki 43.0
+    +5 Petrify: data 22.7 wiki 40
+    +5 Curse: data 36.3 wiki 64
+chests 58 Leydia White Robe:
+    +0 Petrify: data 1.8 wiki 18.0
+    +0 Curse: data 2.8 wiki 28.0
+    +10 Petrify: data 36.8 wiki 35
+    +10 Curse: data 57.8 wiki 55
+chests 59 Lion Mage Robe:
+    +0 Petrify: data 2 wiki 20.0
+    +0 Curse: data 4.5 wiki 45.0
+    +10 Petrify: data 42 wiki 40
+    +10 Curse: data 94.5 wiki 90
+chests 60 Lion Warrior Cape:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 4 wiki 40.0
+    +10 Petrify: data 45.1 wiki 43
+    +10 Curse: data 85 wiki 81
+chests 61 Llewellyn Armor:
+    +0 Petrify: data 2.2 wiki 22.0
+    +0 Curse: data 2.2 wiki 22.0
+    +5 Petrify: data 18.7 wiki 33
+    +5 Curse: data 18.7 wiki 33
+chests 64 Lucatiel's Vest:
+    +0 Petrify: data 1.4 wiki 14.0
+    +0 Curse: data 2.7 wiki 27.0
+    +10 Petrify: data 28.4 wiki 27
+    +10 Curse: data 56.7 wiki 54
+chests 65 Mad Warrior Armor:
+    +0 Petrify: data 3.3 wiki 33.0
+    +0 Curse: data 3.3 wiki 33.0
+    +5 Petrify: data 27.8 wiki 49
+    +5 Curse: data 27.8 wiki 49
+chests 66 Manikin Top:
+    +0 Petrify: data 1.2 wiki 12.0
+    +10 Petrify: data 25.2 wiki 24
+chests 68 Monastery Longshirt:
+    +0 Petrify: data 4.2 wiki 42.0
+    +0 Curse: data 5 wiki 50.0
+    +5 Petrify: data 35.7 wiki 63
+    +5 Curse: data 42.5 wiki 75
+chests 69 Moon Butterfly Wings:
+    +0 Petrify: data 2.6 wiki 26.0
+    +0 Curse: data 2.8 wiki 28.0
+    +5 Petrify: data 22.1 wiki 39
+    +5 Curse: data 23.8 wiki 42
+chests 70 Nahr Alma Robes:
+    +0 Petrify: data 2.9 wiki 29.0
+    +0 Curse: data 2.9 wiki 29.0
+    +10 Petrify: data 59.9 wiki 57
+    +10 Curse: data 59.9 wiki 57
+chests 71 Northwarder Robe:
+    +0 Curse: data 1.4 wiki 14.0
+    +10 Curse: data 21.4 wiki 20
+chests 76 Penal Straightjacket:
+    +0 Petrify: data 2.5 wiki 25.0
+    +0 Curse: data 3.2 wiki 32.0
+    +5 Petrify: data 21 wiki 37
+    +5 Curse: data 27.2 wiki 48
+chests 77 Priestess Robe:
+    +0 Petrify: data 2.6 wiki 26.0
+    +0 Curse: data 2.6 wiki 26.0
+    +10 Petrify: data 54.6 wiki 52
+    +10 Curse: data 54.6 wiki 52
+chests 80 Rampart Golem Armor:
+    +0 Curse: data 4.1 wiki 41.0
+    +5 Curse: data 34.6 wiki 61
+chests 81 Red Lion Warrior Cape:
+    +0 Petrify: data 2.4 wiki 24.0
+    +0 Curse: data 4.7 wiki 47.0
+    +10 Petrify: data 49.4 wiki 47
+    +10 Curse: data 99.7 wiki 95
+chests 82 Retainer Robe:
+    +0 Petrify: data 2.4 wiki 24.0
+    +0 Curse: data 2.4 wiki 24.0
+    +10 Petrify: data 37.4 wiki 35
+    +10 Curse: data 38.4 wiki 36
+chests 83 Robe of Judgment:
+    +0 Curse: data 4.3 wiki 43.0
+    +5 Curse: data 36.3 wiki 64
+chests 87 Ruin Armor:
+    +0 Petrify: data 5.7 wiki 57.0
+    +5 Petrify: data 48.7 wiki 86
+chests 89 Saint's Dress:
+    +0 Petrify: data 5.7 wiki 57.0
+    +0 Curse: data 5.3 wiki 53.0
+    +5 Petrify: data 48.7 wiki 86
+    +5 Curse: data 44.8 wiki 79
+chests 91 Shadow Top:
+    +0 Petrify: data 2.5 wiki 25.0
+    +10 Petrify: data 51.5 wiki 49
+chests 92 Singer's Dress:
+    +0 Petrify: data 4.3 wiki 43.0
+    +0 Curse: data 4.3 wiki 43.0
+    +5 Petrify: data 36.8 wiki 65
+    +5 Curse: data 36.8 wiki 65
+chests 93 Smelter Demon Armor:
+    +0 Petrify: data 3.2 wiki 32.0
+    +0 Curse: data 3.2 wiki 32.0
+    +5 Petrify: data 25.2 wiki 44
+    +5 Curse: data 25.2 wiki 44
+chests 97 Tattered Cloth Robe:
+    +0 Curse: data 1 wiki 10.0
+    +10 Curse: data 20 wiki 19
+chests 103 Velstadt's Armor:
+    +0 Petrify: data 3.2 wiki 32.0
+    +0 Curse: data 4.3 wiki 43.0
+    +5 Petrify: data 25.2 wiki 44
+    +5 Curse: data 34.3 wiki 60
+chests 106 White Hollow Mage Robe:
+    +0 Petrify: data 3 wiki 30.0
+    +0 Curse: data 3 wiki 30.0
+    +10 Petrify: data 63 wiki 60
+    +10 Curse: data 63 wiki 60
+chests 107 White Priest Robe:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 2.1 wiki 21.0
+    +10 Petrify: data 44.1 wiki 42
+    +10 Curse: data 44.1 wiki 42
+arms 1 Agdayne's Cuffs:
+    +0 Petrify: data 2.4 wiki 24.0
+    +0 Curse: data 3.3 wiki 33.0
+    +5 Petrify: data 20.4 wiki 36
+    +5 Curse: data 27.8 wiki 49
+arms 10 Black Dragon Gauntlets:
+    +0 Petrify: data 2.5 wiki 25.0
+    +0 Curse: data 2.5 wiki 25.0
+arms 11 Black Gloves:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.4 wiki 14.0
+    +5 Petrify: data 12.5 wiki 22
+    +5 Curse: data 11.4 wiki 20
+arms 13 Black Witch Gloves:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.5 wiki 15.0
+    +5 Petrify: data 13 wiki 23
+    +5 Curse: data 13 wiki 23
+arms 14 Bone King Cuffs:
+    +0 Petrify: data 1.4 wiki 14.0
+    +0 Curse: data 2.2 wiki 22.0
+    +5 Petrify: data 11.9 wiki 21
+    +5 Curse: data 19.2 wiki 34
+arms 17 Chaos Gloves:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.4 wiki 14.0
+    +5 Petrify: data 12.5 wiki 22
+    +5 Curse: data 11.4 wiki 20
+arms 21 Desert Sorceress Gloves:
+    +0 Petrify: data 1.6 wiki 16.0
+    +0 Curse: data 0.8 wiki 8.0
+    +10 Petrify: data 33.6 wiki 32
+    +10 Curse: data 15.8 wiki 15
+arms 22 Dingy Cuffs:
+    +0 Petrify: data 1.8 wiki 18.0
+    +0 Curse: data 1.8 wiki 18.0
+    +10 Petrify: data 38.8 wiki 37
+    +10 Curse: data 38.8 wiki 37
+arms 26 Drakekeeper Gauntlets:
+    +0 Curse: data 1.7 wiki 17.0
+    +10 Curse: data 34.7 wiki 33
+arms 29 Engraved Gauntlets:
+    +0 Petrify: data 4.4 wiki 44.0
+    +0 Curse: data 4.4 wiki 44.0
+    +5 Petrify: data 37.4 wiki 66
+    +5 Curse: data 37.4 wiki 66
+arms 30 Executioner Gauntlets:
+    +0 Curse: data 1.8 wiki 18.0
+    +5 Curse: data 15.3 wiki 27
+arms 34 Gauntlets of Aurous (Invisible) (wiki page Gauntlets of Aurous):
+    +0 Strike: data 31 wiki 37.0
+    +0 Slash: data 27 wiki 41.0
+    +0 Thrust: data 28 wiki 39.0
+    +0 Magic: data 11 wiki 14.0
+    +0 Fire: data 9 wiki 13.0
+    +0 Lightning: data 12 wiki 10.0
+    +0 Dark: data 10 wiki 15.0
+    +0 Poison: data 8 wiki 11.0
+    +0 Bleed: data 9 wiki 14.0
+    +5 Strike: data 46 wiki 56
+    +5 Slash: data 41 wiki 61
+    +5 Thrust: data 42 wiki 58
+    +5 Magic: data 17 wiki 21
+    +5 Fire: data 14 wiki 20
+    +5 Lightning: data 18 wiki 14
+    +5 Dark: data 15 wiki 22
+    +5 Poison: data 12 wiki 16
+    +5 Bleed: data 13 wiki 21
+    optimizer +5 Strike: 46 wiki 56
+    optimizer +5 Slash: 41 wiki 61
+    optimizer +5 Thrust: 42 wiki 58
+    optimizer +5 Magic: 17 wiki 21
+    optimizer +5 Fire: 14 wiki 20
+    optimizer +5 Lightning: 18 wiki 14
+    optimizer +5 Dark: 15 wiki 22
+    optimizer +5 Poison: 12 wiki 16
+    optimizer +5 Bleed: 13 wiki 21
+    Poise: data 0 wiki 6
+    Weight: data 1.2 wiki 3.2
+    Scaling: data 0.18 wiki C (26%)
+arms 38 Gyrm Gloves:
+    +0 Petrify: data 0.6 wiki 6.0
+    +0 Curse: data 0.6 wiki 6.0
+    +10 Petrify: data 11.6 wiki 11
+    +10 Curse: data 11.6 wiki 11
+arms 41 Havel's Gauntlets:
+    +0 Petrify: data 1.7 wiki 17.0
+    +0 Curse: data 1.7 wiki 17.0
+    +5 Petrify: data 13.2 wiki 23
+    +5 Curse: data 13.2 wiki 23
+arms 42 Heide Knight Gauntlets:
+    +0 Curse: data 1.4 wiki 14.0
+    +10 Curse: data 29.4 wiki 28
+arms 43 Hexer's Gloves:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.4 wiki 14.0
+    +5 Petrify: data 12.5 wiki 22
+    +5 Curse: data 11.4 wiki 20
+arms 45 Imperious Gloves:
+    +0 Petrify: data 0.9 wiki 9.0
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Petrify: data 17.9 wiki 17
+    +10 Curse: data 17.9 wiki 17
+arms 48 Insolent Gloves:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.3 wiki 13.0
+    +10 Petrify: data 26.3 wiki 25
+    +10 Curse: data 26.3 wiki 25
+arms 51 Jester's Gloves:
+    +0 Petrify: data 1.6 wiki 16.0
+    +0 Curse: data 1 wiki 10.0
+    +10 Petrify: data 32.6 wiki 31
+    +10 Curse: data 22 wiki 21
+arms 52 King's Gauntlets:
+    +0 Petrify: data 1.9 wiki 19.0
+    +5 Petrify: data 15.9 wiki 28
+    Intelligence Requirements: wiki blank (data 0)
+    Faith Requirements: wiki blank (data 0)
+arms 55 Leydia Gauntlets:
+    +0 Petrify: data 0.6 wiki 6.0
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Petrify: data 12.6 wiki 12
+    +10 Curse: data 19.9 wiki 19
+arms 56 Lion Mage Cuffs:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 2.9 wiki 29.0
+    +10 Petrify: data 26.3 wiki 25
+    +10 Curse: data 59.9 wiki 57
+arms 57 Lion Warrior Cuffs:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 3.5 wiki 35.0
+    +10 Petrify: data 38.9 wiki 37
+    +10 Curse: data 73.5 wiki 70
+arms 58 Llewellyn Gloves:
+    +0 Petrify: data 1 wiki 10.0
+    +0 Curse: data 1 wiki 10.0
+    +5 Petrify: data 8.5 wiki 15
+    +5 Curse: data 8.5 wiki 15
+arms 61 Lucatiel's Gloves:
+    +0 Petrify: data 0.5 wiki 5.0
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Curse: data 18.9 wiki 18
+arms 62 Mad Warrior Gauntlets:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 1.9 wiki 19.0
+    +5 Petrify: data 16.4 wiki 29
+    +5 Curse: data 16.4 wiki 29
+arms 63 Manchettes of Judgment:
+    +0 Curse: data 2 wiki 20.0
+    +5 Curse: data 16.5 wiki 29
+arms 64 Manikin Gloves:
+    +0 Petrify: data 0.6 wiki 6.0
+    +10 Petrify: data 13.6 wiki 13
+arms 66 Monastery Long Gloves:
+    +0 Petrify: data 2 wiki 20.0
+    +0 Curse: data 2.4 wiki 24.0
+    +5 Petrify: data 17 wiki 30
+    +5 Curse: data 20.4 wiki 36
+arms 67 Moon Butterfly Cuffs:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.6 wiki 16.0
+    +5 Petrify: data 12.5 wiki 22
+    +5 Curse: data 13.6 wiki 24
+arms 68 Northwarder Manchettes:
+    +0 Curse: data 0.8 wiki 8.0
+    +10 Curse: data 12.8 wiki 12
+arms 73 Penal Handcuffs:
+    +0 Petrify: data 2.2 wiki 22.0
+    +0 Curse: data 2.9 wiki 29.0
+    +5 Petrify: data 19.2 wiki 34
+    +5 Curse: data 24.9 wiki 44
+arms 74 Priestess Gloves:
+    +0 Petrify: data 0.8 wiki 8.0
+    +0 Curse: data 0.8 wiki 8.0
+    +10 Petrify: data 17.8 wiki 17
+    +10 Curse: data 17.8 wiki 17
+arms 77 Rampart Golem Gauntlets:
+    +0 Curse: data 2.2 wiki 22.0
+    +5 Curse: data 18.2 wiki 32
+arms 81 Ruin Gauntlets:
+    +0 Petrify: data 3.4 wiki 34.0
+    +5 Petrify: data 28.9 wiki 51
+arms 83 Saint's Long Gloves:
+    +0 Petrify: data 2.2 wiki 22.0
+    +0 Curse: data 2 wiki 20.0
+    +5 Petrify: data 18.7 wiki 33
+    +5 Curse: data 17 wiki 30
+arms 86 Shadow Gauntlets:
+    +0 Petrify: data 1.5 wiki 15.0
+    +10 Petrify: data 31.5 wiki 30
+arms 87 Smelter Demon Gauntlets:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 1.9 wiki 19.0
+    +5 Petrify: data 14.9 wiki 26
+    +5 Curse: data 14.9 wiki 26
+arms 91 Tattered Cloth Manchettes:
+    +0 Curse: data 0.6 wiki 6.0
+    +10 Curse: data 11.6 wiki 11
+arms 97 Velstadt's Gauntlets:
+    +0 Petrify: data 1 wiki 10.0
+    +0 Curse: data 1.4 wiki 14.0
+    +5 Petrify: data 8 wiki 14
+    +5 Curse: data 10.9 wiki 19
+arms 100 White Priest Gloves:
+    +0 Petrify: data 0.7 wiki 7.0
+    +0 Curse: data 0.7 wiki 7.0
+    +10 Petrify: data 14.7 wiki 14
+    +10 Curse: data 14.7 wiki 14
+legs 1 Agdayne's Kilt:
+    +0 Petrify: data 2.4 wiki 24.0
+    +0 Curse: data 3.3 wiki 33.0
+    +5 Petrify: data 20.4 wiki 36
+    +5 Curse: data 27.8 wiki 49
+legs 10 Black Boots:
+    +0 Petrify: data 3 wiki 30.0
+    +0 Curse: data 2.7 wiki 27.0
+    +5 Petrify: data 25.5 wiki 45
+    +5 Curse: data 23.2 wiki 41
+legs 11 Black Dragon Leggings:
+    +0 Petrify: data 3.8 wiki 38.0
+    +0 Curse: data 3.8 wiki 38.0
+legs 13 Black Witch Trousers:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.5 wiki 15.0
+    +5 Petrify: data 13 wiki 23
+    +5 Curse: data 13 wiki 23
+legs 14 Blood-stained Skirt (wiki page Blood-Stained Skirt):
+    +0 Petrify: data 3.8 wiki 38.0
+    +0 Curse: data 3.8 wiki 38.0
+    +10 Petrify: data 80.8 wiki 77
+    +10 Curse: data 80.8 wiki 77
+legs 15 Bone King Skirt:
+    +0 Petrify: data 2.1 wiki 21.0
+    +0 Curse: data 3.4 wiki 34.0
+    +5 Petrify: data 18.1 wiki 32
+    +5 Curse: data 28.9 wiki 51
+legs 19 Chaos Boots:
+    +0 Petrify: data 3 wiki 30.0
+    +0 Curse: data 2.7 wiki 27.0
+    +5 Petrify: data 25.5 wiki 45
+    +5 Curse: data 23.2 wiki 41
+legs 23 Desert Sorceress Skirt:
+    +0 Petrify: data 2.6 wiki 26.0
+    +0 Curse: data 1.2 wiki 12.0
+    +10 Petrify: data 54.6 wiki 52
+    +10 Curse: data 25.2 wiki 24
+legs 27 Drakekeeper Boots:
+    +0 Curse: data 1.7 wiki 17.0
+    +10 Curse: data 34.7 wiki 33
+legs 30 Executioner Leggings:
+    +0 Curse: data 1.8 wiki 18.0
+    +5 Curse: data 15.3 wiki 27
+legs 33 Flower Skirt:
+    +0 Curse: data 0.7 wiki 7.0
+    +10 Curse: data 10.7 wiki 10
+legs 34 Flying Feline Boots:
+    +0 Curse: data 5 wiki 50.0
+    +5 Curse: data 42.5 wiki 75
+legs 37 Gyrm Boots:
+    +0 Petrify: data 0.9 wiki 9.0
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Petrify: data 18.9 wiki 18
+    +10 Curse: data 18.9 wiki 18
+legs 40 Havel's Leggings:
+    +0 Petrify: data 1.7 wiki 17.0
+    +0 Curse: data 1.7 wiki 17.0
+    +5 Petrify: data 13.2 wiki 23
+    +5 Curse: data 13.2 wiki 23
+legs 41 Heavy Boots:
+    +0 Curse: data 0.6 wiki 6.0
+    +10 Curse: data 11.6 wiki 11
+legs 42 Heide Knight Leggings:
+    +0 Curse: data 1.7 wiki 17.0
+    +10 Curse: data 34.7 wiki 33
+legs 43 Hexer's Boots:
+    +0 Petrify: data 3 wiki 30.0
+    +0 Curse: data 2.7 wiki 27.0
+    +5 Petrify: data 25.5 wiki 45
+    +5 Curse: data 23.2 wiki 41
+legs 45 Imperious Leggings:
+    +0 Petrify: data 1.1 wiki 11.0
+    +0 Curse: data 1.1 wiki 11.0
+    +10 Petrify: data 22.1 wiki 21
+    +10 Curse: data 22.1 wiki 21
+legs 48 Insolent Boots:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 1.3 wiki 13.0
+    +10 Petrify: data 26.3 wiki 25
+    +10 Curse: data 26.3 wiki 25
+legs 51 Jester's Tights:
+    +0 Petrify: data 1.8 wiki 18.0
+    +0 Curse: data 1.2 wiki 12.0
+    +10 Petrify: data 38.8 wiki 37
+    +10 Curse: data 25.2 wiki 24
+legs 52 King's Leggings:
+    +0 Petrify: data 3.1 wiki 31.0
+    +5 Petrify: data 26.6 wiki 47
+    Intelligence Requirements: wiki blank (data 0)
+    Faith Requirements: wiki blank (data 0)
+legs 55 Leggings of Aurous (Invisible) (wiki page Leggings of Aurous):
+    +0 Strike: data 51 wiki 68.0
+    +0 Slash: data 45 wiki 74.0
+    +0 Thrust: data 46 wiki 71.0
+    +0 Magic: data 19 wiki 25.0
+    +0 Fire: data 15 wiki 24.0
+    +0 Lightning: data 20 wiki 17.0
+    +0 Dark: data 17 wiki 26.0
+    +0 Poison: data 13 wiki 20.0
+    +0 Bleed: data 15 wiki 25.0
+    +5 Strike: data 77 wiki 102
+    +5 Slash: data 68 wiki 110
+    +5 Thrust: data 69 wiki 106
+    +5 Magic: data 28 wiki 37
+    +5 Fire: data 23 wiki 36
+    +5 Lightning: data 30 wiki 26
+    +5 Dark: data 26 wiki 40
+    +5 Poison: data 19 wiki 29
+    +5 Bleed: data 22 wiki 37
+    optimizer +5 Strike: 77 wiki 102
+    optimizer +5 Slash: 68 wiki 110
+    optimizer +5 Thrust: 69 wiki 106
+    optimizer +5 Magic: 28 wiki 37
+    optimizer +5 Fire: 23 wiki 36
+    optimizer +5 Lightning: 30 wiki 26
+    optimizer +5 Dark: 26 wiki 40
+    optimizer +5 Poison: 19 wiki 29
+    optimizer +5 Bleed: 22 wiki 37
+    Poise: data 0 wiki 10
+    Weight: data 2 wiki 5.8
+    Scaling: data 0.18 wiki C (26%)
+legs 58 Lion Mage Skirt:
+    +0 Petrify: data 1.3 wiki 13.0
+    +0 Curse: data 2.9 wiki 29.0
+    +10 Petrify: data 26.3 wiki 25
+    +10 Curse: data 59.9 wiki 57
+legs 59 Lion Warrior Skirt:
+    +0 Petrify: data 1.7 wiki 17.0
+    +0 Curse: data 3.2 wiki 32.0
+    +10 Petrify: data 35.7 wiki 34
+    +10 Curse: data 68.2 wiki 65
+legs 60 Llewellyn Shoes:
+    +0 Petrify: data 1 wiki 10.0
+    +0 Curse: data 1 wiki 10.0
+    +5 Petrify: data 8.5 wiki 15
+    +5 Curse: data 8.5 wiki 15
+legs 63 Lucatiel's Trousers:
+    +0 Petrify: data 0.9 wiki 9.0
+    +0 Curse: data 1.8 wiki 18.0
+    +10 Petrify: data 18.9 wiki 18
+    +10 Curse: data 37.8 wiki 36
+legs 64 Mad Warrior Leggings:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 1.9 wiki 19.0
+    +5 Petrify: data 16.4 wiki 29
+    +5 Curse: data 16.4 wiki 29
+legs 65 Manikin Boots:
+    +0 Petrify: data 0.8 wiki 8.0
+    +10 Petrify: data 17.8 wiki 17
+legs 67 Monastery Skirt:
+    +0 Petrify: data 2.9 wiki 29.0
+    +0 Curse: data 3.5 wiki 35.0
+    +5 Petrify: data 24.9 wiki 44
+    +5 Curse: data 30 wiki 53
+legs 68 Moon Butterfly Skirt:
+    +0 Petrify: data 2.2 wiki 22.0
+    +0 Curse: data 2.4 wiki 24.0
+    +5 Petrify: data 18.7 wiki 33
+    +5 Curse: data 20.4 wiki 36
+legs 69 Northwarder Trousers:
+    +0 Curse: data 0.9 wiki 9.0
+    +10 Curse: data 13.9 wiki 13
+legs 74 Penal Skirt:
+    +0 Petrify: data 2.2 wiki 22.0
+    +0 Curse: data 2.9 wiki 29.0
+    +5 Petrify: data 19.2 wiki 34
+    +5 Curse: data 24.9 wiki 44
+legs 75 Priestess Skirt:
+    +0 Petrify: data 1.8 wiki 18.0
+    +0 Curse: data 1.8 wiki 18.0
+    +10 Petrify: data 36.8 wiki 35
+    +10 Curse: data 36.8 wiki 35
+legs 78 Rampart Golem Leggings:
+    +0 Curse: data 2.2 wiki 22.0
+    +5 Curse: data 18.2 wiki 32
+legs 82 Ruin Leggings:
+    +0 Petrify: data 3.4 wiki 34.0
+    +5 Petrify: data 28.9 wiki 51
+legs 84 Saint's Trousers:
+    +0 Petrify: data 4.4 wiki 44.0
+    +0 Curse: data 4.1 wiki 41.0
+    +5 Petrify: data 37.4 wiki 66
+    +5 Curse: data 34.6 wiki 61
+legs 86 Shadow Leggings:
+    +0 Petrify: data 1.5 wiki 15.0
+    +10 Petrify: data 31.5 wiki 30
+legs 87 Smelter Demon Leggings:
+    +0 Petrify: data 1.9 wiki 19.0
+    +0 Curse: data 1.9 wiki 19.0
+    +5 Petrify: data 14.9 wiki 26
+    +5 Curse: data 14.9 wiki 26
+legs 93 Tights of Judgment:
+    +0 Curse: data 3.1 wiki 31.0
+    +5 Curse: data 26.1 wiki 46
+legs 97 Velstadt's Leggings:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 2.1 wiki 21.0
+    +5 Petrify: data 12 wiki 21
+    +5 Curse: data 16.6 wiki 29
+legs 100 White Priest Skirt:
+    +0 Petrify: data 1.5 wiki 15.0
+    +0 Curse: data 1.5 wiki 15.0
+    +10 Petrify: data 32.5 wiki 31
+    +10 Curse: data 32.5 wiki 31

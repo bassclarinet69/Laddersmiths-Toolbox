@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.bassclarinet69.laddersmith",
+  "appName": "Laddersmith",
+  "webDir": "../dist/web",
+  "backgroundColor": "#000000",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover", "style": "DARK" }
+  }
+}

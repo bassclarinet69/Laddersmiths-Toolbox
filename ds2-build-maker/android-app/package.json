@@ -1,0 +1,20 @@
+{
+  "name": "laddersmith-android",
+  "private": true,
+  "description": "Bundled Android APK of the DS2 build maker (Capacitor). The app itself is ../web, built into ../dist/web.",
+  "scripts": {
+    "web": "python3 ../tools/build_web.py",
+    "sync": "npm run web && cap sync android",
+    "icons": "capacitor-assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.1.1"
+  }
+}

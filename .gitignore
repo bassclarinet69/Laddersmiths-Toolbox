@@ -1,0 +1,4 @@
+
+# Android signing keys never go in the repo
+*.jks
+*.keystore

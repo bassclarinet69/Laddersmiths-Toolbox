@@ -1,0 +1,244 @@
+Abyss Seal | data: {'col_33': 1.075, 'col_34': 1.075} | weight 0.2 (wiki 0.2)
+   wiki(Abyss Seal): Boosts the power of offensive Hexes by 7%.<br>Reduces HP by 30 points per cast.
+Agape Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Agape Ring): Absorbs all souls gained including those gained from consumable soul items
+Ancient Dragon Seal | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Ancient Dragon Seal): Drinking Estus restores an additional 50 HP
+Ash Knuckle Ring | data: {'def_petrify': 400} | weight 0.8 (wiki 0.8)
+   wiki(Ash Knuckle Ring): Increases petrification resistance by 400 points
+Baneful Bird Ring | data: {} | weight 2 (wiki 2.0)
+   wiki(Baneful Bird Ring): Increases shield and weapon stability when blocking by about .5%
+Bell Keeper's Seal | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Bell Keeper's Seal): Summons you to the world of a player who has trespassed in the Bell Keeper's domain.
+Bloodbite Ring | data: {'def_bleed': 150} | weight 0.5 (wiki 0.5)
+   wiki(Bloodbite Ring): Increases Bleed resistance by 150 points
+Bloodbite Ring+1 | data: {'def_bleed': 300} | weight 1.5 (wiki 1.5)
+   wiki(Bloodbite Ring): Increases Bleed resistance by 300 points
+Blue Seal | data: {'hp_mult': 1.03} | weight 0.2 (wiki 0.2)
+   wiki(Blue Seal): Increases HP by 3%
+Blue Tearstone Ring | data: {} | weight 1 (wiki 1.0)
+   wiki(Blue Tearstone Ring): This is for 0
+Bracing Knuckle Ring | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Bracing Knuckle Ring): Reduces weapon/armor/ring degradation by 20%/20%/20%
+Bracing Knuckle Ring+1 | data: {} | weight 0.8 (wiki 0.8)
+   wiki(Bracing Knuckle Ring): Reduces weapon/armor/ring degradation by 35%/25%/25%
+Bracing Knuckle Ring+2 | data: {} | weight 1 (wiki 1.0)
+   wiki(Bracing Knuckle Ring): Reduces weapon/armor/ring degradation by 50%/45%/45%
+Chloranthy Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Chloranthy Ring): Increases stamina recovery rate by 15%
+Chloranthy Ring+1 | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Chloranthy Ring): Increases stamina recovery rate by 20%
+Chloranthy Ring+2 | data: {} | weight 0.8 (wiki 0.8)
+   wiki(Chloranthy Ring): Increases stamina recovery rate by 25%
+Clear Bluestone Ring | data: {'cast_speed_mult': 0.8} | weight 0.2 (wiki 0.2)
+   wiki(Clear Bluestone Ring): Increases spell casting speed by 20%
+Clear Bluestone Ring+1 | data: {'cast_speed_mult': 0.65} | weight 0.5 (wiki 0.5)
+   wiki(Clear Bluestone Ring): Increases spell casting speed by 35%
+Clear Bluestone Ring+2 | data: {'cast_speed_mult': 0.6} | weight 0.8 (wiki 0.8)
+   wiki(Clear Bluestone Ring): Increases spell casting speed by 40%
+Covetous Gold Serpent Ring | data: {} | weight 1 (wiki 1.0)
+   wiki(Covetous Gold Serpent Ring): Increases Item Discovery by 50
+Covetous Gold Serpent Ring+1 | data: {} | weight 1.2 (wiki 1.2)
+   wiki(Covetous Gold Serpent Ring): Increases item Discovery by 75
+Covetous Gold Serpent Ring+2 | data: {} | weight 1.5 (wiki 1.5)
+   wiki(Covetous Gold Serpent Ring): Increases item Discovery by 100
+Covetous Silver Serpent Ring | data: {} | weight 1 (wiki 1.0)
+   wiki(Covetous Silver Serpent Ring): Increases souls gained from slain enemies by 10%
+Covetous Silver Serpent Ring+1 | data: {} | weight 1.2 (wiki 1.2)
+   wiki(Covetous Silver Serpent Ring): Increases souls gained from slain enemies by 20%
+Covetous Silver Serpent Ring+2 | data: {} | weight 1.5 (wiki 1.5)
+   wiki(Covetous Silver Serpent Ring): Increases souls gained from slain enemies by 30%
+Crest of Blood | data: {'col_41': 25} | weight 0.2 (wiki 0.2)
+   wiki(Crest of Blood): Increases the Bleed damage of weapons
+Crest of the Rat | data: {'col_40': 25} | weight 0.2 (wiki 0.2)
+   wiki(Crest of the Rat): Increases the Poison damage of weapons
+Cursebite Ring | data: {'def_curse': 400} | weight 0.8 (wiki 0.8)
+   wiki(Cursebite Ring): Increases Curse resistance by 400 points
+Dark Clutch Ring | data: {'def_physical_flat': -80, 'col_18': -80, 'col_19': -80, 'col_39': 30} | weight 2 (wiki 2.0)
+   wiki(Dark Clutch Ring): Increases the Dark AR of Weapons and Spells but decreases Physical Defense by 80 points
+Dark Quartz Ring | data: {'def_dark': 50} | weight 0.2 (wiki 0.2)
+   wiki(Dark Quartz Ring): Increases dark defense by 50
+Dark Quartz Ring+1 | data: {'def_dark': 80} | weight 0.5 (wiki 0.5)
+   wiki(Dark Quartz Ring): Increases dark defense by 75
+Dark Quartz Ring+2 | data: {'def_dark': 100} | weight 0.8 (wiki 0.8)
+   wiki(Dark Quartz Ring): Increases dark defense by 100
+Dark Quartz Ring+3 | data: {'def_dark': 150} | weight 1 (wiki 1.0)
+   wiki(Dark Quartz Ring): Increases dark defense by 150
+Delicate String | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Delicate String): Increases the chance of being invaded
+Dexterity Ring | data: {'bonus_dex': 5} | weight 1.5 (wiki 1.5)
+   wiki(Dexterity Ring): Increases the Dexterity stat by 5 points
+Dispelling Ring | data: {'def_magic': 60, 'def_fire': 60, 'def_lightning': 60, 'def_dark': 60} | weight 1 (wiki 1.0)
+   wiki(Dispelling Ring): Increases Magic, Lightning, Fire & Dark defense by 60 points
+Dispelling Ring+1 | data: {'def_magic': 120, 'def_fire': 120, 'def_lightning': 120, 'def_dark': 120} | weight 4 (wiki 4.0)
+   wiki(Dispelling Ring): Increases Magic, Lightning, Fire & Dark defense by 120 points
+Fire Clutch Ring | data: {'def_physical_flat': -80, 'col_18': -80, 'col_19': -80, 'col_37': 30} | weight 2 (wiki 2.0)
+   wiki(Fire Clutch Ring): Increases the Fire AR of Weapons and Spells but decreases Physical Defense by 80 points
+First Dragon Ring | data: {'hp_mult': 1.03, 'equip_load_mult': 1.05, 'stamina_mult': 1.05} | weight 0.5 (wiki Weight)
+   wiki(First Dragon Ring): Effect
+Flame Quartz Ring | data: {'def_fire': 50} | weight 0.2 (wiki 0.2)
+   wiki(Flame Quartz Ring): Increases Fire defense by 50 points
+Flame Quartz Ring+1 | data: {'def_fire': 80} | weight 0.5 (wiki 0.5)
+   wiki(Flame Quartz Ring): Increases Fire defense by 75 points
+Flame Quartz Ring+2 | data: {'def_fire': 100} | weight 0.8 (wiki 0.8)
+   wiki(Flame Quartz Ring): Increases Fire defense by 100 points
+Flame Quartz Ring+3 | data: {'def_fire': 150} | weight 1 (wiki 1.0)
+   wiki(Flame Quartz Ring): Increases Fire defense by 150 points
+Flynn's Ring | data: {'col_42': 50} | weight 0.2 (wiki 0.2)
+   wiki(Flynn's Ring): Increases Physical AR by a maximum of 50. Damage increases as total equipment load is lower.
+Gower's Ring of Protection | data: {} | weight 10 (wiki 10.0)
+   wiki(Gower's Ring of Protection): Nullifies critical hit damage taken from backstabs & negates some damage to the back.
+Guardian's Seal | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Guardian's Seal): Automatically summons the wearer to a Way of Blue member's world to protect them from invading Black Phantoms
+Hawk Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Hawk Ring): Extends the range of arrows by 7.55%
+Illusory Ring of a Conqueror | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Illusory Ring of a Conqueror): Weapon equipped in the left hand becomes invisible
+Illusory Ring of the Exalted | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Illusory Ring of the Exalted): Weapon equipped in right hand becomes invisible
+Ivory Warrior Ring | data: {} | weight 5 (wiki 5.0)
+   wiki(Ivory Warrior Ring): Attacks reduce significantly more enemy stamina
+King's Ring | data: {'col_37': 6} | weight 0.2 (wiki 0.2)
+   wiki(King's Ring): Opens King's Gates and increases Fire AR by ~5 points
+Life Ring | data: {'hp_mult': 1.05} | weight 0.2 (wiki 0.2)
+   wiki(Life Ring): Increases maximum HP by 5%
+Life Ring+1 | data: {'hp_mult': 1.075} | weight 0.5 (wiki 0.5)
+   wiki(Life Ring): Increases maximum HP by 7.5%
+Life Ring+2 | data: {'hp_mult': 1.125} | weight 0.8 (wiki 0.8)
+   wiki(Life Ring): Increases maximum HP by 12.5%
+Life Ring+3 | data: {'hp_mult': 1.15} | weight 1.2 (wiki 1.2)
+   wiki(Life Ring): Increases maximum HP by 15%
+Lightning Clutch Ring | data: {'def_physical_flat': -80, 'col_18': -80, 'col_19': -80, 'col_38': 30} | weight 2 (wiki 2.0)
+   wiki(Lightning Clutch Ring): Increases the Lightning AR of Weapons and Spells but decreases Physical Defense by 80 points
+Lingering Dragoncrest Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Lingering Dragoncrest Ring): Extends the duration of spells with a lasting effect such as weapon and body buffs by 15%
+Lingering Dragoncrest Ring+1 | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Lingering Dragoncrest Ring): Extends the duration of spells with a lasting effect such as weapon and body buffs by 25%
+Lingering Dragoncrest Ring+2 | data: {} | weight 0.8 (wiki 0.8)
+   wiki(Lingering Dragoncrest Ring): Extends the duration of spells with a lasting effect such as weapon and body buffs by 40%
+Name-Engraved Ring | data: {} | weight 0.2 (wiki None)
+   wiki(None): None
+Northern Ritual Band | data: {'hp_mult': 0.8, 'col_31': 1.1} | weight 0.5 (wiki 0.5)
+   wiki(Northern Ritual Band): Increases spell uses by 10% while decreasing HP by 20%
+Northern Ritual Band+1 | data: {'hp_mult': 0.75, 'col_31': 1.2} | weight 0.8 (wiki 0.8)
+   wiki(Northern Ritual Band): Increases spell uses by 20% while decreasing HP by 35%
+Northern Ritual Band+2 | data: {'hp_mult': 0.5, 'col_31': 1.3} | weight 1 (wiki 1.0)
+   wiki(Northern Ritual Band): Increases spell uses by 30% while decreasing HP by 50%
+Old Leo Ring | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Old Leo Ring): Increases the counter damage done with Thrust type attacks by 12.5%
+Old Sun Ring | data: {} | weight 3 (wiki 3.0)
+   wiki(Old Sun Ring): 10-30% chance of causing an AOE explosion upon reaching an incoming damage threshold
+Poisonbite Ring | data: {'def_poison': 150} | weight 0.5 (wiki 0.5)
+   wiki(Poisonbite Ring): Increases poison resistance by 150 points
+Poisonbite Ring+1 | data: {'def_poison': 300} | weight 1.5 (wiki 1.5)
+   wiki(Poisonbite Ring): Increases poison resistance by 300 points
+Red Tearstone Ring | data: {} | weight 1.5 (wiki 1.5)
+   wiki(Red Tearstone Ring): Boosts physical damage by 20% when HP is below 30%
+Redeye Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Redeye Ring): Makes it easier to become detected by enemies
+Ring of Binding | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Ring of Binding): Reduce maximum HP pentalty by 2.5% instead of 5% limiting HP reduction to 75% instead of 50%.
+Ring of Blades | data: {} | weight 1 (wiki 1.0)
+   wiki(Ring of Blades): Increases the physical AR of weapons by 10-12 points, provides less physical AR to infused weapons
+Ring of Blades+1 | data: {} | weight 1.5 (wiki 1.5)
+   wiki(Ring of Blades): Increases the physical AR of weapons by 18-35 points, provides less physical AR to infused weapons
+Ring of Blades+2 | data: {} | weight 2 (wiki 2.0)
+   wiki(Ring of Blades): Increases the physical AR of weapons by 25-50 points, provides less physical AR to infused weapons
+Ring of Giants | data: {'poise': 10} | weight 2 (wiki 2.0)
+   wiki(Ring of Giants): Increases Poise by 10
+Ring of Giants+1 | data: {'poise': 20} | weight 3 (wiki 3.0)
+   wiki(Ring of Giants): Increases Poise by 20
+Ring of Giants+2 | data: {'poise': 30} | weight 5 (wiki 5.0)
+   wiki(Ring of Giants): Increases Poise by 30
+Ring of Knowledge | data: {'bonus_int': 5} | weight 0.5 (wiki 0.5)
+   wiki(Ring of Knowledge): Increases the Intelligence stat by 5 points
+Ring of Life Protection | data: {} | weight 1 (wiki 1.0)
+   wiki(Ring of Life Protection): Nullifies death, player retains souls and human status. Ring breaks after use but can be repaired.
+Ring of Prayer | data: {'bonus_fth': 5} | weight 0.5 (wiki 0.5)
+   wiki(Ring of Prayer): Increases the Faith stat by 5 points
+Ring of Resistance | data: {'def_poison': 120, 'def_bleed': 120, 'def_petrify': 120, 'def_curse': 120} | weight 0.8 (wiki 0.8)
+   wiki(Ring of Resistance): Increases Poison, Bleed, Curse and Petrification resist by 120 points
+Ring of Resistance+1 | data: {'def_poison': 200, 'def_bleed': 200, 'def_petrify': 200, 'def_curse': 200} | weight 1.5 (wiki 1.5)
+   wiki(Ring of Resistance): Increases Poison, Bleed, Curse and Petrification resist by 200 points
+Ring of Restoration | data: {} | weight 1 (wiki 1.0)
+   wiki(Ring of Restoration): Slowly regenerates HP at a rate of 2 points per second
+Ring of Soul Protection | data: {} | weight 1 (wiki 1.0)
+   wiki(Ring of Soul Protection): Nullifies death and Petrification, player retains souls and human status.
+Ring of Steel Protection | data: {'def_physical_flat': 50, 'col_18': 50, 'col_19': 50} | weight 1 (wiki 1.0)
+   wiki(Ring of Steel Protection): Increases Physical Defense by 50 points. Provides an additional percentage based damage negation of 10% for PvE.
+Ring of Steel Protection+1 | data: {'def_physical_flat': 75, 'col_18': 75, 'col_19': 75} | weight 1.5 (wiki 1.5)
+   wiki(Ring of Steel Protection): Increases Physical Defense by 75 points. Provides an additional percentage based damage negation of 10% for PvE.
+Ring of Steel Protection+2 | data: {'def_physical_flat': 100, 'col_18': 100, 'col_19': 100} | weight 2 (wiki 2.0)
+   wiki(Ring of Steel Protection): Increases Physical Defense by 100 points. Provides an additional percentage based damage negation of 12.5% for PvE.
+Ring of the Dead | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Ring of the Dead): Take on the appearance of a human even when in hollow form
+Ring of the Embedded | data: {'bonus_vgr': 7, 'bonus_end': 7, 'bonus_vit': 7} | weight 2 (wiki 2.0)
+   wiki(Ring of the Embedded): Increases Vigor, Endurance and Vitality by an amount that is inversely proportional to how high each stat is. Increases damage taken by 8.5%.
+Ring of the Evil Eye | data: {} | weight 1 (wiki 1.0)
+   wiki(Ring of the Evil Eye): Absorbs 30 HP from each slain enemy
+Ring of the Evil Eye+1 | data: {} | weight 1.2 (wiki 1.2)
+   wiki(Ring of the Evil Eye): Absorbs 50 HP from each slain enemy
+Ring of the Evil Eye+2 | data: {} | weight 1.5 (wiki 1.5)
+   wiki(Ring of the Evil Eye): Absorbs 80 HP from each slain enemy
+Ring of the Living | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Ring of the Living): Causes the wearer to look like a host while in another player's world
+Ring of Thorns | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Ring of Thorns): Has a 30% chance of counter-attacking when damage is taken
+Ring of Thorns+1 | data: {} | weight 0.8 (wiki 0.8)
+   wiki(Ring of Thorns): Has a 50% chance of counter-attacking when damage is taken
+Ring of Thorns+2 | data: {} | weight 1 (wiki 1.0)
+   wiki(Ring of Thorns): Has a 70% chance of counter-attacking when damage is taken
+Ring of Whispers | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Ring of Whispers): Allows the wearer to hear nearby enemies and communicate with certain NPCs
+Royal Soldier's Ring | data: {'equip_load_mult': 1.1} | weight 0.2 (wiki 0.2)
+   wiki(Royal Soldier's Ring): Increases maximum equipment load by 10%
+Royal Soldier's Ring+1 | data: {'equip_load_mult': 1.15} | weight 0.5 (wiki 0.5)
+   wiki(Royal Soldier's Ring): Increases maximum equipment load by 15%
+Royal Soldier's Ring+2 | data: {'equip_load_mult': 1.2} | weight 0.8 (wiki 0.8)
+   wiki(Royal Soldier's Ring): Increases maximum equipment load by 20%
+Second Dragon Ring | data: {'hp_mult': 1.05, 'equip_load_mult': 1.1, 'stamina_mult': 1.1} | weight 0.8 (wiki Weight)
+   wiki(Second Dragon Ring): Effect
+Silvercat Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Silvercat Ring): Reduces fall damage
+Simpleton's Ring | data: {'bonus_adp': 5} | weight 1.5 (wiki 1.5)
+   wiki(Simpleton's Ring): Renders the wearer invisible while rolling, adds 5 points to the Adaptability stat
+Sorcery Clutch Ring | data: {'def_physical_flat': -80, 'col_18': -80, 'col_19': -80, 'col_36': 30} | weight 2 (wiki 2.0)
+   wiki(Sorcery Clutch Ring): Increases the Magic AR of Weapons and Spells but decreases Physical Defense by 80 points
+Southern Ritual Band | data: {} | weight 1 (wiki 1.0)
+   wiki(Southern Ritual Band): Increases attunement slots by 1
+Southern Ritual Band+1 | data: {'spell_slots': 2} | weight 1.2 (wiki 1.2)
+   wiki(Southern Ritual Band): Increases attunement slots by 2
+Southern Ritual Band+2 | data: {'spell_slots': 3} | weight 1.5 (wiki 1.5)
+   wiki(Southern Ritual Band): Increases attunement slots by 3
+Spell Quartz Ring | data: {'def_magic': 50} | weight 0.2 (wiki 0.2)
+   wiki(Spell Quartz Ring): Increases Magic defense by 50 points
+Spell Quartz Ring+1 | data: {'def_magic': 80} | weight 0.5 (wiki 0.5)
+   wiki(Spell Quartz Ring): Increases Magic defense by 75 points
+Spell Quartz Ring+2 | data: {'def_magic': 100} | weight 0.8 (wiki 0.8)
+   wiki(Spell Quartz Ring): Increases Magic defense by 100 points
+Spell Quartz Ring+3 | data: {'def_magic': 150} | weight 1 (wiki 1.0)
+   wiki(Spell Quartz Ring): Increases Magic defense by 150 points
+Stone Ring | data: {} | weight 1.5 (wiki 1.5)
+   wiki(Stone Ring): Increases the Poise damage the player deals to enemies by 30
+Strength Ring | data: {'bonus_str': 5} | weight 1.5 (wiki 1.5)
+   wiki(Strength Ring): Increases Strength by 5 points
+Slumbering Dragoncrest Ring | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Slumbering Dragoncrest Ring): Silences sounds made by the wearer
+Sun Seal | data: {'col_32': 1.05} | weight 0.2 (wiki 0.2)
+   wiki(Sun Seal): Boosts the power of offensive Miracles by 5%
+Third Dragon Ring | data: {'hp_mult': 1.075, 'equip_load_mult': 1.125, 'stamina_mult': 1.125} | weight 1 (wiki Weight)
+   wiki(Third Dragon Ring): Effect
+Thunder Quartz Ring | data: {'def_lightning': 50} | weight 0.2 (wiki 0.2)
+   wiki(Thunder Quartz Ring): Increases Lightning defense by 50 points
+Thunder Quartz Ring+1 | data: {'def_lightning': 80} | weight 0.5 (wiki 0.5)
+   wiki(Thunder Quartz Ring): Increases Lightning defense by 75 points
+Thunder Quartz Ring+2 | data: {'def_lightning': 100} | weight 0.8 (wiki 0.8)
+   wiki(Thunder Quartz Ring): Increases Lightning defense by 100 points
+Thunder Quartz Ring+3 | data: {'def_lightning': 150} | weight 1 (wiki 1.0)
+   wiki(Thunder Quartz Ring): Increases Lightning defense by 150 points
+Vanquisher's Seal | data: {} | weight 0.2 (wiki 0.2)
+   wiki(Vanquisher's Seal): None
+White Ring | data: {} | weight 1 (wiki 1.0)
+   wiki(White Ring): Changes the player character's appearance to that of a White Phantom
+Yorgh's Ring | data: {} | weight 0.5 (wiki 0.5)
+   wiki(Yorgh's Ring): 50% chance to deflect incoming spells
