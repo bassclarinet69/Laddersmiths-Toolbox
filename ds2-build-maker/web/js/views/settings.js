@@ -55,7 +55,7 @@ function about() {
     credit('smujay', 'Her extensive Dark Souls II frame data sheet (Framedata v2.0) is the source of every frame data value in this app.', ['Open the frame data sheet', 'https://docs.google.com/spreadsheets/d/1nuGx42C_Jj23nevhXE9S2Ntvr7-KNoBDTpaWgbnnarA/edit?usp=sharing']),
     credit('qui', 'The original DS2 Build Maker and its armor optimizer, and the damage calculator sheet. The build logic (stats, equip load, poise, defenses and derived stats), the optimizer and every attack rating, buff and spell attack number in this app are ported from them.', ['Open the damage calculator sheet', 'https://docs.google.com/spreadsheets/d/1IJ4O2hjBA_yQyNcbqnVRXVfCnBV7Ymwpa70kGq-T6wA']),
     credit('Data', `Item data is the DS2 Build Maker\u2019s, checked against darksouls2.wiki.gg, with ${FIXES_ALL.size} corrections applied. Optimizer values are at max upgrade.`),
-    credit('Privacy', 'Builds, notes and settings stay on this device. The app sends nothing anywhere and has no tracking.'),
+    credit('Privacy', 'Builds, notes and settings stay on this device and are never sent anywhere. There is no tracking. The web app only checks for a newer version of itself.'),
     credit('Source code', 'The app\u2019s code, its data and how the data was checked are all public. The code is under the 0BSD license: free to use for anything.', ['View on GitHub', 'https://github.com/bassclarinet69/Laddersmiths-Toolbox']),
     credit('Unofficial', 'A free fan-made tool, not affiliated with or endorsed by FromSoftware or Bandai Namco. Dark Souls II and its item icons belong to their owners.'));
 }

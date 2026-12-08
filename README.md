@@ -102,8 +102,9 @@ python3 tools/build_web.py                            # the self-contained bundl
 
 ## Privacy
 
-Builds, notes and settings stay on your device. The app sends nothing anywhere and has no analytics.
-The Android app asks for no permissions, not even internet access. Imported build files are treated as
+Builds, notes and settings stay on your device and are never sent anywhere. There are no analytics.
+The web app checks its own site for a newer version when it opens; the Android app asks for no
+permissions, not even internet access. Imported build files are treated as
 data only: every value is checked against the game data and every name and note is shown as plain text.
 
 ## License
