@@ -6,8 +6,49 @@ import { FIXES_ALL } from '../../../port/core/data.js';
 let installPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
 
+let taps = 0;
+function tapTitle() {
+  if (++taps < 5) return;
+  taps = 0;
+  // Stays open until the confetti has finished (3 s), then a tap closes it.
+  const opened = Date.now();
+  const pop = h('div.about-pop', { onclick: () => {
+    if (Date.now() - opened < 3000) return;
+    pop.classList.remove('in'); setTimeout(() => pop.remove(), 200);
+  } },
+    h('div.card.about-card', h('div.about-art', { role: 'img' })));
+  document.body.append(pop);
+  requestAnimationFrame(() => pop.classList.add('in'));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) confetti(pop);
+}
+
+// A short burst of paper in blue, pink and white.
+function confetti(host) {
+  const c = h('canvas.about-confetti'), g = c.getContext('2d'), dpr = devicePixelRatio || 1;
+  const W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; g.scale(dpr, dpr); host.append(c);
+  const cols = ['#5bcefa', '#f5a9b8', '#ffffff', '#f5a9b8', '#5bcefa'];
+  const bits = Array.from({ length: 160 }, (_, i) => {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 7 + Math.random() * 9;
+    return { x: W / 2, y: H / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4,
+      w: 6 + Math.random() * 5, hh: 3 + Math.random() * 4, col: cols[i % cols.length] };
+  });
+  const t0 = performance.now();
+  (function frame(t) {
+    if (!c.isConnected) return;
+    const life = (t - t0) / 3000;
+    g.clearRect(0, 0, W, H); g.globalAlpha = Math.max(0, Math.min(1, (1 - life) * 3));
+    for (const b of bits) {
+      b.vy += 0.25; b.vx *= 0.985; b.vy *= 0.985; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+      g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(1, Math.cos(b.r * 2)); g.fillStyle = b.col;
+      g.fillRect(-b.w / 2, -b.hh / 2, b.w, b.hh); g.restore();
+    }
+    if (life < 1) requestAnimationFrame(frame); else c.remove();
+  })(t0);
+}
+
 function about() {
-  const credit = (who, what, link) => h('div.slot', { style: { cursor: 'default', alignItems: 'flex-start' } },
+  const credit = (who, what, link) => h('div.slot' + (who === 'Data' ? '.about-tap' : ''), { style: { cursor: 'default', alignItems: 'flex-start' }, onclick: who === 'Data' ? tapTitle : null },
     h('div.grow', h('div', who), h('div.slot-meta', what),
       link ? h('a.about-link', { href: link[1], target: '_blank', rel: 'noopener noreferrer' }, link[0]) : null));
   return h('div.card.list.about',

@@ -104,7 +104,7 @@ function moveRow(m, meta, moveNotes) {
     row.setAttribute('aria-expanded', String(open));
     if (!open) { more.remove(); more = null; return; }
     more = h('div.fd-more',
-      h('dl.fd-all', Object.keys(m.f).flatMap((k) => [h('dt', label(m, k)), h('dd', val(m, k))])),
+      h('dl.fd-all', Object.keys(m.f).map((k) => h('div.fd-kv', h('dt', label(m, k)), h('dd', val(m, k))))),
       m.notes ? m.notes.split('\n').map((n) => h('p.fd-note', n)) : null,
       moveNotes.map((n) => h('p.fd-note.fd-gnote', n)));
     row.after(more);
@@ -113,6 +113,8 @@ function moveRow(m, meta, moveNotes) {
   row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   return row;
 }
+
+const stripe = (rows) => rows.map((r, i) => (i % 2 && r.classList.add('fd-alt'), r));
 
 export function frameTable(name) {
   const box = h('div.fd');
@@ -139,9 +141,9 @@ export function frameTable(name) {
         .sort((a, b) => rank(a) - rank(b));
       list.replaceChildren(
         h('div.fd-move.fd-head', h('div.fd-name', 'Move'), h('div.fd-c', 'Startup'), h('div.fd-c', 'Active'), h('div.fd-c', 'Recovery'), h('div')),
-        ...moves.filter((m) => !meta[m.move].left).map((m) => moveRow(m, meta[m.move], meta[m.move].notes || [])),
+        ...stripe(moves.filter((m) => !meta[m.move].left).map((m) => moveRow(m, meta[m.move], meta[m.move].notes || []))),
         ...(group === '1H' && left.moves.length ? [h('div.fd-sub', 'Left hand, not powerstanced'),
-          ...left.moves.map((m) => moveRow(m, meta[m.move], [])), h('p.fd-note.fd-gnote.fd-left', left.note)] : []));
+          ...stripe(left.moves.map((m) => moveRow(m, meta[m.move], []))), h('p.fd-note.fd-gnote.fd-left', left.note)] : []));
     };
     box.replaceChildren(...[      // replaceChildren would print a null as text
       have.length > 1 ? bar : null,

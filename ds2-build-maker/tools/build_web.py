@@ -91,6 +91,7 @@ def main():
         if f.endswith('.png'): shutil.copy2(os.path.join(WEB, 'Assets', 'Icons', 'Stats', f), stats_out)
     # the bottom-bar game icons (a tab's art)
     shutil.copytree(os.path.join(WEB, 'Assets', 'Icons', 'Nav'), os.path.join(OUT, 'Assets', 'Icons', 'Nav'))
+    shutil.copy2(os.path.join(WEB, 'Assets', 'about.svg'), os.path.join(OUT, 'Assets'))
     # sw.js precaches the stat icons sicons.js uses: the two lists must agree
     with open(os.path.join(WEB, 'js', 'sicons.js'), encoding='utf-8') as fh: sj = fh.read()
     files = re.findall(r":\s*'([A-Z][A-Za-z_]+)'", sj)

@@ -72,9 +72,9 @@ export default {
       const t = (i) => tile('weapons', b.weapons[i], WEAPON_SLOTS[i],
         (n) => ctx.change(`${WEAPON_SLOTS[i]}: ${isNone(n) ? 'removed' : n}`, (s) => { s.build.weapons[i] = n; }, 'redraw'),
         null, reqBadge(ch.reqs[`weapon${i + 1}`]));
-      // rows pair right k with left k; the right hand comes first
-      weaponsBox.replaceChildren(h('div.hand-label', 'Right hand'), h('div.hand-label', 'Left hand'),
-        ...[0, 1, 2].flatMap((k) => [t(k), t(k + 3)]));
+      // rows pair left k with right k; left hand on the left, as in the game's equipment screen
+      weaponsBox.replaceChildren(h('div.hand-label', 'Left hand'), h('div.hand-label', 'Right hand'),
+        ...[0, 1, 2].flatMap((k) => [t(k + 3), t(k)]));
     }
 
     // ---- defenses & weight ----
