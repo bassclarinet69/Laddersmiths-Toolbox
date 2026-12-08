@@ -1,6 +1,6 @@
 {
   "name": "Laddersmith's Toolbox — DS2 Build Maker",
-  "short_name": "Laddersmith",
+  "short_name": "Laddersmith's Toolbox",
   "description": "Dark Souls II build planner and armor optimizer. Works offline.",
   "start_url": "./",
   "scope": "./",

@@ -1,6 +1,6 @@
 {
   "appId": "io.github.bassclarinet69.laddersmith",
-  "appName": "Laddersmith",
+  "appName": "Laddersmith's Toolbox",
   "webDir": "../dist/web",
   "backgroundColor": "#000000",
   "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },

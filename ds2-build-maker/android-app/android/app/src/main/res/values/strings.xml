@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Laddersmith</string>
-    <string name="title_activity_main">Laddersmith</string>
+    <string name="app_name">Laddersmith\'s Toolbox</string>
+    <string name="title_activity_main">Laddersmith\'s Toolbox</string>
     <string name="package_name">io.github.bassclarinet69.laddersmith</string>
     <string name="custom_url_scheme">io.github.bassclarinet69.laddersmith</string>
 </resources>
