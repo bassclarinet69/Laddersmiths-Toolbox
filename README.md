@@ -1,6 +1,6 @@
 # Laddersmith's Toolbox
 
-Dark Souls II tools for phones: a port of qui's build maker, armor optimizer and damage calculator,
+Dark Souls II tools for Android/web view: a port of qui's build maker, armor optimizer and damage calculator,
 and smujay's frame data, into a fast, offline Android app with a dark/OLED interface.
 
 just a disclaimer: pretty much fully vibe coded with an extra layer of human verification on the accuracy of this apps calcs to the original sheets. u can spit on me if you want I'm sorry. I've locked Claude alone in a dark room and made it run 10s of thousands of checks against the original sheets this project pulls from.
