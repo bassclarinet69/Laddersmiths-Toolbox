@@ -51,7 +51,7 @@ just a disclaimer: pretty much fully vibe coded with an extra layer of human ver
   value in the app. [Dark Souls 2 Framedata v2.0 sheet](https://docs.google.com/spreadsheets/d/1nuGx42C_Jj23nevhXE9S2Ntvr7-KNoBDTpaWgbnnarA/edit?usp=sharing)
 - Item values were checked against [darksouls2.wiki.gg](https://darksouls2.wiki.gg); consumable and cut content stat icons were ripped from it.
 
-Both qui and smujay have since fucked off from the Dark Souls II community. This project exists to both keep their work accessible for the community and improve convenience for players. Qui deleted her published work when she left: the build
+Both qui and smujay have since left the Dark Souls II community entirely and almost definitely will never come back. This project exists to both keep their work accessible for the community and improve convenience for players. Qui deleted her published work when she left: the build
 maker this port is based on was recovered from a copy shared on Discord, and may be an older version
 than her last release. Her other works were all preserved I believe. Some of the problems listed in `ds2-build-maker/CORRECTIONS.md` may already
 have been fixed in a later version that is no longer available. The original program is not included here.
