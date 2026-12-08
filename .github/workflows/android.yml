@@ -38,7 +38,11 @@ jobs:
           python3 ../tools/build_web.py
           npx cap sync android
       - name: Android SDK platform
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null
+        # The Android Gradle plugin installs the compile SDK it needs by itself; this only accepts the
+        # licences and logs which platforms the SDK offers, in case the build can't find one.
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -E "^ *platforms;android-3[4-9]" | sort -u || true
       - name: Version
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"; else echo "VERSION_NAME=0.0.$GITHUB_RUN_NUMBER-dev" >> "$GITHUB_ENV"; fi
