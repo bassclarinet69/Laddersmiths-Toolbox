@@ -11,9 +11,9 @@ and smujay's frame data, into a fast, offline Android app with a dark/OLED inter
 - **qui**: the original DS2 Build Maker and its armor optimizer, and the Dark Souls 2 Damage
   Calculator sheet. The build logic, the optimizer, the item data and every attack rating, buff and
   spell attack number in the app are ported from them.
-  Damage calculator sheet: *(link to come)*
+  [Dark Souls 2 Damage Calculator sheet](https://docs.google.com/spreadsheets/d/1IJ4O2hjBA_yQyNcbqnVRXVfCnBV7Ymwpa70kGq-T6wA)
 - **smujay**: the Dark Souls II frame data sheet (Framedata v2.0), the source of every frame data
-  value in the app. Frame data sheet: *(link to come)*
+  value in the app. [Dark Souls 2 Framedata v2.0 sheet](https://docs.google.com/spreadsheets/d/1nuGx42C_Jj23nevhXE9S2Ntvr7-KNoBDTpaWgbnnarA/edit?usp=sharing)
 - Item values were checked against [darksouls2.wiki.gg](https://darksouls2.wiki.gg); consumables come from it.
 
 Both qui and smujay have since left the Dark Souls II community. This project exists to keep their
@@ -47,7 +47,7 @@ generated out of sight: the site and the APK are built from this repo by the wor
 
 ### Check it yourself
 
-You need Node.js and Python 3. The sheet checks need your own copy of each sheet (links above) and `pip install openpyxl`.
+You need Node.js and Python 3. The sheet checks need each sheet downloaded as .xlsx (File → Download → Microsoft Excel from the links above) and `pip install openpyxl`.
 
 ```sh
 cd ds2-build-maker
@@ -71,3 +71,9 @@ python3 tools/build_web.py                            # the self-contained bundl
 Builds, notes and settings stay on your device. The app sends nothing anywhere and has no analytics.
 The Android app asks for no permissions, not even internet access. Imported build files are treated as
 data only: every value is checked against the game data and every name and note is shown as plain text.
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). The data comes from qui's and smujay's
+sheets (linked above) and darksouls2.wiki.gg, and stays credited to them. Dark Souls II, its names and its
+item icons belong to FromSoftware and Bandai Namco.
