@@ -3,7 +3,7 @@
 Dark Souls II tools for phones: a port of qui's build maker, armor optimizer and damage calculator,
 and smujay's frame data, into a fast, offline Android app with a dark/OLED interface.
 
-just a disclaimer: pretty much fully vibe coded with an extra layer of human verification on accuracy of the accuracy of this apps to the original sheets. u can spit on me if you want.
+just a disclaimer: pretty much fully vibe coded with an extra layer of human verification on the accuracy of this apps calcs to the original sheets. u can spit on me if you want I'm sorry.
 
 - **Web app:** https://bassclarinet69.github.io/Laddersmiths-Toolbox/ds2/ (in Chrome on Android, use *Install app*)
 - **Android APK:** [latest release](https://github.com/bassclarinet69/Laddersmiths-Toolbox/releases/latest). [Obtainium](https://github.com/ImranR98/Obtainium) can install it and keep it updated from this repo.
