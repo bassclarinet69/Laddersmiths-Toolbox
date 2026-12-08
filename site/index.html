@@ -7,37 +7,69 @@
 <meta name="description" content="Laddersmith's Toolbox: Dark Souls II tools for phones. A build planner, armor optimizer, damage calculator and frame data, offline.">
 <title>Laddersmith's Toolbox</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="manifesto.webp" as="image">
 <style>
-  :root { color-scheme: dark; --acc: #ff7a1a; --line: #26262b; --mut: #9a9aa3; }
+  :root { color-scheme: dark; --acc: #ff7a1a; --line: rgba(255,255,255,.12); --mut: #a9a9b2; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: #000; color: #ececef; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom)); }
-  main { max-width: 560px; margin: 0 auto; }
-  h1 { font-size: 26px; margin: 8px 0 4px; display: flex; gap: 12px; align-items: center; }
-  h1 img { width: 40px; height: 40px; }
-  p { color: var(--mut); margin: 0 0 16px; }
-  .card { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 20px 0 12px; background: #0b0b0c; color: inherit; text-decoration: none; }
-  .card b { font-size: 18px; display: block; }
-  .card span { color: var(--mut); font-size: 14px; }
-  .btn { display: inline-block; border-radius: 10px; padding: 10px 14px; margin: 6px 8px 0 0; font-weight: 600; text-decoration: none; }
+  html, body { margin: 0; background: #000; }
+  body { color: #ececef; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  /* The Manifesto behind everything: a blurred, darkened copy fills the screen; the sharp cover sits on
+     top, fading into black where the card begins. */
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .bg::before { content: ""; position: absolute; inset: -40px; background: url(manifesto.webp) center / cover;
+    filter: blur(28px) brightness(.28) saturate(1.2); }
+  .bg img { position: absolute; left: 50%; top: 0; height: min(100%, 1000px); max-width: 100%; transform: translateX(-50%);
+    object-fit: cover; object-position: top; opacity: .9;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent 92%); mask-image: linear-gradient(#000 40%, transparent 92%); }
+  @media (max-aspect-ratio: 3/5) { .bg img { width: min(100%, 460px); height: auto; max-width: none; } }
+  /* wide screens: the cover beside the card */
+  @media (min-width: 880px) and (min-aspect-ratio: 1/1) {
+    .bg img { left: max(24px, calc(50% - 470px)); top: 50%; transform: translateY(-50%); height: min(88vh, 860px);
+      -webkit-mask-image: none; mask-image: none; opacity: 1; border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+  }
+
+  main { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; max-width: 560px; margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: max(24px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+  /* the credits scroll in below the first screen on phones */
+  main > footer { position: absolute; top: 100%; left: 16px; right: 16px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  @media (min-width: 880px) and (min-aspect-ratio: 1/1) { main > footer { position: static; } }
+  @media (max-height: 700px) { .hint { display: none; } .what { margin-bottom: 12px; } }
+  .panel { background: rgba(8, 8, 10, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  h1 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; display: flex; gap: 12px; align-items: center; }
+  h1 img { width: 34px; height: 52px; object-fit: contain; }
+  .tag { color: var(--mut); margin: 0 0 14px; }
+  .what { color: var(--mut); font-size: 14px; margin: 0 0 16px; }
+  .choose { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    border-radius: 12px; padding: 12px 10px; font-weight: 700; text-decoration: none; line-height: 1.25; }
+  .btn small { font-weight: 500; font-size: 12px; margin-top: 2px; opacity: .8; }
   .primary { background: var(--acc); color: #000; }
-  .ghost { border: 1px solid var(--line); color: #ececef; }
-  small a { color: var(--mut); }
-  small { color: var(--mut); display: block; margin-top: 24px; font-size: 13px; }
+  .ghost { border: 1px solid rgba(255,255,255,.22); color: #ececef; background: rgba(255,255,255,.04); }
+  .btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .hint { color: var(--mut); font-size: 13px; margin: 12px 0 0; }
+  footer { color: #8a8a93; font-size: 12px; margin: 14px 4px 0; }
+  footer a { color: #a9a9b2; }
+  @media (min-width: 880px) and (min-aspect-ratio: 1/1) {
+    main { max-width: 440px; margin: 0 auto 0 calc(max(24px, 50% - 470px) + min(88vh, 860px) * .604 + 48px); justify-content: center; }
+  }
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><img src="manifesto.webp" alt=""></div>
 <main>
-  <h1><img src="icon.svg" alt="">Laddersmith's Toolbox</h1>
-  <p>Dark Souls II tools for phones.</p>
-  <div class="card">
-    <b>DS2 Build Maker</b>
-    <span>Plan a build, optimize armor under your load, calculate weapon damage with buffs and infusions, and look up frame data. Works offline once opened.</span><br>
-    <a class="btn primary" href="ds2/">Open the app</a>
-    <a class="btn ghost" href="https://github.com/bassclarinet69/Laddersmiths-Toolbox/releases/latest">Android APK</a>
+  <div class="panel">
+    <h1><img src="ladder.webp" alt="">Laddersmith's Toolbox</h1>
+    <p class="what">Dark Souls II tools for phones: plan a build, optimize armor under your load, calculate weapon damage with buffs and infusions, and look up frame data. Works offline.</p>
+    <div class="choose">
+      <a class="btn primary" href="ds2/">Open in browser<small>Nothing to install</small></a>
+      <a class="btn ghost" href="https://github.com/bassclarinet69/Laddersmiths-Toolbox/releases/latest">Android APK<small>Download the app</small></a>
+    </div>
+    <p class="hint">In Chrome on Android you can also open it in the browser and choose <i>Install app</i> from the menu.</p>
   </div>
-  <p>To install the web version on Android, open it in Chrome and choose <i>Install app</i> from the menu.</p>
-  <small>Frame data from smujay's <a href="https://docs.google.com/spreadsheets/d/1nuGx42C_Jj23nevhXE9S2Ntvr7-KNoBDTpaWgbnnarA/edit?usp=sharing">Framedata v2.0 sheet</a>. Build logic, the armor optimizer and the damage calculator from qui's original DS2 Build Maker and <a href="https://docs.google.com/spreadsheets/d/1IJ4O2hjBA_yQyNcbqnVRXVfCnBV7Ymwpa70kGq-T6wA">damage calculator sheet</a>. Source: <a href="https://github.com/bassclarinet69/Laddersmiths-Toolbox">GitHub</a>. A free fan-made tool, not affiliated with FromSoftware or Bandai Namco.</small>
+  <footer>Frame data from smujay's <a href="https://docs.google.com/spreadsheets/d/1nuGx42C_Jj23nevhXE9S2Ntvr7-KNoBDTpaWgbnnarA/edit?usp=sharing">Framedata v2.0 sheet</a>. Build logic, the armor optimizer and the damage calculator from qui's original DS2 Build Maker and <a href="https://docs.google.com/spreadsheets/d/1IJ4O2hjBA_yQyNcbqnVRXVfCnBV7Ymwpa70kGq-T6wA">damage calculator sheet</a>. <a href="https://github.com/bassclarinet69/Laddersmiths-Toolbox">Source on GitHub</a>. A free fan-made tool, not affiliated with FromSoftware or Bandai Namco.</footer>
 </main>
 </body>
 </html>
