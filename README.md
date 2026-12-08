@@ -75,6 +75,4 @@ data only: every value is checked against the game data and every name and note 
 
 ## License
 
-The code in this repository is under the [BSD Zero Clause License (0BSD)](LICENSE): use it for anything, no conditions. The data comes from qui's and smujay's
-sheets (linked above) and darksouls2.wiki.gg, and stays credited to them. Dark Souls II, its names and its
-item icons belong to FromSoftware and Bandai Namco.
+idc bro but you should credit the people who actually worked hard to scrape this info originally.
