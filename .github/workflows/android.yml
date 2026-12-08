@@ -28,6 +28,10 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install pillow
       - run: npm ci
       - name: Bundle the web app into the Android project
         run: |
