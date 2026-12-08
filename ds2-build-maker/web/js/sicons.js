@@ -21,10 +21,11 @@ const FILES = {
   // attributes
   vgr: 'Vigor', end: 'Endurance', vit: 'Vitality', att: 'Attunement', str: 'Strength', dex: 'Dexterity', adp: 'Adaptability',
   int: 'Intelligence', fth: 'Faith',
-  // character and item values (Item_Discovery is Dark Souls III's Luck icon: DS2 has none)
+  // character and item values (Item_Discovery is Dark Souls III's Luck icon: DS2 has none;
+  // Rubbish, the item, marks the lowest stat, which Mundane scales with)
   level: 'Soul_Level', soulMemory: 'Soul_Memory', hp: 'HP', stamina: 'Stamina', equipLoad: 'Equipment_Load', weight: 'Weight',
   poiseTotal: 'Poise_Total', agility: 'Agility', castSpeed: 'Spellcasting_Speed', slots: 'Spell_Attunement_Slots',
-  durability: 'Durability', itemDiscovery: 'Item_Discovery', counter: 'Counter_Strength', poiseDamage: 'Poise_Damage', stability: 'Stability',
+  durability: 'Durability', itemDiscovery: 'Item_Discovery', lowest: 'Rubbish', emptyWeapon: 'Weapon_Empty', emptyRing: 'Ring_Empty', gender: 'Gender', counter: 'Counter_Strength', poiseDamage: 'Poise_Damage', stability: 'Stability',
 };
 const ARMOR = new Set(['strike', 'slash', 'thrust', 'phys', 'magic', 'fire', 'lightning', 'dark', 'poison', 'bleed', 'petrify', 'curse', 'poise']);
 

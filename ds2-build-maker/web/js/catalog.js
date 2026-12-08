@@ -1,7 +1,7 @@
 // Item catalog shared by every tab: icons, one-line summaries, search, sorting, and the
 // item detail sheet. Other modules (damage calculator, frame data) add tabs to the detail
 // sheet with registerDetailTab() instead of building their own item views.
-import { sico } from './sicons.js';
+import { sico, SICON_DIR } from './sicons.js';
 import { h, icon, sheet } from './dom.js';
 
 export const KINDS = {
@@ -28,7 +28,12 @@ export const isNone = (name) => !name || name === 'None';
 const failed = new Set();
 export function itemIcon(kind, name, size = 44) {
   const box = h('span.ico', { style: { '--s': size + 'px' } });
-  if (isNone(name)) { box.classList.add('empty'); box.append(icon(KINDS[kind].glyph)); return box; }
+  if (isNone(name)) {   // empty weapon and ring slots show the game's icons; armor a glyph
+    box.classList.add('empty');
+    const art = { weapons: 'Weapon_Empty', rings: 'Ring_Empty' }[kind];
+    box.append(art ? h('img.empty-art', { src: `${SICON_DIR}${art}.png`, alt: '', decoding: 'async', draggable: false }) : icon(KINDS[kind].glyph));
+    return box;
+  }
   const r = row(kind, name), id = r && r[r.length - 1];
   const a = ATLAS && ATLAS[kind], k = a ? a.map[String(id)] : undefined;
   if (k !== undefined) {   // bundled build: one sprite sheet per kind

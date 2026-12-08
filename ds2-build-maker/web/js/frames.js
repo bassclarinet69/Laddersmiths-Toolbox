@@ -97,7 +97,7 @@ function moveRow(m, meta, moveNotes) {
   const row = h('div.fd-move', { role: 'button', tabindex: 0, 'aria-expanded': 'false' },
     h('div.fd-name', moveName(m, meta), tag ? h('span.fd-var', variantTag(tag)) : null, m.notes ? icon('info', 'fd-ni') : null),
     h('div.fd-c', val(m, sk), sk === 'accel' ? h('div.fd-tag', 'accel') : null),
-    h('div.fd-c', val(m, 'active')), h('div.fd-c', val(m, 'recRoll')));
+    h('div.fd-c', val(m, 'active')), h('div.fd-c', val(m, 'recRoll')), h('div.fd-chev', { 'aria-hidden': 'true' }, icon('chevron')));
   let more = null;
   const flip = () => {
     const open = row.getAttribute('aria-expanded') !== 'true';
@@ -138,16 +138,17 @@ export function frameTable(name) {
       const moves = all.filter((m) => meta[m.move].group === group)
         .sort((a, b) => rank(a) - rank(b));
       list.replaceChildren(
-        h('div.fd-move.fd-head', h('div.fd-name', 'Move'), h('div.fd-c', 'Startup'), h('div.fd-c', 'Active'), h('div.fd-c', 'Recovery')),
+        h('div.fd-move.fd-head', h('div.fd-name', 'Move'), h('div.fd-c', 'Startup'), h('div.fd-c', 'Active'), h('div.fd-c', 'Recovery'), h('div')),
         ...moves.filter((m) => !meta[m.move].left).map((m) => moveRow(m, meta[m.move], meta[m.move].notes || [])),
         ...(group === '1H' && left.moves.length ? [h('div.fd-sub', 'Left hand, not powerstanced'),
           ...left.moves.map((m) => moveRow(m, meta[m.move], [])), h('p.fd-note.fd-gnote.fd-left', left.note)] : []));
     };
     box.replaceChildren(...[      // replaceChildren would print a null as text
       have.length > 1 ? bar : null,
+      h('div.fd-hint', icon('info'), 'Tap a move to open every field and its notes'),
       list,
       h('p.fd-legend', 'Frames at 60 fps. Recovery is until you can roll. Second hits and chains show their accel startup. ', h('sup.fd-pm', '±1'),
-        ' rounded up from a fractional frame count: the game may be one frame off. Tap a move for every field.'),
+        ' rounded up from a fractional frame count: the game may be one frame off.'),
       h('details.fd-gloss', h('summary', 'What the fields mean'),
         h('dl', GLOSSARY.flatMap(([t, d]) => [h('dt', t), h('dd', d)])))].filter(Boolean));
     fill();

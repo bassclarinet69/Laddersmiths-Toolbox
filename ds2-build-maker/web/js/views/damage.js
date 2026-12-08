@@ -39,6 +39,12 @@ const buffLabel = (n) => n.replace(/\s+%/, '%').replace(/ resin$/, ' Resin');
 const isCatalyst = (DD, name) => { const w = DD.weapons.get(name); return !!w && (w.cat === 'Staff' || w.cat === 'Chime' || /Pyromancy Flame$/.test(name)); };
 const n2 = (v) => (Math.round(v * 100) / 100).toString();
 const pct = (v) => (v * 100).toFixed(2) + '%';   // the sheet shows status buildup as a percentage
+// Scaling: [key in weaponAR().scaling, label, icon, sheet term it feeds, the stat(s) behind its attack bonus]
+const SCALING = [['str', 'STR', 'bonus.str', 'W', 'STR'], ['dex', 'DEX', 'bonus.dex', 'X', 'DEX'], ['int', 'INT', 'bonus.magic', 'Y', 'INT (Enchanted)'],
+  ['mundane', 'Mundane', 'mundane', 'Z', 'Lowest stat'], ['magic', 'Magic', 'bonus.magic', 'AF', 'INT'], ['lightning', 'Lightning', 'bonus.lightning', 'AJ', 'FTH'],
+  ['fire', 'Fire', 'bonus.fire', 'AN', 'INT + FTH'], ['dark', 'Dark', 'bonus.dark', 'AS', 'Lower of INT, FTH'], ['poison', 'Poison', 'bonus.poison', 'AW', 'DEX, ADP'],
+  ['bleed', 'Bleed', 'bonus.bleed', 'BB', 'DEX, FTH']];
+const STATUS_KEYS = new Set(['poison', 'bleed']);
 
 export default {
   id: 'damage', label: 'Damage', icon: 'damage', art: 'damage',
@@ -125,6 +131,7 @@ export default {
           h('div.flynn-head', h('span', fc.arrows ? 'Arrow and critical damage' : 'Critical damage'),
             h('b', `${fc.ar.total}`, fc.ar.total !== fc.ar.physical ? h('i', ` (physical ${fc.ar.physical})`) : null)),
           h('div.small.muted', `Flynn's Ring shows +${n2(fc.bonus)} on the AR above, but does not increase ${fc.arrows ? 'the actual damage of arrows or ' : ''}any form of critical damage. This is the AR without it.`)) : null,
+        scalingBlock(res, J),
         h('div.small.muted', { style: { marginTop: '10px' } }, 'Requirements'), reqs,
         unmet.length ? h('div.req-warn', icon('info'), h('span', cat ? `${unmet.join(' and ')} not met. In game this significantly reduces the damage of spells cast with it; the sheet has no formula for that, so the values above are full.` : `${unmet.join(' and ')} not met. In game the weapon attacks slower and does significantly less damage; the sheet has no formula for that penalty, so the AR above is the full value.`))
           : twoHand ? h('div.req-warn.mild', icon('info'), h('span', 'STR is met only when two-handing (the requirement halves). One-handed, the game\u2019s unmet-requirement penalty applies.')) : null,
@@ -136,7 +143,7 @@ export default {
         .filter(([k]) => dctx.n[k]).map(([, v]) => v)].filter(Boolean);
     const B = dctx.bonus;
     root.append(h('div.sec-title', 'From your build'), h('div.card.card-pad',
-      h('div.kv3', [['STR', dctx.stats.str, 'str'], ['DEX', dctx.stats.dex, 'dex'], ['INT', dctx.stats.int, 'int'], ['FTH', dctx.stats.fth, 'fth'], ['ADP', dctx.stats.adp, 'adp'], ['Lowest stat', Math.min(...Object.values(dctx.stats))]]
+      h('div.kv3', [['STR', dctx.stats.str, 'str'], ['DEX', dctx.stats.dex, 'dex'], ['INT', dctx.stats.int, 'int'], ['FTH', dctx.stats.fth, 'fth'], ['ADP', dctx.stats.adp, 'adp'], ['Lowest stat', Math.min(...Object.values(dctx.stats)), 'lowest']]
         .map(ikv)),
       h('div.small.muted', { style: { margin: '12px 0 6px' } }, 'Attack bonuses'),
       h('div.kv3', [['STR', B.str, 'bonus.str'], ['DEX', B.dex, 'bonus.dex'], ['Magic', B.magic, 'bonus.magic'], ['Lightning', B.lightning, 'bonus.lightning'], ['Fire', B.fire, 'bonus.fire'],
@@ -154,8 +161,22 @@ export default {
   },
 };
 
+// What each attack bonus adds through this weapon's scaling at this upgrade: the share of the bonus, and what it gives.
+function scalingBlock(res, J) {
+  const rows = SCALING.filter(([k]) => res.scaling[k] > 0);
+  const head = h('div.small.muted', { style: { marginTop: '12px' } }, `Scaling at +${J}`);
+  if (!rows.length) return h('div', head, h('div.small.faint', { style: { marginTop: '4px' } }, 'No stat scaling: the AR is the same at any stats.'));
+  return h('div', head, h('div.scale-grid', rows.map(([k, l, ic, term, from]) => {
+    const add = res.terms[term];
+    return h('div.scale-cell', { title: `${l} attack bonus (from ${from}) × ${(res.scaling[k] * 100).toFixed(1)}%` },
+      h('span.ico-label', sico(ic, { size: 16 }), l),
+      h('b', (res.scaling[k] * 100).toFixed(1) + '%'),
+      h('i', (STATUS_KEYS.has(k) ? `+${pct(add * 0.002)} buildup` : `+${(Math.round(add * 10) / 10).toFixed(1)} AR`) + (from !== l ? ` · ${from}` : '')));
+  })));
+}
+
 // a kv3 cell with an optional stat icon before its label
-const ikv = ([l, v, ic]) => h('div', h('span.ico-label', ic ? sico(ic, { size: 16 }) : null, l), h('b', String(v)));
+const ikv = ([l, v, ic]) => h('div', h('span.ico-label', ic ? sico(ic, { size: ic === 'lowest' ? 20 : 16 }) : null, l), h('b', String(v)));
 
 function breakdown(res) {
   let open = false;

@@ -28,7 +28,7 @@ export const FORMAT_VERSION = 1;
 export function defaultBuild(D) {
   const cls = D.classes[0];
   return {
-    class: cls, stats: classMinimums(D, cls),
+    class: cls, gender: 'male', stats: classMinimums(D, cls),   // gender: only the Loyce / Ivory King armor's HP-from-kills effect cares
     armor: { helm: 'None', chest: 'None', arms: 'None', legs: 'None' },
     armorLevel: { helm: 10, chest: 10, arms: 10, legs: 10 },
     rings: ['None', 'None', 'None', 'None'],
@@ -55,6 +55,7 @@ export function sanitizeBuild(D, b) {
   const d = defaultBuild(D), out = structuredClone(d);
   if (!b || typeof b !== 'object') return out;
   if (D.classes.includes(b.class)) out.class = b.class;
+  out.gender = b.gender === 'female' ? 'female' : 'male';
   const mins = classMinimums(D, out.class);
   for (const s of STATS) { const v = Number(b.stats && b.stats[s]); out.stats[s] = Number.isFinite(v) ? Math.max(mins[s], Math.min(99, Math.round(v))) : mins[s]; }
   for (const s of SLOTS) {

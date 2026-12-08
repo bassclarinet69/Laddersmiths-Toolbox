@@ -93,8 +93,11 @@ export default {
       const b = store.get().build;
       const eff = [...SLOT_INFO.map(([s, k]) => [k, b.armor[s]]), ...b.rings.map((n) => ['rings', n]), ...b.weapons.map((n) => ['weapons', n])]
         .filter(([k, n]) => !isNone(n) && effectText(k, n));
+      // effects that need a female character (Loyce, Ivory King) say whether they apply to this build
+      const female = b.gender === 'female';
+      const effNote = (t) => (/when female/i.test(t) ? h('span', { class: female ? 'pos' : 'neg' }, female ? ' · active' : ' · inactive (male)') : null);
       effectsBox.replaceChildren(...(eff.length ? [h('div.sec-title', 'Item effects'), h('div.card.list', eff.map(([k, n]) => h('button.slot', { onclick: () => openDetail(k, n) },
-        itemIcon(k, n, 32), h('div.grow', h('div.small', n), h('div.slot-meta', effectText(k, n))))))] : []));
+        itemIcon(k, n, 32), h('div.grow', h('div.small', n), h('div.slot-meta', effectText(k, n), effNote(effectText(k, n)))))))] : []));
     }
 
     armorRows(); ringTiles(); weaponTiles(); numbers();

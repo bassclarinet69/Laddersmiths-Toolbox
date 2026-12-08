@@ -140,7 +140,17 @@ export function weaponAR(DD, row, o) {
     poison: trunc4(sum('AV', 'AW', 'AX', 'AY', 'AZ') * 0.002), bleed: trunc4(sum('BA', 'BB', 'BC', 'BD', 'BE') * 0.002),
   };
   ar.total = ar.physical + ar.magic + ar.lightning + ar.fire + ar.dark;
-  return { ar, raw, terms: t };
+  // Scaling: the share of each attack bonus this weapon adds at this upgrade (the factor the sheet's scaling
+  // terms multiply the bonus by, split penalty and multipliers included). 0 = no scaling from it. For display
+  // only: the terms above keep the sheet's own order of operations.
+  const phF = W('AW') === 100 ? 1 - BU / mx : 1;
+  const elF = (k) => (W(POST[k]) === 0 ? 0 : W(POST[k]) === 200 ? S(SC[k], J) * (W(BASE_EL[k]) * 0.01 + BU) : S(SC[k], J) * (1 - BU / mx)) * Q;
+  const scaling = {
+    str: L === 10 || W('AW') === 0 ? 0 : S('CC', J) * phF * Q, dex: L === 10 || W('AW') === 0 ? 0 : S('CN', J) * phF * Q,
+    int: L === 9 ? S('FM', J) * Q : 0, mundane: L === 10 ? W('FX') * Q : 0,
+    magic: elF(1), lightning: elF(2), fire: elF(3), dark: elF(4), poison: elF(5), bleed: elF(6),
+  };
+  return { ar, raw, terms: t, scaling };
 }
 
 /** The weapon's row for an infusion and the facts shown with it (weight, requirements, buffability). */

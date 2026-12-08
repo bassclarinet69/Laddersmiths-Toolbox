@@ -1,6 +1,6 @@
 // Build tab: class, the nine stats, soul level.
 import { sico } from '../sicons.js';
-import { h, icon, stepper } from '../dom.js';
+import { h, icon, stepper, seg } from '../dom.js';
 import { classMinimums } from '../../../port/core/data.js';
 import { STAT_ICON_DIR } from '../catalog.js';
 import { STAT_INFO } from '../util.js';
@@ -32,6 +32,12 @@ export default {
         }, 'redraw');
       },
     }, c)));
+
+    // gender: only matters for the Loyce and Ivory King armor (HP from kills when female)
+    const gender = h('div.card.card-pad.gender-card',
+      seg([{ value: 'male', label: 'Male' }, { value: 'female', label: 'Female' }], b.gender || 'male',
+        (v) => ctx.change(`Gender: ${v === 'female' ? 'Female' : 'Male'}`, (s) => { s.build.gender = v; }, 'redraw'), 'seg-sm'),
+      h('div.small.muted', 'Only affects Loyce and Ivory King armors’ effects, as they are bugged and only give health if you’re female.'));
 
     // level card
     const slEl = h('div.big'), smEl = h('div.small.muted'), natEl = h('div.small.muted', { style: { textAlign: 'right' } });
@@ -93,7 +99,8 @@ export default {
     paintCount();
 
     update();
-    root.append(h('div.sec-title', 'Starting class'), chips, level, h('div.sec-title', 'Stats', h('span.tiny.faint', 'Hold − / + to repeat')), list,
+    root.append(h('div.sec-title', 'Starting class'), chips, level,
+      h('div.sec-title', h('span.ico-label', sico('gender', { size: 18 }), 'Gender')), gender, h('div.sec-title', 'Stats', h('span.tiny.faint', 'Hold − / + to repeat')), list,
       h('p.hint', 'Totals include bonuses from equipped armor, rings and weapons. Attunement has no gear bonuses.'),
       h('div.sec-title', 'Consumables', h('span.tiny.faint', `${items.length} / ${MAX_CONSUMABLES}`)), consBox,
       h('div.sec-title', 'Notes', count), notes);
