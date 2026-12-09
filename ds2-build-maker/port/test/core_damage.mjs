@@ -92,6 +92,11 @@ for (const cs of FX.chain) {
   for (const w of DD.weapons.values()) for (const row of w.rows.values()) for (const [b, i] of self)
     if (E.canBuff(DD, row, i) !== (w.name === b.name)) say('self-buff', w.name, row.inf, b.name, E.canBuff(DD, row, i));
   const mlgs = DD.weapons.get('Moonlight Greatsword').rows.get('Base');
+  // tumblebuff: spells and self-buffs go on anything, resins only where they go anyway
+  for (const w of DD.weapons.values()) for (const row of w.rows.values()) DD.buffs.forEach((b, i) => {
+    if (!i) return;
+    if (E.canTumble(DD, row, i) !== (b.type !== 0 || E.canBuff(DD, row, i))) say('tumble', w.name, row.inf, b.name);
+  });
   if (E.canBuff(DD, mlgs, DD.buffs.findIndex((b) => b.name === 'Great Magic Weapon'))) say('spell on Moonlight Greatsword without tumblebuff');
 }
 console.log(`sheet inputs: ${rowsAr} weapon rows; app chain: ${builds} builds, ${rowsChain} weapon rows; ${fails} mismatches`);

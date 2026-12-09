@@ -27,6 +27,8 @@ function append(el, kids) {
 export const clear = (el) => { while (el.firstChild) el.firstChild.remove(); return el; };
 
 // ---- icons (24px stroke icons) ----
+// Icons drawn from the game's own menu textures (Assets/Icons/UI) instead of a line drawing.
+const ART = { chevron: 'arrow_down', edit: 'quill' };
 const P = {
   build: '<circle cx="12" cy="7" r="3.2"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/>',
   gear: '<path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 10 4.1-1.8 7-5.6 7-10V6z"/><path d="M12 8v8M9 11h6"/>',
@@ -55,7 +57,8 @@ export function icon(name, cls = '') {
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor');
   s.setAttribute('stroke-width', '1.8'); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round');
   s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls);
-  s.innerHTML = P[name] || '';
+  if (ART[name]) { s.classList.add('art'); s.innerHTML = `<image href="Assets/Icons/UI/${ART[name]}.png" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>`; }
+  else s.innerHTML = P[name] || '';
   return s;
 }
 
@@ -136,8 +139,10 @@ export function snack(text, opts = {}) {
 export function holdRepeat(btn, fn) {
   let t = 0, n = 0, fired = false;
   const stop = () => { clearTimeout(t); t = 0; };
-  const tick = () => { fn(); n++; t = setTimeout(tick, n < 4 ? 160 : n < 12 ? 90 : 45); };
-  btn.addEventListener('pointerdown', (e) => { if (e.button) return; fired = true; n = 0; fn(); t = setTimeout(tick, 380); });
+  const tick = () => { if (!btn.isConnected || btn.disabled) return stop(); fn(); n++; t = setTimeout(tick, n < 4 ? 160 : n < 12 ? 90 : 45); };
+  btn.addEventListener('pointerdown', (e) => { if (e.button) return; fired = true; n = 0; fn(); t = setTimeout(tick, 380);
+    // a release anywhere ends the hold, even if a redraw moved the pointer off this button
+    for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, stop, { once: true }); });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) btn.addEventListener(ev, stop);
   btn.addEventListener('click', (e) => { if (fired) { fired = false; return; } fn(); });   // keyboard
   btn.addEventListener('contextmenu', (e) => e.preventDefault());

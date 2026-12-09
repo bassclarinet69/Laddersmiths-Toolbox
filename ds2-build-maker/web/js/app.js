@@ -11,6 +11,7 @@ import { initCatalog } from './catalog.js';
 import { initPicker } from './picker.js';
 import { initConsumables } from './consumables.js';
 import './frames.js';
+import { watchForUpdates } from './updates.js';
 import { loadTier, loadTierLabel } from './util.js';
 import buildView from './views/build.js';
 import gearView from './views/gear.js';
@@ -99,11 +100,15 @@ async function boot() {
 
   // ---- nav ----
   const navEl = document.getElementById('nav');
+  // built once; later calls only move aria-current, so the icons' cross-fade can play
+  const navBtns = new Map();
   function renderNav() {
     const cur = store.get().tab;
-    navEl.replaceChildren(...TABS.map((t) => h('button', { type: 'button', 'aria-current': t.id === cur ? 'page' : null,
-      onclick: () => { if (t.id === cur) viewEl.scrollTo({ top: 0, behavior: 'smooth' }); else ctx.go(t.id); } },
-    t.art ? h('img.nav-art', { src: `Assets/Icons/Nav/${t.art}.webp`, alt: '', width: 30, height: 30, draggable: false }) : icon(t.icon), t.label, t.soon ? h('i.soon', { 'aria-label': 'coming soon' }) : null)));
+    if (!navBtns.size) navEl.replaceChildren(...TABS.map((t) => { const b = h('button', { type: 'button',
+      onclick: () => { if (t.id === store.get().tab) viewEl.scrollTo({ top: 0, behavior: 'smooth' }); else ctx.go(t.id); } },
+    t.art ? h('span.nav-art', { 'aria-hidden': 'true', style: { '--art': `url("${new URL(`Assets/Icons/Nav/${t.art}.webp`, document.baseURI).href}")` } }) : icon(t.icon), t.label, t.soon ? h('i.soon', { 'aria-label': 'coming soon' }) : null);
+      navBtns.set(t.id, b); return b; }));
+    for (const [id, b] of navBtns) if (id === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   }
 
   // ---- view ----
@@ -132,6 +137,7 @@ async function boot() {
   applyTheme(store.get().settings.theme);
   renderSummary(); renderNav(); render(true);
   endLaunch();
+  watchForUpdates(store);
   window.addEventListener('pagehide', () => store.flush());
   document.addEventListener('visibilitychange', () => { if (document.hidden) store.flush(); });
 

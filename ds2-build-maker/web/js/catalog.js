@@ -26,12 +26,13 @@ export const isNone = (name) => !name || name === 'None';
 
 // ---------- icons ----------
 const failed = new Set();
-export function itemIcon(kind, name, size = 44) {
+export function itemIcon(kind, name, size = 44, hand = 'right') {
   const box = h('span.ico', { style: { '--s': size + 'px' } });
-  if (isNone(name)) {   // empty weapon and ring slots show the game's icons; armor a glyph
-    box.classList.add('empty');
-    const art = { weapons: 'Weapon_Empty', rings: 'Ring_Empty' }[kind];
-    box.append(art ? h('img.empty-art', { src: `${SICON_DIR}${art}.png`, alt: '', decoding: 'async', draggable: false }) : icon(KINDS[kind].glyph));
+  if (isNone(name)) {   // empty slots show the game's equipment menu tiles, which fill the box
+    const art = { weapons: hand === 'left' ? 'Offhand_Empty' : 'Weapon_Empty', rings: 'Ring_Empty',
+      helms: 'Head_Empty', chests: 'Chest_Empty', arms: 'Arms_Empty', legs: 'Legs_Empty' }[kind];
+    box.classList.add(art ? 'empty-tile' : 'empty');
+    box.append(art ? h('img.full', { src: `${SICON_DIR}${art}.png`, alt: '', decoding: 'async', draggable: false }) : icon(KINDS[kind].glyph));
     return box;
   }
   const r = row(kind, name), id = r && r[r.length - 1];

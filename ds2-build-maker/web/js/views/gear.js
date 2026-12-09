@@ -18,7 +18,7 @@ export default {
     function reqBadge(req) {
       if (!req || req.met) return null;
       const [s, d, i, f] = req.req; const need = [['STR', s], ['DEX', d], ['INT', i], ['FTH', f]].filter(([, v]) => v).map(([l, v]) => `${l} ${v}`).join(' ');
-      return h('span.badge.bad', `Needs ${need}`);
+      return h('span.badge.bad', h('img.badge-art', { src: 'Assets/Icons/UI/cant_use.png', alt: '', width: 14, height: 14 }), `Needs ${need}`);
     }
 
     // ---- armor ----
@@ -54,10 +54,10 @@ export default {
     }
 
     // ---- rings & weapons ----
-    function tile(kind, name, label, onpick, note, badge) {
+    function tile(kind, name, label, onpick, note, badge, hand) {
       return h('button.tile', { type: 'button', 'aria-label': `${label}: ${isNone(name) ? 'empty' : name}. Change`,
         onclick: () => openPicker({ kind, current: name, title: label, onpick, note }) },
-      itemIcon(kind, name, innerWidth <= 340 ? 32 : 40), h('div', { style: { minWidth: 0 } }, h('div.slot-label', label), h('div.slot-name', isNone(name) ? 'Empty' : name), badge || null));
+      itemIcon(kind, name, innerWidth <= 340 ? 32 : 40, hand), h('div', { style: { minWidth: 0 } }, h('div.slot-label', label), h('div.slot-name', isNone(name) ? 'Empty' : name), badge || null));
     }
     const ringsBox = h('div.grid2'), weaponsBox = h('div.grid2');
     function ringTiles() {
@@ -71,7 +71,7 @@ export default {
       const b = store.get().build, ch = ctx.character();
       const t = (i) => tile('weapons', b.weapons[i], WEAPON_SLOTS[i],
         (n) => ctx.change(`${WEAPON_SLOTS[i]}: ${isNone(n) ? 'removed' : n}`, (s) => { s.build.weapons[i] = n; }, 'redraw'),
-        null, reqBadge(ch.reqs[`weapon${i + 1}`]));
+        null, reqBadge(ch.reqs[`weapon${i + 1}`]), i >= 3 ? 'left' : 'right');
       // rows pair left k with right k; left hand on the left, as in the game's equipment screen
       weaponsBox.replaceChildren(h('div.hand-label', 'Left hand'), h('div.hand-label', 'Right hand'),
         ...[0, 1, 2].flatMap((k) => [t(k + 3), t(k)]));

@@ -177,6 +177,14 @@ export function canBuff(DD, row, buffIndex) {
   return b.type === 2 ? row.weapon === b.name : !!row.buff[b.type];
 }
 
+/**
+ * Whether a buff can go on this row at all, with the tumblebuff glitch if need be: spell buffs and weapon
+ * self-buffs can be tumblebuffed onto any weapon; resins (type 0) cannot, so they only go where canBuff allows.
+ */
+export function canTumble(DD, row, buffIndex) {
+  return canBuff(DD, row, buffIndex) || DD.buffs[buffIndex].type !== 0;
+}
+
 // ---------------------------------------------------------------------------------------------
 // From an app build to weaponAR's options. The stat chain is the app's character sheet
 // (computeCharacter), which matches the spreadsheet's Stats&Gear except where port/DAMAGE.md says.

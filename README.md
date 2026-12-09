@@ -6,7 +6,7 @@ and smujay's frame data, into a fast, offline Android app with a dark/OLED inter
 just a disclaimer: pretty much fully vibe coded with an extra layer of human verification on the accuracy of this apps calcs to the original sheets. u can spit on me if you want I'm sorry. I've locked Claude alone in a dark room and made it run 10s of thousands of checks against the original sheets this project pulls from.
 
 - **Web app:** https://bassclarinet69.github.io/Laddersmiths-Toolbox/ds2/ (in Chrome on Android, use *Install app*)
-- **Android APK:** [latest release](https://github.com/bassclarinet69/Laddersmiths-Toolbox/releases/latest). [Obtainium](https://github.com/ImranR98/Obtainium) can install it and keep it updated from this repo.
+- **Android APK:** [latest release](https://github.com/bassclarinet69/Laddersmiths-Toolbox/releases/latest). [Obtainium](https://github.com/ImranR98/Obtainium) can install it and keep it updated from this repo, or the app can check for updates itself if you turn that on.
 
 ## What it does
 
@@ -103,9 +103,17 @@ python3 tools/build_web.py                            # the self-contained bundl
 ## Privacy
 
 Builds, notes and settings stay on your device and are never sent anywhere. There are no analytics.
-The web app checks its own site for a newer version when it opens; the Android app asks for no
-permissions, not even internet access. Imported build files are treated as
-data only: every value is checked against the game data and every name and note is shown as plain text.
+The web app checks its own site for a newer version when it opens.
+
+The Android app stays offline unless you opt in to update checks. The first time it opens, it asks whether to
+check for updates. If you turn this on, once a day it asks GitHub for the latest release and offers to download
+it; nothing about you, your builds or your settings is sent. You can change this any time in Settings, or leave
+it off and let Obtainium handle updates. The app only uses internet access for this check. Android grants that
+permission when an app is installed and doesn't let apps ask for it later, so it shows up in the app's
+permissions even if you never turn checking on.
+
+Imported build files are treated as data only: every value is checked against the game data and every name and
+note is shown as plain text.
 
 ## License
 

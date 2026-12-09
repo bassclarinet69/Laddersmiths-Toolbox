@@ -73,7 +73,7 @@ const GLOSSARY = [
   ['Last cancel (feint)', 'The last frame of startup that can still be cancelled into a roll or backstep.'],
   ['Active', 'Frames the hitbox is out. Multi-hits list each hit with the gap in brackets: “5, (10), 5” is two hits of 5 frames, 10 apart.'],
   ['Recovery → roll / R1 / R2 / L1 / L2', 'Frames after the active frames until you can roll or start that attack. Recovery cancels use the cancel window of the attack you cancel into. Attack-to-attack recovery is uncertain for some moves, mainly R2s and L2s; roll recovery is not affected.'],
-  ['Hitstun', 'How long the target is stunned on hit, until they can roll or attack. For multi-hits, the last hit.'],
+  ['Hitstun', 'How long the target is stunned on hit, until they can roll or attack. For multi-hits, the last hit. Hitstun isn\u2019t fully understood: most values should be accurate, but not for a hit that lands while the target is already in hitstun (the second hit of a combo, for example).'],
   ['Hyper / super armor, I-frames', 'The first frame and the length of each window. Backstab grabs are invulnerable instead of hyper armored.'],
   ['Poise damage reduction', 'How much less poise damage you take during hyper armor.'],
   ['RC input window', 'The window to recovery-cancel into this attack from another (not to cancel this attack’s recovery). “RC Impossible” when there is none.'],
@@ -150,7 +150,7 @@ export function frameTable(name) {
       h('div.fd-hint', icon('info'), 'Tap a move to open every field and its notes'),
       list,
       h('p.fd-legend', 'Frames at 60 fps. Recovery is until you can roll. Second hits and chains show their accel startup. ', h('sup.fd-pm', '±1'),
-        ' rounded up from a fractional frame count: the game may be one frame off.'),
+        ' rounded up from a fractional frame count: the game may be one frame off. Hitstun is for a target not already in hitstun; see What the fields mean.'),
       h('details.fd-gloss', h('summary', 'What the fields mean'),
         h('dl', GLOSSARY.flatMap(([t, d]) => [h('dt', t), h('dd', d)])))].filter(Boolean));
     fill();

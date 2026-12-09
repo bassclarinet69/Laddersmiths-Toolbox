@@ -2,11 +2,11 @@
 // Calculator v2.44" sheet (port/core/damage.js; differences in port/DAMAGE.md). Pick a weapon, its
 // infusion, upgrade and buff; stats, rings, gauntlets and carry capacity come from the build.
 import { sico } from '../sicons.js';
-import { h, icon, stepper, toggle, seg, sheet } from '../dom.js';
+import { h, icon, stepper, toggle, seg, sheet, clear } from '../dom.js';
 import { itemIcon, isNone, metaLine, openDetail } from '../catalog.js';
 import { openPicker } from '../picker.js';
 import { frameTable } from '../frames.js';
-import { loadDamage, damageContext, levelUsed, requirementStatus, arFor, weaponInfo, canBuff, BALMS, flynnCorrection } from '../../../port/core/damage.js';
+import { loadDamage, damageContext, levelUsed, requirementStatus, arFor, weaponInfo, canBuff, canTumble, BALMS, flynnCorrection } from '../../../port/core/damage.js';
 
 let DD = null, loading = null, loadError = false;
 function loadDD() {
@@ -48,7 +48,10 @@ const STATUS_KEYS = new Set(['poison', 'bleed']);
 
 export default {
   id: 'damage', label: 'Damage', icon: 'damage', art: 'damage',
-  render(ctx, root) {
+  render(ctx, view) {
+    // Most changes redraw the tab. An upgrade-level step only swaps the parts below and around the setup card, so the
+    // − / + button being held stays in the page and press-and-hold repeats like the stat steppers.
+    const draw = (root) => {
     const { store } = ctx;
     if (!DD) {
       root.append(h('div.empty-state', loadError ? 'Could not load the damage data. Check your connection and try again.'
@@ -83,7 +86,7 @@ export default {
     const row = W.rows.get(inf), info = weaponInfo(DD, row);
     const J = levelUsed(DD, row, dm.level);
     const buffIdx = Math.max(0, DD.buffs.findIndex((x) => x.name === dm.buff));
-    const buffOk = (i) => dm.tumble || canBuff(DD, row, i);   // tumblebuff: any buff on any weapon
+    const buffOk = (i) => (dm.tumble ? canTumble : canBuff)(DD, row, i);   // tumblebuff: any spell or weapon buff, not resins
     const buff = buffOk(buffIdx) ? buffIdx : 0;
     const tumbled = buff > 0 && !canBuff(DD, row, buff);
     const dctx = damageContext(DD, ctx.character(), b, { balm: dm.balm, oath: dm.oath, broken: dm.broken });
@@ -92,18 +95,21 @@ export default {
 
     // ---- setup ----
     const infChips = h('div.chips', { role: 'radiogroup', 'aria-label': 'Infusion' }, W.infusions.map((x) => h('button.chip', {
-      role: 'radio', 'aria-checked': String(x === inf), 'aria-pressed': String(x === inf), onclick: () => set({ inf: x }) }, x)));
-    const lvl = stepper({ value: Math.min(dm.level, info.maxLevel), min: 0, max: info.maxLevel, label: 'Upgrade level', small: true, onchange: (v) => set({ level: v }) });
+      role: 'radio', 'aria-checked': String(x === inf), 'aria-pressed': String(x === inf), onclick: () => set({ inf: x }) },
+      h('img.inf-art', { src: `Assets/Icons/UI/inf_${x}.png`, alt: '', width: 22, height: 22, draggable: false }), x)));
+    const lvl = stepper({ value: Math.min(dm.level, info.maxLevel), min: 0, max: info.maxLevel, label: 'Upgrade level', small: true, onchange: (v) => set({ level: v }, 'dmg-level') });
     const buffName = buff ? buffLabel(DD.buffs[buff].name) : 'None';
     const buffBtn = h('button.slot', { onclick: () => openBuffs(row, buff, dm.tumble, (i) => set({ buff: DD.buffs[i].name })) },
       h('div.grow', h('div.slot-label', 'Buff'), h('div.slot-name', buffName),
-        dm.buff !== 'None' && !buff ? h('div.slot-meta', `${buffLabel(dm.buff)} can't go on this weapon. Turn on Tumblebuff to apply it anyway.`)
+        dm.buff !== 'None' && !buff ? h('div.slot-meta', buffIdx && canTumble(DD, row, buffIdx)
+          ? `${buffLabel(dm.buff)} can't go on this weapon. Turn on Tumblebuff to apply it anyway.`
+          : `${buffLabel(dm.buff)} can't go on this weapon, and resins can't be tumblebuffed.`)
           : tumbled ? h('div.slot-meta', 'Applied with the tumblebuff glitch') : null), icon('right'));
     root.append(h('div.sec-title', 'Setup'), h('div.card.card-pad.dmg-setup',
       h('div.small.muted', 'Infusion'), infChips,
-      h('div.dmg-line', h('div.grow', h('div', 'Upgrade'), h('div.small.muted', `+${J} of +${info.maxLevel}`)), lvl),
+      h('div.dmg-line', h('div.grow', h('div', 'Upgrade'), h('div.small.muted.lvl-label', `+${J} of +${info.maxLevel}`)), lvl),
       buffBtn,
-      toggle({ checked: dm.tumble, label: 'Tumblebuff', sub: 'Glitch: any buff on any weapon', onchange: (v) => set({ tumble: v }) }),
+      toggle({ checked: dm.tumble, label: 'Tumblebuff', sub: 'Glitch: any spell or weapon buff on any weapon (not resins)', onchange: (v) => set({ tumble: v }) }),
       h('div.dmg-stack', h('div', h('span', 'Balm'), h('span.small.muted', '  +5 to one stat, one at a time')),
         seg(BALM_OPTS, BALMS[dm.balm] ? dm.balm : 'None', (v) => set({ balm: v }), 'seg-sm')),
       toggle({ checked: dm.oath, label: 'Sacred Oath', sub: 'Physical AR bonus from the miracle', onchange: (v) => set({ oath: v }) }),
@@ -158,6 +164,24 @@ export default {
         .map(ikv))),
     h('div', h('div.sec-title', 'Frame data', h('button.link', { onclick: () => openDetail('weapons', dm.weapon, { tab: 'frames' }) }, 'Open')),
       h('div.card.card-pad', frameTable(dm.weapon))));
+    };
+    draw(view);
+    return {
+      update(why) {
+        const live = view.querySelector('.dmg-setup');
+        if (why === 'dmg-level' && live) {
+          const tmp = h('div'); draw(tmp);
+          const fresh = tmp.querySelector('.dmg-setup');
+          if (fresh && tmp.children.length === view.children.length) {
+            live.querySelector('.lvl-label').textContent = fresh.querySelector('.lvl-label').textContent;
+            const kids = [...tmp.children];
+            [...view.children].forEach((c, i) => { if (c !== live) c.replaceWith(kids[i]); });
+            return;
+          }
+        }
+        const y = view.scrollTop; clear(view); draw(view); view.scrollTop = y;
+      },
+    };
   },
 };
 
@@ -178,9 +202,9 @@ function scalingBlock(res, J) {
 // a kv3 cell with an optional stat icon before its label
 const ikv = ([l, v, ic]) => h('div', h('span.ico-label', ic ? sico(ic, { size: ic === 'lowest' ? 20 : 16 }) : null, l), h('b', String(v)));
 
+let breakdownOpen = false;   // survives the redraw every change causes
 function breakdown(res) {
-  let open = false;
-  const body = h('div.ar-break', { hidden: true });
+  const body = h('div.ar-break', { hidden: !breakdownOpen });
   const fill = () => body.replaceChildren(...[...ELEMENTS, ...STATUS].map(([k, label, cls, terms]) => {
     const rows = terms.filter(([t]) => res.terms[t]);
     if (!rows.length) return null;
@@ -189,19 +213,20 @@ function breakdown(res) {
       h('b', status ? `${n2(res.raw[k] / 0.002)} buildup` : n2(res.raw[k]))),
     rows.map(([t, l]) => h('div.ar-break-row', h('span', l), h('span', (res.terms[t] > 0 ? '+' : '') + n2(res.terms[t])))));
   }).filter(Boolean));
-  const btn = h('button.sum-toggle', { type: 'button', 'aria-expanded': 'false', onclick: () => {
-    open = !open; body.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-    btn.firstChild.textContent = open ? 'Hide breakdown' : 'Breakdown'; if (open) fill();
-  } }, 'Breakdown', icon('chevron'));
+  const btn = h('button.sum-toggle', { type: 'button', 'aria-expanded': String(breakdownOpen), onclick: () => {
+    breakdownOpen = !breakdownOpen; body.hidden = !breakdownOpen; btn.setAttribute('aria-expanded', String(breakdownOpen));
+    btn.firstChild.textContent = breakdownOpen ? 'Hide breakdown' : 'Breakdown'; if (breakdownOpen) fill();
+  } }, breakdownOpen ? 'Hide breakdown' : 'Breakdown', icon('chevron'));
+  if (breakdownOpen) fill();
   return h('div', { style: { marginTop: '12px' } }, btn, body);
 }
 
 function openBuffs(row, current, tumble, onpick) {
   const s = sheet({ title: 'Buff' });
-  const items = DD.buffs.map((x, i) => ({ i, name: buffLabel(x.name), ok: tumble || canBuff(DD, row, i), native: canBuff(DD, row, i) }));
+  const items = DD.buffs.map((x, i) => ({ i, name: buffLabel(x.name), ok: (tumble ? canTumble : canBuff)(DD, row, i), native: canBuff(DD, row, i), resin: x.type === 0 }));
   s.body.append(h('div.list', items.map((x) => h('button.slot', { disabled: !x.ok, 'aria-pressed': String(x.i === current),
     onclick: () => { s.close(); onpick(x.i); } },
-  h('div.grow', h('div.slot-name', x.name), !x.ok ? h('div.slot-meta', "This weapon can't take it") : !x.native ? h('div.slot-meta', 'Tumblebuff only') : null),
+  h('div.grow', h('div.slot-name', x.name), !x.ok ? h('div.slot-meta', tumble && x.resin ? "This weapon can't take it; resins can't be tumblebuffed" : "This weapon can't take it") : !x.native ? h('div.slot-meta', 'Tumblebuff only') : null),
   x.i === current ? icon('check') : null))));
   return s;
 }

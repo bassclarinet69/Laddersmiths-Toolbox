@@ -1,7 +1,7 @@
 # Android app (bundled APK)
 
 The DS2 build maker packaged as a real Android app with [Capacitor](https://capacitorjs.com). It contains
-everything in `../dist/web`, so it runs fully offline and asks for no permissions (not even internet).
+everything in `../dist/web`, so it runs fully offline. Its one permission is internet, used only for the opt-in once-a-day update check (off by default; the first launch of a release build asks, and Settings can change it). Android grants that permission at install and has no runtime prompt for it.
 Saves live in the app's own storage.
 
 - `capacitor.config.json`: app id `io.github.bassclarinet69.laddersmith`, name "Laddersmith's Toolbox".

@@ -47,7 +47,7 @@ export function defaultOpt() {
 }
 function defaults(D) {
   return { build: defaultBuild(D), opt: defaultOpt(), buildName: '', activeSave: null, saves: [], recents: {},
-    settings: { theme: 'oled' }, tab: 'build', damage: { weapon: 'None' } };
+    settings: { theme: 'oled', updateCheck: false, updateAsked: false }, tab: 'build', damage: { weapon: 'None' } };
 }
 
 /** Make any stored/imported build valid for this data (unknown items become 'None'). */
@@ -118,7 +118,10 @@ function sanitizeState(D, raw, dflt) {
     buildName: cleanText(raw.buildName, MAX_NAME),
     activeSave: saves.some((sv) => sv.id === raw.activeSave) ? raw.activeSave : null,
     saves, recents,
-    settings: { theme: raw.settings && raw.settings.theme === 'dark' ? 'dark' : 'oled' },
+    settings: { theme: raw.settings && raw.settings.theme === 'dark' ? 'dark' : 'oled',
+      // update checks are opt-in: on only if the user said yes (in the first-launch prompt or in Settings)
+      updateAsked: !!(raw.settings && raw.settings.updateAsked === true),
+      updateCheck: !!(raw.settings && raw.settings.updateAsked === true && raw.settings.updateCheck === true) },
     tab: typeof raw.tab === 'string' && /^[a-z]{1,20}$/.test(raw.tab) ? raw.tab : dflt.tab,
     damage: sanitizeDamage(D, raw.damage),
   };
