@@ -110,7 +110,7 @@ check for updates. If you turn this on, once a day it asks GitHub for the latest
 it; nothing about you, your builds or your settings is sent. You can change this any time in Settings, or leave
 it off and let Obtainium handle updates. The app only uses internet access for this check. Android grants that
 permission when an app is installed and doesn't let apps ask for it later, so it shows up in the app's
-permissions even if you never turn checking on.
+permissions even if you never turn checking on. If your OS let's you deny network perms feel free.
 
 Imported build files are treated as data only: every value is checked against the game data and every name and
 note is shown as plain text.
