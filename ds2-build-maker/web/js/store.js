@@ -127,6 +127,10 @@ function sanitizeState(D, raw, dflt) {
   };
 }
 
+/** A plain copy with no shared parts. Not structuredClone, which keeps them shared: saving puts the build itself in the saves
+ *  list, and every later edit of the build would then change the saved one too. */
+const copy = (x) => JSON.parse(JSON.stringify(x));
+
 export function createStore(D) {
   let state = defaults(D);
   try {
@@ -147,13 +151,13 @@ export function createStore(D) {
     get: () => state,
     /** update(draft => { ... }) — mutate a copy; listeners get (state, prev). */
     update(fn, why = '') {
-      const prev = state, next = structuredClone(state);
+      const prev = state, next = copy(state);
       fn(next);
       state = next; persist();
       for (const f of subs) f(state, prev, why);
     },
-    snapshot: () => structuredClone(state),
-    restore(snap, why = 'undo') { const prev = state; state = structuredClone(snap); persist(); for (const f of subs) f(state, prev, why); },
+    snapshot: () => copy(state),
+    restore(snap, why = 'undo') { const prev = state; state = copy(snap); persist(); for (const f of subs) f(state, prev, why); },
     subscribe(f) { subs.add(f); return () => subs.delete(f); },
     /** f() runs once if the browser refuses to store the state (full or blocked storage). */
     onSaveError(f) { errSubs.add(f); },

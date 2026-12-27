@@ -1,6 +1,6 @@
 // Offline support: precache the app shell, core and data; cache item icons as they are seen.
 // Bump VERSION whenever any precached file changes.
-const VERSION = 'v61-2026-12-09';
+const VERSION = 'v62-2026-12-27';
 const SHELL = `shell-${VERSION}`, RUNTIME = 'runtime-v1';
 const PRECACHE = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-maskable.svg', 'css/app.css',
